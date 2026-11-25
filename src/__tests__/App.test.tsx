@@ -1,0 +1,390 @@
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CHAPTERS } from '../content/chapters';
+import { PERSONAL_CONFIG } from '../content/personal';
+
+const mocks = vi.hoisted(() => {
+  const preloadAssetsMock = vi.fn();
+
+  const lenisOnMock = vi.fn();
+  const lenisOffMock = vi.fn();
+  const lenisRafMock = vi.fn();
+  const lenisScrollToMock = vi.fn();
+  const lenisDestroyMock = vi.fn();
+  const lenisCtorSpy = vi.fn();
+
+  class MockLenis {
+    on = lenisOnMock;
+    off = lenisOffMock;
+    raf = lenisRafMock;
+    scrollTo = lenisScrollToMock;
+    destroy = lenisDestroyMock;
+
+    constructor(options: unknown) {
+      lenisCtorSpy(options);
+    }
+  }
+
+  const capturedScrollTriggers: Array<Record<string, unknown>> = [];
+  const contextRevertMock = vi.fn();
+  const gsapContextSpy = vi.fn();
+  const gsapRegisterPluginMock = vi.fn();
+  const gsapFromMock = vi.fn();
+  const gsapFromToMock = vi.fn();
+  const gsapToMock = vi.fn();
+  const gsapSetMock = vi.fn();
+  const tickerAddMock = vi.fn();
+  const tickerRemoveMock = vi.fn();
+  const tickerLagSmoothingMock = vi.fn();
+
+  const scrollTriggerCreateSpy = vi.fn();
+  const scrollTriggerUpdateMock = vi.fn();
+  const scrollTriggerRefreshMock = vi.fn();
+
+  return {
+    preloadAssetsMock,
+    lenisOnMock,
+    lenisOffMock,
+    lenisRafMock,
+    lenisScrollToMock,
+    lenisDestroyMock,
+    lenisCtorSpy,
+    MockLenis,
+    capturedScrollTriggers,
+    contextRevertMock,
+    gsapContextSpy,
+    gsapRegisterPluginMock,
+    gsapFromMock,
+    gsapFromToMock,
+    gsapToMock,
+    gsapSetMock,
+    tickerAddMock,
+    tickerRemoveMock,
+    tickerLagSmoothingMock,
+    scrollTriggerCreateSpy,
+    scrollTriggerUpdateMock,
+    scrollTriggerRefreshMock,
+  };
+});
+
+vi.mock('../lib/preloader', () => ({
+  preloadAssets: mocks.preloadAssetsMock,
+}));
+
+vi.mock('lenis', () => ({
+  default: mocks.MockLenis,
+}));
+
+vi.mock('gsap', () => ({
+  default: {
+    registerPlugin: mocks.gsapRegisterPluginMock,
+    context: (callback: () => void, scope?: unknown) => {
+      mocks.gsapContextSpy(callback, scope);
+      callback();
+      return { revert: mocks.contextRevertMock };
+    },
+    from: mocks.gsapFromMock,
+    fromTo: mocks.gsapFromToMock,
+    to: mocks.gsapToMock,
+    set: mocks.gsapSetMock,
+    ticker: {
+      add: mocks.tickerAddMock,
+      remove: mocks.tickerRemoveMock,
+      lagSmoothing: mocks.tickerLagSmoothingMock,
+    },
+  },
+}));
+
+vi.mock('gsap/ScrollTrigger', () => ({
+  ScrollTrigger: {
+    create: (vars: Record<string, unknown>) => {
+      mocks.scrollTriggerCreateSpy(vars);
+      mocks.capturedScrollTriggers.push(vars);
+      return { kill: vi.fn(), vars };
+    },
+    update: mocks.scrollTriggerUpdateMock,
+    refresh: mocks.scrollTriggerRefreshMock,
+  },
+}));
+
+import { App } from '../App';
+
+function stubMatchMedia(reducedMotion: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)' ? reducedMotion : false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  );
+}
+
+function mockCanvasEnvironment() {
+  const ctx = {
+    clearRect: vi.fn(),
+    setTransform: vi.fn(),
+    beginPath: vi.fn(),
+    closePath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    arc: vi.fn(),
+    rect: vi.fn(),
+    stroke: vi.fn(),
+    fill: vi.fn(),
+    fillText: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    setLineDash: vi.fn(),
+    strokeStyle: '',
+    fillStyle: '',
+    lineWidth: 1,
+    font: '',
+    textAlign: 'left' as CanvasTextAlign,
+    textBaseline: 'alphabetic' as CanvasTextBaseline,
+    globalAlpha: 1,
+  };
+
+  vi.stubGlobal('devicePixelRatio', 2);
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    ctx as unknown as CanvasRenderingContext2D,
+  );
+  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    x: 0,
+    y: 0,
+    top: 0,
+    left: 0,
+    right: 1200,
+    bottom: 800,
+    width: 1200,
+    height: 800,
+    toJSON: () => ({}),
+  });
+}
+
+async function renderReadyApp(options?: { reducedMotion?: boolean; withSvgLength?: boolean }) {
+  const reducedMotion = options?.reducedMotion ?? false;
+  vi.useFakeTimers();
+  stubMatchMedia(reducedMotion);
+  mockCanvasEnvironment();
+
+  if (options?.withSvgLength) {
+    Object.defineProperty(SVGElement.prototype, 'getTotalLength', {
+      configurable: true,
+      writable: true,
+      value: () => 180,
+    });
+  }
+
+  mocks.preloadAssetsMock.mockResolvedValue({
+    loaded: 9,
+    failed: 0,
+    timedOut: false,
+  });
+
+  const view = render(<App />);
+
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  if (!reducedMotion) {
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(600);
+    });
+  }
+
+  return view;
+}
+
+describe('App integration', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.capturedScrollTriggers.length = 0;
+  });
+
+  afterEach(() => {
+    cleanup();
+    delete (SVGElement.prototype as { getTotalLength?: unknown }).getTotalLength;
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('renders Preloader initially and reveals the full codex once asset preloading completes', async () => {
+    vi.useFakeTimers();
+    stubMatchMedia(false);
+    mockCanvasEnvironment();
+
+    let resolvePreload!: (value: { loaded: number; failed: number; timedOut: boolean }) => void;
+    mocks.preloadAssetsMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolvePreload = resolve;
+        }),
+    );
+
+    render(<App />);
+
+    expect(screen.getByRole('status', { name: /Caricamento Codex Italiae/i })).toBeInTheDocument();
+    expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
+    expect(screen.queryByRole('main')).not.toBeInTheDocument();
+
+    await act(async () => {
+      resolvePreload({ loaded: 9, failed: 0, timedOut: false });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(600);
+    });
+
+    expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(mocks.gsapRegisterPluginMock).toHaveBeenCalledTimes(2);
+    expect(mocks.gsapContextSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.lenisCtorSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.gsapFromMock).toHaveBeenCalled();
+    expect(mocks.gsapFromToMock).toHaveBeenCalled();
+  });
+
+  it('renders all 8 chapter sections in sequence and keeps dot VIII locked initially', async () => {
+    const { container } = await renderReadyApp({ withSvgLength: true });
+
+    const main = screen.getByRole('main');
+    const sections = Array.from(main.querySelectorAll(':scope > section'));
+    expect(sections.map((section) => section.id)).toEqual(CHAPTERS.map((chapter) => chapter.slug));
+
+    const header = container.querySelector('header[data-theme]') as HTMLElement;
+    expect(header).toBeInTheDocument();
+    expect(header).toHaveTextContent('CODEX · ITALIA');
+    expect(header).toHaveTextContent('TAVOLA I / VIII');
+    expect(header).toHaveAttribute('data-theme', 'light');
+
+    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    expect(epilogueDot).toBeDisabled();
+
+    // SVG architectural paths are prepared and animated when getTotalLength is supported
+    expect(mocks.gsapSetMock).toHaveBeenCalled();
+    expect(mocks.gsapToMock).toHaveBeenCalled();
+
+    // Smooth scroll controls wire CTA and unlocked chapter dots
+    fireEvent.click(screen.getByRole('button', { name: /Iniciar Caderno/i }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
+
+    fireEvent.click(screen.getByRole('button', { name: 'III · Firenze' }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#firenze');
+
+    expect(container.querySelector('#da-vinci')).toBeInTheDocument();
+    expect(container.querySelector('#epilogo')).toBeInTheDocument();
+  });
+
+  it('tracks active chapters via ScrollTrigger, unlocks dot VIII at Palermo, and switches chrome to dark at Epílogo', async () => {
+    const { container } = await renderReadyApp();
+
+    const heroEl = container.querySelector('#da-vinci');
+    const romaEl = container.querySelector('#roma');
+    const palermoEl = container.querySelector('#palermo');
+    const epilogoEl = container.querySelector('#epilogo');
+    const mainEl = screen.getByRole('main');
+
+    const heroTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === heroEl && typeof vars.onUpdate === 'function',
+    );
+    const romaTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === romaEl && typeof vars.onEnterBack === 'function',
+    );
+    const palermoTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === palermoEl && typeof vars.onEnter === 'function',
+    );
+    const epilogoTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === epilogoEl && typeof vars.onEnter === 'function',
+    );
+    const globalProgressTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === mainEl && typeof vars.onUpdate === 'function',
+    );
+
+    expect(heroTrigger).toBeDefined();
+    expect(romaTrigger).toBeDefined();
+    expect(palermoTrigger).toBeDefined();
+    expect(epilogoTrigger).toBeDefined();
+    expect(globalProgressTrigger).toBeDefined();
+
+    act(() => {
+      (heroTrigger?.onUpdate as (self: { progress: number }) => void)({ progress: 0.45 });
+      (globalProgressTrigger?.onUpdate as (self: { progress: number }) => void)({ progress: 0.72 });
+      (palermoTrigger?.onEnter as () => void)();
+    });
+
+    const header = container.querySelector('header[data-theme]') as HTMLElement;
+    expect(header).toBeInTheDocument();
+    expect(header).toHaveTextContent('TAVOLA VII / VIII');
+    expect(header).toHaveAttribute('data-theme', 'light');
+    expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '72%' });
+
+    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    expect(epilogueDot).toBeEnabled();
+
+    // Scrolling back up to Roma keeps dot VIII permanently unlocked
+    act(() => {
+      (romaTrigger?.onEnterBack as () => void)();
+    });
+    expect(header).toHaveTextContent('TAVOLA II / VIII');
+    expect(epilogueDot).toBeEnabled();
+
+    act(() => {
+      (epilogoTrigger?.onEnter as () => void)();
+    });
+
+    expect(header).toHaveTextContent('TAVOLA VIII / VIII');
+    expect(header).toHaveAttribute('data-theme', 'dark');
+
+    fireEvent.click(epilogueDot);
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#epilogo');
+  });
+
+  it('handles runaway Não dodges and reveals PROJETO APROVADO with Bruno Vidotto and Março 2027 on Sim', async () => {
+    await renderReadyApp();
+
+    const naoButton = screen.getByRole('button', { name: 'Não' });
+    fireEvent.pointerDown(naoButton);
+
+    const footnote = screen.getByTestId('dodge-footnote');
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+
+    const plate = screen.getByTestId('projeto-aprovado-plate');
+    expect(plate).toBeInTheDocument();
+    expect(screen.getByText('PROJETO APROVADO')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Vidotto')).toBeInTheDocument();
+    expect(screen.getByText('— Bruno Vidotto')).toBeInTheDocument();
+    expect(screen.getByText('Março 2027')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);
+  });
+
+  it('skips GSAP motion tweens under prefers-reduced-motion while keeping tracking active and reverting on unmount', async () => {
+    const { unmount } = await renderReadyApp({ reducedMotion: true });
+
+    expect(mocks.gsapContextSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.gsapFromMock).not.toHaveBeenCalled();
+    expect(mocks.gsapFromToMock).not.toHaveBeenCalled();
+    expect(mocks.gsapToMock).not.toHaveBeenCalled();
+    expect(mocks.scrollTriggerCreateSpy).toHaveBeenCalled();
+
+    unmount();
+    expect(mocks.contextRevertMock).toHaveBeenCalledTimes(1);
+  });
+});
