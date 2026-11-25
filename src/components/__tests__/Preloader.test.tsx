@@ -112,10 +112,9 @@ describe('Preloader', () => {
     const onReady = vi.fn();
     render(<Preloader imageUrls={['/a.webp']} onReady={onReady} />);
 
+    // Advance 0ms to flush microtasks only without advancing past CURTAIN_EXIT_MS (480ms)
     await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-      await vi.runAllTimersAsync();
+      await vi.advanceTimersByTimeAsync(0);
     });
 
     expect(onReady).toHaveBeenCalledTimes(1);
@@ -138,7 +137,9 @@ describe('Preloader', () => {
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1500);
-      await Promise.resolve();
+    });
+
+    await act(async () => {
       await vi.advanceTimersByTimeAsync(600);
     });
 

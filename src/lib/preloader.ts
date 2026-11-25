@@ -12,6 +12,14 @@ export interface PreloadResult {
   timedOut: boolean;
 }
 
+interface PreloadState {
+  loaded: number;
+  failed: number;
+  completed: number;
+  settled: boolean;
+  lastPercent: number;
+}
+
 const DEFAULT_TIMEOUT_MS = 5000;
 
 function defaultLoadImage(url: string): Promise<void> {
@@ -48,11 +56,64 @@ function getDefaultFontsReady(): Promise<unknown> {
   return Promise.resolve();
 }
 
+async function loadImageOutcome(
+  url: string,
+  loadImage: (url: string) => Promise<void>,
+): Promise<boolean> {
+  try {
+    await loadImage(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function settleFonts(fontsReady: Promise<unknown>): Promise<void> {
+  try {
+    await fontsReady;
+  } catch {
+    // Font readiness failures must never block entry.
+  }
+}
+
+function emitProgress(
+  state: PreloadState,
+  onProgress: ((percent: number) => void) | undefined,
+  rawPercent: number,
+): void {
+  if (state.settled) {
+    return;
+  }
+  const clamped = Math.max(0, Math.min(100, Math.round(rawPercent)));
+  if (clamped > state.lastPercent) {
+    state.lastPercent = clamped;
+    onProgress?.(clamped);
+  }
+}
+
+function recordUnit(
+  state: PreloadState,
+  totalUnits: number,
+  onProgress: ((percent: number) => void) | undefined,
+  imageSuccess?: boolean,
+): void {
+  if (state.settled) {
+    return;
+  }
+  if (imageSuccess === true) {
+    state.loaded += 1;
+  } else if (imageSuccess === false) {
+    state.failed += 1;
+  }
+  state.completed += 1;
+  emitProgress(state, onProgress, (state.completed / totalUnits) * 100);
+}
+
 /**
  * Preloads architectural photography and web fonts concurrently with a safety
  * timeout cap so slow or failed network requests never block entry.
  */
-export function preloadAssets(options: PreloadOptions): Promise<PreloadResult> {
+export async function preloadAssets(options: PreloadOptions): Promise<PreloadResult> {
   const {
     imageUrls,
     fontsReady = getDefaultFontsReady(),
@@ -62,73 +123,43 @@ export function preloadAssets(options: PreloadOptions): Promise<PreloadResult> {
   } = options;
 
   const totalUnits = imageUrls.length + 1;
-  let loaded = 0;
-  let failed = 0;
-  let completed = 0;
-  let settled = false;
-  let lastPercent = -1;
-
-  const emitProgress = (rawPercent: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(rawPercent)));
-    if (clamped > lastPercent) {
-      lastPercent = clamped;
-      onProgress?.(clamped);
-    }
+  const state: PreloadState = {
+    loaded: 0,
+    failed: 0,
+    completed: 0,
+    settled: false,
+    lastPercent: -1,
   };
 
-  emitProgress(0);
+  emitProgress(state, onProgress, 0);
 
-  return new Promise((resolve) => {
-    let timerId: ReturnType<typeof setTimeout> | undefined;
+  const tasks = [
+    ...imageUrls.map(async (url) => {
+      const ok = await loadImageOutcome(url, loadImage);
+      recordUnit(state, totalUnits, onProgress, ok);
+    }),
+    settleFonts(fontsReady).then(() => {
+      recordUnit(state, totalUnits, onProgress);
+    }),
+  ];
 
-    const finalize = (timedOut: boolean) => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      if (timerId !== undefined) {
-        clearTimeout(timerId);
-      }
-      emitProgress(100);
-      resolve({ loaded, failed, timedOut });
-    };
-
-    timerId = setTimeout(() => {
-      finalize(true);
-    }, Math.max(0, timeoutMs));
-
-    const markUnitComplete = () => {
-      if (settled) {
-        return;
-      }
-      completed += 1;
-      emitProgress((completed / totalUnits) * 100);
-    };
-
-    const imageTasks = imageUrls.map((url) =>
-      Promise.resolve()
-        .then(() => loadImage(url))
-        .then(
-          () => {
-            if (!settled) {
-              loaded += 1;
-            }
-          },
-          () => {
-            if (!settled) {
-              failed += 1;
-            }
-          },
-        )
-        .finally(markUnitComplete),
-    );
-
-    const fontTask = Promise.resolve(fontsReady)
-      .catch(() => undefined)
-      .finally(markUnitComplete);
-
-    void Promise.all([...imageTasks, fontTask]).then(() => {
-      finalize(false);
-    });
+  let timerId: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<boolean>((resolve) => {
+    timerId = setTimeout(() => resolve(true), Math.max(0, timeoutMs));
   });
+
+  const timedOut = await Promise.race([
+    Promise.all(tasks).then(() => false),
+    timeoutPromise,
+  ]);
+
+  clearTimeout(timerId);
+  emitProgress(state, onProgress, 100);
+  state.settled = true;
+
+  return {
+    loaded: state.loaded,
+    failed: state.failed,
+    timedOut,
+  };
 }
