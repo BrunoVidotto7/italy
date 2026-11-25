@@ -1,0 +1,207 @@
+import { type JSX, useEffect, useRef, useState } from 'react';
+import { preloadAssets } from '../lib/preloader';
+
+export interface PreloaderProps {
+  imageUrls: readonly string[];
+  onReady: () => void;
+  timeoutMs?: number;
+}
+
+type CurtainPhase = 'loading' | 'exiting' | 'done';
+
+const COMPASS_RADIUS = 68;
+const COMPASS_CIRCUMFERENCE = 2 * Math.PI * COMPASS_RADIUS;
+const CURTAIN_EXIT_MS = 480;
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getStatusLabel(percent: number): string {
+  if (percent >= 100) {
+    return 'CODEX PRONTO';
+  }
+  if (percent >= 45) {
+    return 'PREPARANDO TAVOLE';
+  }
+  return 'CALIBRANDO PROPORZIONI';
+}
+
+/**
+ * Full-viewport parchment preloader curtain featuring a Da Vinci compass arc,
+ * tabular progress readout, and smooth curtain lift once assets settle.
+ */
+export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JSX.Element | null {
+  const [percent, setPercent] = useState(0);
+  const [phase, setPhase] = useState<CurtainPhase>('loading');
+  const onReadyRef = useRef(onReady);
+  const readyCalledRef = useRef(false);
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const completeReady = () => {
+      if (cancelled) {
+        return;
+      }
+      setPhase('done');
+      if (!readyCalledRef.current) {
+        readyCalledRef.current = true;
+        onReadyRef.current();
+      }
+    };
+
+    void preloadAssets({
+      imageUrls,
+      timeoutMs,
+      onProgress: (nextPercent) => {
+        if (!cancelled) {
+          setPercent(nextPercent);
+        }
+      },
+    }).then(() => {
+      if (cancelled) {
+        return;
+      }
+      setPercent(100);
+
+      if (prefersReducedMotion()) {
+        completeReady();
+        return;
+      }
+
+      setPhase('exiting');
+      exitTimer = setTimeout(completeReady, CURTAIN_EXIT_MS);
+    });
+
+    return () => {
+      cancelled = true;
+      if (exitTimer !== undefined) {
+        clearTimeout(exitTimer);
+      }
+    };
+  }, [imageUrls, timeoutMs]);
+
+  if (phase === 'done') {
+    return null;
+  }
+
+  const clampedPercent = Math.max(0, Math.min(100, percent));
+  const formattedPercent = String(Math.round(clampedPercent)).padStart(2, '0');
+  const strokeDashoffset = COMPASS_CIRCUMFERENCE * (1 - clampedPercent / 100);
+  const isExiting = phase === 'exiting';
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Caricamento Codex Italiae"
+      className={[
+        'fixed inset-0 z-50 flex flex-col items-center justify-center',
+        'bg-[#d8cbb8] text-[var(--color-ink)] select-none',
+        'transition-[opacity,transform] duration-500 ease-out',
+        isExiting ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0',
+      ].join(' ')}
+    >
+      <div aria-hidden="true" className="paper-grain absolute inset-0" />
+
+      <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
+        <p className="codex-eyebrow text-[var(--color-ink-muted)]">CODEX · ITALIA</p>
+
+        <svg
+          data-testid="preloader-compass"
+          viewBox="0 0 180 180"
+          width="180"
+          height="180"
+          aria-hidden="true"
+          className="overflow-visible"
+        >
+          {/* Outer architectural drafting ring */}
+          <circle
+            cx="90"
+            cy="90"
+            r="80"
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeOpacity="0.16"
+            strokeWidth="0.75"
+            strokeDasharray="2 4"
+          />
+
+          {/* Base track for compass progress arc */}
+          <circle
+            cx="90"
+            cy="90"
+            r={COMPASS_RADIUS}
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+          />
+
+          {/* Golden-ratio crosshair axes */}
+          <line
+            x1="90"
+            y1="8"
+            x2="90"
+            y2="172"
+            stroke="var(--color-ink)"
+            strokeOpacity="0.14"
+            strokeWidth="0.75"
+          />
+          <line
+            x1="8"
+            y1="90"
+            x2="172"
+            y2="90"
+            stroke="var(--color-ink)"
+            strokeOpacity="0.14"
+            strokeWidth="0.75"
+          />
+
+          {/* Da Vinci drafting compass legs */}
+          <g stroke="var(--color-ink)" strokeWidth="1.1" strokeLinecap="round" opacity="0.78">
+            <line x1="90" y1="36" x2="64" y2="124" />
+            <line x1="90" y1="36" x2="116" y2="124" />
+            <path d="M 73 96 A 24 24 0 0 0 107 96" fill="none" stroke="var(--color-sienna)" />
+            <circle cx="90" cy="36" r="4" fill="#d8cbb8" />
+            <line x1="90" y1="26" x2="90" y2="32" />
+          </g>
+
+          {/* Animated compass progress arc */}
+          <circle
+            data-testid="preloader-compass-arc"
+            cx="90"
+            cy="90"
+            r={COMPASS_RADIUS}
+            fill="none"
+            stroke="var(--color-sienna)"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeDasharray={COMPASS_CIRCUMFERENCE}
+            strokeDashoffset={strokeDashoffset}
+            transform="rotate(-90 90 90)"
+          />
+        </svg>
+
+        <div className="flex flex-col items-center gap-2">
+          <span
+            data-testid="preloader-percent"
+            className="font-display text-4xl tracking-tight tabular-nums text-[var(--color-ink)]"
+          >
+            {formattedPercent}
+          </span>
+          <p className="codex-eyebrow text-[var(--color-ink-muted)]">{getStatusLabel(clampedPercent)}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
