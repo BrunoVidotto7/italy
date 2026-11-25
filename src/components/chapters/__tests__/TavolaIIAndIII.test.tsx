@@ -31,6 +31,17 @@ describe('Tavola II (Roma) & Tavola III (Florença)', () => {
       expect(svg).toHaveAttribute('data-active-order', 'dorico');
       expect(svg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
 
+      const viewBoxParts = (svg.getAttribute('viewBox') ?? '').split(' ').map(Number);
+      const viewBoxWidth = viewBoxParts[2] ?? 0;
+      const rightMarginTexts = Array.from(svg.querySelectorAll('text')).filter((el) =>
+        /(ÁTICO|CORÍNTIO|JÔNICO|DÓRICO)/i.test(el.textContent ?? ''),
+      );
+      expect(rightMarginTexts.length).toBe(4);
+      for (const label of rightMarginTexts) {
+        const labelX = Number(label.getAttribute('x'));
+        expect(viewBoxWidth - labelX).toBeGreaterThanOrEqual(120);
+      }
+
       const doricoBtn = screen.getByRole('button', { name: /I\. Dórico/i });
       const jonicoBtn = screen.getByRole('button', { name: /II\. Jônico/i });
       const corintioBtn = screen.getByRole('button', { name: /III\. Coríntio/i });

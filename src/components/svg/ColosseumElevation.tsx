@@ -237,7 +237,7 @@ export function ColosseumElevation({ activeOrder }: ColosseumElevationProps): JS
     <svg
       data-testid="colosseum-svg"
       data-active-order={activeOrder}
-      viewBox="0 0 490 326"
+      viewBox="0 0 560 326"
       role="img"
       aria-label="Diagrama de elevação arquitetônica do Anfiteatro Flaviano destacando as três ordens clássicas"
       className="h-auto w-full select-none"
@@ -246,7 +246,7 @@ export function ColosseumElevation({ activeOrder }: ColosseumElevationProps): JS
       <line
         x1={36}
         y1={296}
-        x2={456}
+        x2={536}
         y2={296}
         stroke="#2c2c2c"
         strokeWidth={1.2}
