@@ -82,49 +82,76 @@ function getLogicalButtonRect(
   };
 }
 
+function measurePositiveRect(el: HTMLElement | null): DOMRect | null {
+  if (!el) {
+    return null;
+  }
+  const rect = el.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 ? rect : null;
+}
+
+function readMeasuredSize(
+  rect: DOMRect | null,
+  fallbackWidth: number,
+  fallbackHeight: number,
+): { width: number; height: number } {
+  return rect
+    ? { width: rect.width, height: rect.height }
+    : { width: fallbackWidth, height: fallbackHeight };
+}
+
+function toRelativeRect(
+  childRect: DOMRect | null,
+  arenaRect: DOMRect | null,
+  fallback: Rect,
+): Rect {
+  if (childRect && arenaRect) {
+    return {
+      x: childRect.left - arenaRect.left,
+      y: childRect.top - arenaRect.top,
+      width: childRect.width,
+      height: childRect.height,
+    };
+  }
+  return fallback;
+}
+
 function resolveArenaGeometry(
   arenaEl: HTMLDivElement | null,
   simEl: HTMLButtonElement | null,
   naoEl: HTMLButtonElement | null,
   currentNaoPos: Point | null,
 ): ArenaGeometry {
-  const arenaRect = arenaEl?.getBoundingClientRect();
-  const arenaHasSize = Boolean(arenaRect && arenaRect.width > 0 && arenaRect.height > 0);
-  const arenaWidth = arenaHasSize && arenaRect ? arenaRect.width : DEFAULT_ARENA_WIDTH;
-  const arenaHeight = arenaHasSize && arenaRect ? arenaRect.height : DEFAULT_ARENA_HEIGHT;
+  const arenaRect = measurePositiveRect(arenaEl);
+  const simRect = measurePositiveRect(simEl);
+  const naoRect = measurePositiveRect(naoEl);
 
-  const simRectRaw = simEl?.getBoundingClientRect();
-  const simHasSize = Boolean(simRectRaw && simRectRaw.width > 0 && simRectRaw.height > 0);
-  const simWidth = simHasSize && simRectRaw ? simRectRaw.width : DEFAULT_BUTTON_WIDTH;
-  const simHeight = simHasSize && simRectRaw ? simRectRaw.height : DEFAULT_BUTTON_HEIGHT;
+  const arenaSize = readMeasuredSize(arenaRect, DEFAULT_ARENA_WIDTH, DEFAULT_ARENA_HEIGHT);
+  const simSize = readMeasuredSize(simRect, DEFAULT_BUTTON_WIDTH, DEFAULT_BUTTON_HEIGHT);
+  const naoSize = readMeasuredSize(naoRect, DEFAULT_BUTTON_WIDTH, DEFAULT_BUTTON_HEIGHT);
 
-  const avoidRect: Rect =
-    arenaHasSize && simHasSize && arenaRect && simRectRaw
-      ? {
-          x: simRectRaw.left - arenaRect.left,
-          y: simRectRaw.top - arenaRect.top,
-          width: simWidth,
-          height: simHeight,
-        }
-      : {
-          x: arenaWidth / 2 - 120,
-          y: arenaHeight / 2 - simHeight / 2,
-          width: simWidth,
-          height: simHeight,
-        };
+  const avoidRect = toRelativeRect(simRect, arenaRect, {
+    x: arenaSize.width / 2 - 120,
+    y: arenaSize.height / 2 - simSize.height / 2,
+    width: simSize.width,
+    height: simSize.height,
+  });
 
-  const naoRectRaw = naoEl?.getBoundingClientRect();
-  const naoHasSize = Boolean(naoRectRaw && naoRectRaw.width > 0 && naoRectRaw.height > 0);
-  const buttonWidth = naoHasSize && naoRectRaw ? naoRectRaw.width : DEFAULT_BUTTON_WIDTH;
-  const buttonHeight = naoHasSize && naoRectRaw ? naoRectRaw.height : DEFAULT_BUTTON_HEIGHT;
+  const measuredNaoPos = toRelativeRect(naoRect, arenaRect, {
+    x: arenaSize.width / 2 + 16,
+    y: arenaSize.height / 2 - naoSize.height / 2,
+    width: naoSize.width,
+    height: naoSize.height,
+  });
 
-  const currentPos: Point =
-    currentNaoPos ??
-    (arenaHasSize && naoHasSize && arenaRect && naoRectRaw
-      ? { x: naoRectRaw.left - arenaRect.left, y: naoRectRaw.top - arenaRect.top }
-      : { x: arenaWidth / 2 + 16, y: arenaHeight / 2 - buttonHeight / 2 });
-
-  return { arenaWidth, arenaHeight, buttonWidth, buttonHeight, avoidRect, currentPos };
+  return {
+    arenaWidth: arenaSize.width,
+    arenaHeight: arenaSize.height,
+    buttonWidth: naoSize.width,
+    buttonHeight: naoSize.height,
+    avoidRect,
+    currentPos: currentNaoPos ?? { x: measuredNaoPos.x, y: measuredNaoPos.y },
+  };
 }
 
 function getDodgeFootnote(dodgeCount: number): string | null {
@@ -170,6 +197,66 @@ interface ActInviteArenaProps {
   naoButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
+function buildNaoButtonStyle(naoPos: Point | null, reducedMotion: boolean): CSSProperties {
+  const transitionDuration = reducedMotion ? '0ms' : '260ms';
+  if (naoPos) {
+    return {
+      left: `${naoPos.x}px`,
+      top: `${naoPos.y}px`,
+      transitionDuration,
+    };
+  }
+  return {
+    left: 'calc(50% + 14px)',
+    top: 'calc(50% - 23px)',
+    transitionDuration,
+  };
+}
+
+function isDuplicateTouchStart(lastTouchTs: number, timeStamp: number): boolean {
+  return lastTouchTs >= 0 && Math.abs(timeStamp - lastTouchTs) < 80;
+}
+
+function useNaoPressHandlers(onDodge: () => void) {
+  const pressStateRef = useRef<{ awaitingClick: boolean; lastTouchPointerTimestamp: number }>({
+    awaitingClick: false,
+    lastTouchPointerTimestamp: -1,
+  });
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>): void => {
+    pressStateRef.current.awaitingClick = true;
+    if (event.pointerType === 'touch') {
+      pressStateRef.current.lastTouchPointerTimestamp = event.timeStamp;
+    }
+    onDodge();
+  };
+
+  const onPointerCancel = (): void => {
+    pressStateRef.current.awaitingClick = false;
+  };
+
+  const onTouchStart = (timeStamp: number): void => {
+    const lastTouchTs = pressStateRef.current.lastTouchPointerTimestamp;
+    pressStateRef.current.lastTouchPointerTimestamp = -1;
+    if (isDuplicateTouchStart(lastTouchTs, timeStamp)) {
+      return;
+    }
+    pressStateRef.current.awaitingClick = true;
+    onDodge();
+  };
+
+  const onClick = (event: ReactMouseEvent<HTMLButtonElement>): void => {
+    event.preventDefault();
+    const shouldSkipFollowUpClick = pressStateRef.current.awaitingClick && event.detail > 0;
+    pressStateRef.current.awaitingClick = false;
+    if (!shouldSkipFollowUpClick) {
+      onDodge();
+    }
+  };
+
+  return { onPointerDown, onPointerCancel, onTouchStart, onClick };
+}
+
 function ActInviteArena({
   dodgeCount,
   naoPos,
@@ -179,26 +266,10 @@ function ActInviteArena({
   simButtonRef,
   naoButtonRef,
 }: ActInviteArenaProps): JSX.Element {
-  const pressStateRef = useRef<{ awaitingClick: boolean; lastTouchPointerTimestamp: number }>({
-    awaitingClick: false,
-    lastTouchPointerTimestamp: -1,
-  });
-
+  const pressHandlers = useNaoPressHandlers(onDodge);
   const simScale = Math.min(1.24, 1 + dodgeCount * 0.04);
-  const reducedMotion = prefersReducedMotion();
+  const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion());
   const footnote = getDodgeFootnote(dodgeCount);
-
-  const naoStyle: CSSProperties = naoPos
-    ? {
-        left: `${naoPos.x}px`,
-        top: `${naoPos.y}px`,
-        transitionDuration: reducedMotion ? '0ms' : '260ms',
-      }
-    : {
-        left: 'calc(50% + 14px)',
-        top: 'calc(50% - 23px)',
-        transitionDuration: reducedMotion ? '0ms' : '260ms',
-      };
 
   const handleArenaMouseMove = (event: ReactMouseEvent<HTMLDivElement>): void => {
     const arenaEl = arenaRef.current;
@@ -210,35 +281,6 @@ function ActInviteArena({
     if (isPointerNearButton(event.clientX, event.clientY, targetRect, PROXIMITY_THRESHOLD_PX)) {
       onDodge();
     }
-  };
-
-  const handleNaoPointerDown = (event: ReactPointerEvent<HTMLButtonElement>): void => {
-    pressStateRef.current.awaitingClick = true;
-    if (event.pointerType === 'touch') {
-      pressStateRef.current.lastTouchPointerTimestamp = event.timeStamp;
-    }
-    onDodge();
-  };
-
-  const handleNaoTouchStart = (timeStamp: number): void => {
-    const lastTouchTs = pressStateRef.current.lastTouchPointerTimestamp;
-    if (lastTouchTs >= 0 && Math.abs(timeStamp - lastTouchTs) < 80) {
-      pressStateRef.current.lastTouchPointerTimestamp = -1;
-      return;
-    }
-    pressStateRef.current.lastTouchPointerTimestamp = -1;
-    pressStateRef.current.awaitingClick = true;
-    onDodge();
-  };
-
-  const handleNaoClick = (event: ReactMouseEvent<HTMLButtonElement>): void => {
-    event.preventDefault();
-    if (pressStateRef.current.awaitingClick && event.detail > 0) {
-      pressStateRef.current.awaitingClick = false;
-      return;
-    }
-    pressStateRef.current.awaitingClick = false;
-    onDodge();
   };
 
   return (
@@ -291,12 +333,10 @@ function ActInviteArena({
           ref={naoButtonRef}
           type="button"
           onMouseEnter={onDodge}
-          onPointerDown={handleNaoPointerDown}
-          onPointerCancel={() => {
-            pressStateRef.current.awaitingClick = false;
-          }}
-          onTouchStart={(event) => handleNaoTouchStart(event.timeStamp)}
-          onClick={handleNaoClick}
+          onPointerDown={pressHandlers.onPointerDown}
+          onPointerCancel={pressHandlers.onPointerCancel}
+          onTouchStart={(event) => pressHandlers.onTouchStart(event.timeStamp)}
+          onClick={pressHandlers.onClick}
           style={naoStyle}
           className="absolute z-10 inline-flex min-w-[106px] touch-none items-center justify-center rounded-[2px] border border-[var(--color-parchment)]/80 bg-transparent px-7 py-3.5 font-sans text-[0.8125rem] leading-none font-medium tracking-[0.08em] uppercase text-[var(--color-ceremony-text)] transition-[left,top,border-color,color] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--color-ochre)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ochre)] cursor-pointer"
         >
@@ -346,7 +386,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
       <article
         data-testid="projeto-aprovado-plate"
         aria-label="Prancha final Projeto Aprovado"
-        className="relative z-10 w-full max-w-3xl border border-[var(--color-ink)] bg-[var(--color-parchment)] p-2.5 text-[var(--color-ink)] shadow-2xl sm:p-3.5"
+        className="relative z-10 w-full max-w-3xl border border-[var(--color-ink)] bg-[var(--color-parchment)] p-2.5 text-[var(--color-ink)] sm:p-3.5"
       >
         <div className="flex flex-col gap-7 border border-[var(--color-ink)]/75 px-5 py-8 sm:px-10 sm:py-11">
           {/* Top stamp & title block header */}

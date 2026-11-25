@@ -205,6 +205,7 @@ describe('TavolaVIIIInvite', () => {
     const plate = screen.getByTestId('projeto-aprovado-plate');
     expect(plate).toBeInTheDocument();
     expect(plate.className).toContain('--color-parchment');
+    expect(plate.className).not.toMatch(/\bshadow-/);
     expect(screen.getByText(PERSONAL_CONFIG.approvalStampLabel)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.projectTitle)).toBeInTheDocument();
     expect(screen.getByText(/Isabela \(Zamel\)/i)).toBeInTheDocument();
