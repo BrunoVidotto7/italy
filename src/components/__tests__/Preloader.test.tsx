@@ -64,6 +64,7 @@ describe('Preloader', () => {
     }
     vi.stubGlobal('Image', ControlledImage);
 
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const onReady = vi.fn();
     render(<Preloader imageUrls={['/a.webp', '/b.webp']} onReady={onReady} />);
 
@@ -101,6 +102,7 @@ describe('Preloader', () => {
     });
 
     expect(onReady).toHaveBeenCalledTimes(1);
+    expect(warnSpy).not.toHaveBeenCalled();
     expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
   });
 
@@ -112,7 +114,7 @@ describe('Preloader', () => {
     const onReady = vi.fn();
     render(<Preloader imageUrls={['/a.webp']} onReady={onReady} />);
 
-    // Advance 0ms to flush microtasks only without advancing past CURTAIN_EXIT_MS (480ms)
+    // Advance 0ms to flush microtasks only without advancing past CURTAIN_EXIT_MS (500ms)
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0);
     });
@@ -121,7 +123,7 @@ describe('Preloader', () => {
     expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
   });
 
-  it('completes via safety timeout and calls onReady if an asset stalls', async () => {
+  it('completes via safety timeout, logs a single warning, and calls onReady if an asset stalls', async () => {
     vi.useFakeTimers();
     stubMatchMedia(false);
 
@@ -132,6 +134,7 @@ describe('Preloader', () => {
     }
     vi.stubGlobal('Image', StalledImage);
 
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const onReady = vi.fn();
     render(<Preloader imageUrls={['/stalled.webp']} onReady={onReady} timeoutMs={1500} />);
 
@@ -143,6 +146,24 @@ describe('Preloader', () => {
       await vi.advanceTimersByTimeAsync(600);
     });
 
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(onReady).toHaveBeenCalledTimes(1);
+  });
+
+  it('logs a single warning when one or more images fail to preload', async () => {
+    vi.useFakeTimers();
+    stubMatchMedia(true);
+    stubImmediateImages({ failUrls: ['/broken.webp'] });
+
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onReady = vi.fn();
+    render(<Preloader imageUrls={['/ok.webp', '/broken.webp']} onReady={onReady} />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(warnSpy).toHaveBeenCalledTimes(1);
     expect(onReady).toHaveBeenCalledTimes(1);
   });
 

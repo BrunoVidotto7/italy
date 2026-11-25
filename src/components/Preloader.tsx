@@ -1,5 +1,6 @@
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { preloadAssets } from '../lib/preloader';
+import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface PreloaderProps {
   imageUrls: readonly string[];
@@ -11,14 +12,7 @@ type CurtainPhase = 'loading' | 'exiting' | 'done';
 
 const COMPASS_RADIUS = 68;
 const COMPASS_CIRCUMFERENCE = 2 * Math.PI * COMPASS_RADIUS;
-const CURTAIN_EXIT_MS = 480;
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
+const CURTAIN_EXIT_MS = 500;
 
 function getStatusLabel(percent: number): string {
   if (percent >= 100) {
@@ -53,9 +47,14 @@ function useAssetPreload(
           setPercent(nextPercent);
         }
       },
-    }).then(() => {
+    }).then((result) => {
       if (cancelled) {
         return;
+      }
+      if (result.failed > 0 || result.timedOut) {
+        console.warn(
+          `[Preloader] Preload completed with warnings (loaded=${result.loaded}, failed=${result.failed}, timedOut=${String(result.timedOut)}).`,
+        );
       }
       setPercent(100);
       onSettledRef.current();
@@ -166,7 +165,7 @@ function DaVinciCompass({ percent }: { percent: number }): JSX.Element {
         <line x1="90" y1="36" x2="64" y2="124" />
         <line x1="90" y1="36" x2="116" y2="124" />
         <path d="M 73 96 A 24 24 0 0 0 107 96" fill="none" stroke="var(--color-sienna)" />
-        <circle cx="90" cy="36" r="4" fill="#d8cbb8" />
+        <circle cx="90" cy="36" r="4" fill="var(--color-parchment)" />
         <line x1="90" y1="26" x2="90" y2="32" />
       </g>
 
@@ -213,10 +212,10 @@ export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JS
     <div
       role="status"
       aria-live="polite"
-      aria-label="Caricamento Codex Italiae"
+      aria-label="Carregando Codex Italiae"
       className={[
         'fixed inset-0 z-50 flex flex-col items-center justify-center',
-        'bg-[#d8cbb8] text-[var(--color-ink)] select-none',
+        'bg-[var(--color-parchment)] text-[var(--color-ink)] select-none',
         'transition-[opacity,transform] duration-500 ease-out',
         isExiting ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0',
       ].join(' ')}

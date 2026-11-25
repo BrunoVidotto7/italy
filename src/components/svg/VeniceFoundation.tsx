@@ -86,7 +86,7 @@ export function VeniceFoundation({ submerged }: VeniceFoundationProps): JSX.Elem
       />
       <text
         x={32}
-        y={124}
+        y={145}
         fill="#595855"
         fontSize="8.5"
         fontFamily="var(--font-sans)"
@@ -95,9 +95,9 @@ export function VeniceFoundation({ submerged }: VeniceFoundationProps): JSX.Elem
         LINHA D&apos;ÁGUA
       </text>
       <text
-        x={528}
-        y={124}
-        textAnchor="end"
+        x={280}
+        y={126}
+        textAnchor="middle"
         fill={submerged ? '#9a5b1f' : '#595855'}
         fontSize="8.5"
         fontFamily="var(--font-sans)"

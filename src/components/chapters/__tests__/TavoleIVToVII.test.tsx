@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
 import { TavolaIVNapoli } from '../TavolaIVNapoli';
@@ -143,33 +143,45 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(img3).toHaveAttribute('src', CHAPTER_IMAGES.amalfi3);
 
       const svg = screen.getByTestId('amalfi-contours-svg');
+      const mobileSvg = screen.getByTestId('amalfi-contours-mobile-svg');
       expect(svg).toBeInTheDocument();
+      expect(mobileSvg).toBeInTheDocument();
+      expect(svg).toHaveAttribute('viewBox', '0 0 800 420');
+      expect(svg).toHaveClass('hidden', 'md:block');
+      expect(mobileSvg).toHaveAttribute('viewBox', '0 0 360 1440');
+      expect(mobileSvg).toHaveClass('md:hidden');
       expect(svg).toHaveAttribute('data-contours', 'false');
+      expect(mobileSvg).toHaveAttribute('data-contours', 'false');
       expect(svg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
+      expect(mobileSvg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
 
       const toggleBtn = screen.getByRole('button', { name: /Curvas de Nível/i });
       expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
       expect(screen.queryByText('+240m')).not.toBeInTheDocument();
     });
 
-    it('toggles topographic elevation labels (+0m, +80m, +160m, +240m) when Curvas de Nível is clicked', () => {
+    it('toggles topographic elevation labels (+0m, +80m, +160m, +240m) on desktop and mobile SVGs when Curvas de Nível is clicked', () => {
       render(<TavolaVIAmalfi />);
 
       const svg = screen.getByTestId('amalfi-contours-svg');
+      const mobileSvg = screen.getByTestId('amalfi-contours-mobile-svg');
       const toggleBtn = screen.getByRole('button', { name: /Curvas de Nível/i });
 
       fireEvent.click(toggleBtn);
 
       expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
       expect(svg).toHaveAttribute('data-contours', 'true');
+      expect(mobileSvg).toHaveAttribute('data-contours', 'true');
 
       for (const elevation of ['+0m', '+80m', '+160m', '+240m']) {
-        expect(screen.getByText(elevation)).toBeInTheDocument();
+        expect(within(svg).getByText(elevation)).toBeInTheDocument();
+        expect(within(mobileSvg).getByText(elevation)).toBeInTheDocument();
       }
 
       fireEvent.click(toggleBtn);
       expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
       expect(svg).toHaveAttribute('data-contours', 'false');
+      expect(mobileSvg).toHaveAttribute('data-contours', 'false');
       expect(screen.queryByText('+240m')).not.toBeInTheDocument();
     });
   });

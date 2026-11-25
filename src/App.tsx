@@ -14,6 +14,7 @@ import { TavolaVVenezia } from './components/chapters/TavolaVVenezia';
 import { ALL_PRELOAD_IMAGES, CHAPTERS, type ChapterId } from './content/chapters';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { canJumpToChapter, shouldUnlockEpilogue } from './lib/navigationState';
+import { prefersReducedMotion } from './lib/reducedMotion';
 
 interface ChoreographyCallbacks {
   onGlobalProgress: (progress: number) => void;
@@ -33,20 +34,17 @@ function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
 }
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 function getPathLengthSafe(element: Element): number | null {
   const candidate = element as Partial<SVGGeometryElement>;
   if (typeof candidate.getTotalLength !== 'function') {
     return null;
   }
-  const length = candidate.getTotalLength();
-  return Number.isFinite(length) && length > 0 ? length : null;
+  try {
+    const length = candidate.getTotalLength();
+    return Number.isFinite(length) && length > 0 ? length : null;
+  } catch {
+    return null;
+  }
 }
 
 function measureDrawablePaths(svg: SVGSVGElement): DrawablePath[] {

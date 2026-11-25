@@ -8,6 +8,7 @@ import {
   projectPoint3D,
   rotatePoint3D,
 } from '../lib/davinciGeometry';
+import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface DaVinciCanvasProps {
   showGoldenMesh: boolean;
@@ -59,13 +60,6 @@ function clamp01(value: number): number {
     return 0;
   }
   return Math.min(1, Math.max(0, value));
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function resolveCanvasMetrics(canvas: HTMLCanvasElement): CanvasMetrics | null {

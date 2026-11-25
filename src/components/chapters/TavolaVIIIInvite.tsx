@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { CHAPTERS } from '../../content/chapters';
 import { PERSONAL_CONFIG } from '../../content/personal';
+import { prefersReducedMotion } from '../../lib/reducedMotion';
 import { type Rect, computeRunawayPosition } from '../../lib/runawayPosition';
 import { CelebrationCanvas } from '../CelebrationCanvas';
 import { ItinerarySchematic } from '../svg/ItinerarySchematic';
@@ -36,13 +37,6 @@ const DEFAULT_ARENA_HEIGHT = 240;
 const DEFAULT_BUTTON_WIDTH = 110;
 const DEFAULT_BUTTON_HEIGHT = 46;
 const PROXIMITY_THRESHOLD_PX = 24;
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 function isPointerNearButton(
   clientX: number,

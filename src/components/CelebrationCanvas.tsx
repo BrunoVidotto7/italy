@@ -1,4 +1,5 @@
 import { type JSX, useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface CelebrationCanvasProps {
   className?: string;
@@ -34,13 +35,6 @@ function clampDpr(rawDpr: number): number {
     return 1;
   }
   return Math.min(3, Math.max(1, rawDpr));
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function resolveCanvasMetrics(canvas: HTMLCanvasElement): CanvasMetrics | null {

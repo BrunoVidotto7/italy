@@ -100,6 +100,12 @@ describe('useSmoothScroll', () => {
     expect(mocks.lenisRafMock).toHaveBeenCalledWith(1500);
 
     act(() => {
+      result.current.scrollToSection('');
+      result.current.scrollToSection('#');
+    });
+    expect(mocks.lenisScrollToMock).not.toHaveBeenCalled();
+
+    act(() => {
       result.current.scrollToSection('firenze');
       result.current.scrollToTop();
     });

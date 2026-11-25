@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PERSONAL_CONFIG } from '../../../content/personal';
 import { TavolaVIIIInvite } from '../TavolaVIIIInvite';
@@ -119,6 +119,26 @@ describe('TavolaVIIIInvite', () => {
     expect(
       naoButton.style.left !== afterFirstLeft || naoButton.style.top !== afterFirstTop,
     ).toBe(true);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+  });
+
+  it('deduplicates combined touch pointerDown -> touchStart -> click(detail=1) to a single dodge and allows keyboard click(detail=0)', () => {
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+
+    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const footnote = screen.getByTestId('dodge-footnote');
+
+    const pointerDownEvent = createEvent.pointerDown(naoButton, { pointerType: 'touch' });
+    Object.defineProperty(pointerDownEvent, 'pointerType', { value: 'touch' });
+    fireEvent(naoButton, pointerDownEvent);
+    fireEvent.touchStart(naoButton);
+    fireEvent.click(naoButton, { detail: 1 });
+
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
+
+    // Keyboard activation (Enter / Space) dispatches click with detail: 0
+    fireEvent.click(naoButton, { detail: 0 });
     expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
   });
 

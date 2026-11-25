@@ -2,17 +2,11 @@ import { useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface SmoothScrollControls {
   scrollToSection: (slug: string) => void;
   scrollToTop: () => void;
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function getNativeScrollBehavior(): ScrollBehavior {
@@ -59,6 +53,9 @@ export function useSmoothScroll(enabled: boolean): SmoothScrollControls {
 
   const scrollToSection = useCallback((slug: string): void => {
     const cleanSlug = slug.replace(/^#/, '');
+    if (!cleanSlug) {
+      return;
+    }
     if (lenisRef.current) {
       lenisRef.current.scrollTo(`#${cleanSlug}`);
       return;

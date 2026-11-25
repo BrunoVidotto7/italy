@@ -107,6 +107,7 @@ vi.mock('gsap/ScrollTrigger', () => ({
   },
 }));
 
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { App } from '../App';
 
 function stubMatchMedia(reducedMotion: boolean) {
@@ -234,7 +235,7 @@ describe('App integration', () => {
 
     render(<App />);
 
-    expect(screen.getByRole('status', { name: /Caricamento Codex Italiae/i })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: /Carregando Codex Italiae/i })).toBeInTheDocument();
     expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
 
@@ -250,7 +251,8 @@ describe('App integration', () => {
 
     expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
-    expect(mocks.gsapRegisterPluginMock).toHaveBeenCalledTimes(2);
+    expect(mocks.gsapRegisterPluginMock).toHaveBeenCalled();
+    expect(mocks.gsapRegisterPluginMock).toHaveBeenCalledWith(ScrollTrigger);
     expect(mocks.gsapContextSpy).toHaveBeenCalledTimes(1);
     expect(mocks.lenisCtorSpy).toHaveBeenCalledTimes(1);
     expect(mocks.gsapFromMock).toHaveBeenCalled();
@@ -386,5 +388,39 @@ describe('App integration', () => {
 
     unmount();
     expect(mocks.contextRevertMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores SVG elements whose getTotalLength() throws during path measurement', async () => {
+    vi.useFakeTimers();
+    stubMatchMedia(false);
+    mockCanvasEnvironment();
+
+    Object.defineProperty(SVGElement.prototype, 'getTotalLength', {
+      configurable: true,
+      writable: true,
+      value: () => {
+        throw new Error('SVG geometry unavailable');
+      },
+    });
+
+    mocks.preloadAssetsMock.mockResolvedValue({
+      loaded: 9,
+      failed: 0,
+      timedOut: false,
+    });
+
+    render(<App />);
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(600);
+    });
+
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(mocks.gsapSetMock).not.toHaveBeenCalled();
   });
 });
