@@ -1,4 +1,4 @@
-import { type JSX, useEffect, useRef } from 'react';
+import { type JSX, type RefObject, useEffect, useRef } from 'react';
 import {
   GOLDEN_RATIO,
   type ProjectedPoint,
@@ -194,6 +194,74 @@ function drawCompassTicks(
   ctx.restore();
 }
 
+interface ProjectedEdge {
+  a: ProjectedPoint;
+  b: ProjectedPoint;
+  avgDepth: number;
+}
+
+function buildSortedPolyhedronEdges(
+  projected: ReadonlyArray<ProjectedPoint | null>,
+): ProjectedEdge[] {
+  const edges: ProjectedEdge[] = [];
+
+  for (const [aIdx, bIdx] of RHOMBICUBOCTAHEDRON_EDGES) {
+    const a = projected[aIdx];
+    const b = projected[bIdx];
+    if (a && b) {
+      edges.push({ a, b, avgDepth: (a.depth + b.depth) / 2 });
+    }
+  }
+
+  return edges.sort((lhs, rhs) => lhs.avgDepth - rhs.avgDepth);
+}
+
+function drawSinglePolyhedronEdge(ctx: CanvasRenderingContext2D, edge: ProjectedEdge): void {
+  if (edge.avgDepth >= 0) {
+    ctx.setLineDash([]);
+    ctx.lineWidth = 1.2 + edge.avgDepth * 0.45;
+    ctx.globalAlpha = 0.48 + edge.avgDepth * 0.42;
+  } else {
+    const depthRatio = clamp01((edge.avgDepth + 1) / 2);
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 0.85;
+    ctx.globalAlpha = 0.16 + depthRatio * 0.2;
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(edge.a.x, edge.a.y);
+  ctx.lineTo(edge.b.x, edge.b.y);
+  ctx.stroke();
+}
+
+function drawPolyhedronEdges(
+  ctx: CanvasRenderingContext2D,
+  sortedEdges: readonly ProjectedEdge[],
+): void {
+  ctx.strokeStyle = INK_COLOR;
+
+  for (const edge of sortedEdges) {
+    drawSinglePolyhedronEdge(ctx, edge);
+  }
+}
+
+function drawPolyhedronVertices(
+  ctx: CanvasRenderingContext2D,
+  projected: ReadonlyArray<ProjectedPoint | null>,
+): void {
+  ctx.setLineDash([]);
+  ctx.fillStyle = SIENNA_COLOR;
+
+  const validPoints = projected.filter((point): point is ProjectedPoint => point !== null);
+  for (const point of validPoints) {
+    const isFront = point.depth >= 0;
+    ctx.globalAlpha = isFront ? 0.68 : 0.26;
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, isFront ? 2.1 : 1.35, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function drawPolyhedron(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -206,49 +274,11 @@ function drawPolyhedron(
     return projectPoint3D(rotated, width, height, scale);
   });
 
-  const sortedEdges = RHOMBICUBOCTAHEDRON_EDGES.map(([aIdx, bIdx]) => {
-    const a = projected[aIdx];
-    const b = projected[bIdx];
-    const avgDepth = a && b ? (a.depth + b.depth) / 2 : -1;
-    return { a, b, avgDepth };
-  }).sort((lhs, rhs) => lhs.avgDepth - rhs.avgDepth);
+  const sortedEdges = buildSortedPolyhedronEdges(projected);
 
   ctx.save();
-  ctx.strokeStyle = INK_COLOR;
-
-  for (const edge of sortedEdges) {
-    if (!edge.a || !edge.b) {
-      continue;
-    }
-
-    const isFront = edge.avgDepth >= 0;
-    const depthRatio = clamp01((edge.avgDepth + 1) / 2);
-
-    ctx.setLineDash(isFront ? [] : [4, 4]);
-    ctx.lineWidth = isFront ? 1.2 + edge.avgDepth * 0.45 : 0.85;
-    ctx.globalAlpha = isFront ? 0.48 + edge.avgDepth * 0.42 : 0.16 + depthRatio * 0.2;
-
-    ctx.beginPath();
-    ctx.moveTo(edge.a.x, edge.a.y);
-    ctx.lineTo(edge.b.x, edge.b.y);
-    ctx.stroke();
-  }
-
-  ctx.setLineDash([]);
-  ctx.fillStyle = SIENNA_COLOR;
-
-  for (const point of projected) {
-    if (!point) {
-      continue;
-    }
-
-    const isFront = point.depth >= 0;
-    ctx.globalAlpha = isFront ? 0.68 : 0.26;
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, isFront ? 2.1 : 1.35, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
+  drawPolyhedronEdges(ctx, sortedEdges);
+  drawPolyhedronVertices(ctx, projected);
   ctx.restore();
 }
 
@@ -372,6 +402,97 @@ function advanceMotionState(
   state.goldenReveal += (targetGolden - state.goldenReveal) * (1 - Math.exp(-dt * 7));
 }
 
+function renderAnimatedFrame(
+  canvas: HTMLCanvasElement,
+  state: MotionState,
+  props: DaVinciCanvasProps,
+): void {
+  const ctx = canvas.getContext('2d');
+  const metrics = resolveCanvasMetrics(canvas);
+  if (!ctx || !metrics) {
+    return;
+  }
+
+  const scrollFactor = clamp01(props.scrollProgress);
+  drawDaVinciScene(ctx, metrics, {
+    rx: 0.38 + Math.sin(state.elapsed * 0.35) * 0.08 + state.tiltX + scrollFactor * 0.35,
+    ry: 0.55 + state.elapsed * 0.18 + state.tiltY + scrollFactor * 0.55,
+    rz: 0.12 + Math.cos(state.elapsed * 0.22) * 0.04,
+    goldenReveal: state.goldenReveal,
+    scrollFactor,
+  });
+}
+
+function subscribeReducedMotionCanvas(
+  canvas: HTMLCanvasElement,
+  propsRef: RefObject<DaVinciCanvasProps>,
+): () => void {
+  const redrawStatic = (): void => {
+    renderStaticScene(canvas, propsRef.current.showGoldenMesh, propsRef.current.scrollProgress);
+  };
+
+  const resizeObserver =
+    typeof ResizeObserver !== 'undefined' ? new ResizeObserver(redrawStatic) : null;
+  if (resizeObserver && canvas.parentElement) {
+    resizeObserver.observe(canvas.parentElement);
+  }
+
+  redrawStatic();
+  window.addEventListener('resize', redrawStatic, { passive: true });
+
+  return () => {
+    window.removeEventListener('resize', redrawStatic);
+    resizeObserver?.disconnect();
+  };
+}
+
+function startCanvasMotionLoop(
+  canvas: HTMLCanvasElement,
+  propsRef: RefObject<DaVinciCanvasProps>,
+): () => void {
+  const state: MotionState = {
+    elapsed: 0,
+    lastTimestamp: null,
+    tiltX: 0,
+    tiltY: 0,
+    targetTiltX: 0,
+    targetTiltY: 0,
+    goldenReveal: propsRef.current.showGoldenMesh ? 1 : 0,
+  };
+
+  const handlePointerMove = (event: PointerEvent): void => {
+    const vw = window.innerWidth || 1;
+    const vh = window.innerHeight || 1;
+    state.targetTiltX = -((event.clientY / vh) * 2 - 1) * 0.35;
+    state.targetTiltY = ((event.clientX / vw) * 2 - 1) * 0.45;
+  };
+
+  window.addEventListener('pointermove', handlePointerMove, { passive: true });
+
+  let isDisposed = false;
+  let rafId: number | null = null;
+
+  const tick = (timestamp: number): void => {
+    if (isDisposed) {
+      return;
+    }
+
+    advanceMotionState(state, timestamp, propsRef.current.showGoldenMesh);
+    renderAnimatedFrame(canvas, state, propsRef.current);
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  rafId = window.requestAnimationFrame(tick);
+
+  return () => {
+    isDisposed = true;
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+    }
+    window.removeEventListener('pointermove', handlePointerMove);
+  };
+}
+
 /**
  * High-DPR HTML5 2D Canvas rendering Leonardo da Vinci's De Divina Proportione
  * rhombicuboctahedron nested inside Vitruvian drafting geometry with damped pointer
@@ -388,10 +509,9 @@ export function DaVinciCanvas({ showGoldenMesh, scrollProgress }: DaVinciCanvasP
       hasMountedRef.current = true;
       return;
     }
-    if (!prefersReducedMotion() || !canvasRef.current) {
-      return;
+    if (prefersReducedMotion() && canvasRef.current) {
+      renderStaticScene(canvasRef.current, showGoldenMesh, scrollProgress);
     }
-    renderStaticScene(canvasRef.current, showGoldenMesh, scrollProgress);
   }, [showGoldenMesh, scrollProgress]);
 
   useEffect(() => {
@@ -400,79 +520,9 @@ export function DaVinciCanvas({ showGoldenMesh, scrollProgress }: DaVinciCanvasP
       return;
     }
 
-    if (prefersReducedMotion()) {
-      const redrawStatic = (): void => {
-        renderStaticScene(canvas, propsRef.current.showGoldenMesh, propsRef.current.scrollProgress);
-      };
-
-      const resizeObserver =
-        typeof ResizeObserver !== 'undefined' ? new ResizeObserver(redrawStatic) : null;
-      if (resizeObserver && canvas.parentElement) {
-        resizeObserver.observe(canvas.parentElement);
-      }
-
-      redrawStatic();
-      window.addEventListener('resize', redrawStatic, { passive: true });
-      return () => {
-        window.removeEventListener('resize', redrawStatic);
-        resizeObserver?.disconnect();
-      };
-    }
-
-    const state: MotionState = {
-      elapsed: 0,
-      lastTimestamp: null,
-      tiltX: 0,
-      tiltY: 0,
-      targetTiltX: 0,
-      targetTiltY: 0,
-      goldenReveal: propsRef.current.showGoldenMesh ? 1 : 0,
-    };
-
-    const handlePointerMove = (event: PointerEvent): void => {
-      const vw = window.innerWidth || 1;
-      const vh = window.innerHeight || 1;
-      state.targetTiltX = -((event.clientY / vh) * 2 - 1) * 0.35;
-      state.targetTiltY = ((event.clientX / vw) * 2 - 1) * 0.45;
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-    let isDisposed = false;
-    let rafId: number | null = null;
-
-    const tick = (timestamp: number): void => {
-      if (isDisposed) {
-        return;
-      }
-
-      advanceMotionState(state, timestamp, propsRef.current.showGoldenMesh);
-
-      const ctx = canvas.getContext('2d');
-      const metrics = resolveCanvasMetrics(canvas);
-      if (ctx && metrics) {
-        const scrollFactor = clamp01(propsRef.current.scrollProgress);
-        drawDaVinciScene(ctx, metrics, {
-          rx: 0.38 + Math.sin(state.elapsed * 0.35) * 0.08 + state.tiltX + scrollFactor * 0.35,
-          ry: 0.55 + state.elapsed * 0.18 + state.tiltY + scrollFactor * 0.55,
-          rz: 0.12 + Math.cos(state.elapsed * 0.22) * 0.04,
-          goldenReveal: state.goldenReveal,
-          scrollFactor,
-        });
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      isDisposed = true;
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener('pointermove', handlePointerMove);
-    };
+    return prefersReducedMotion()
+      ? subscribeReducedMotionCanvas(canvas, propsRef)
+      : startCanvasMotionLoop(canvas, propsRef);
   }, []);
 
   return (

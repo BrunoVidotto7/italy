@@ -18,23 +18,23 @@ const EDGE_MATCH_EPSILON = 1e-6;
 const MIN_PROJECTION_DENOMINATOR = 0.05;
 const GOLDEN_SPIRAL_TURNS_RAD = 4.5 * Math.PI;
 
+function signForBit(mask: number, bit: number): number {
+  return (mask & bit) !== 0 ? 1 : -1;
+}
+
 function buildRawRhombicuboctahedronVertices(): Vec3[] {
   const vertices: Vec3[] = [];
+  const longCoord = RHOMBICUBOCTAHEDRON_LONG;
 
-  for (let axis = 0; axis < 3; axis += 1) {
-    for (let mask = 0; mask < 8; mask += 1) {
-      const sx = mask & 1 ? 1 : -1;
-      const sy = mask & 2 ? 1 : -1;
-      const sz = mask & 4 ? 1 : -1;
-
-      if (axis === 0) {
-        vertices.push({ x: sx * RHOMBICUBOCTAHEDRON_LONG, y: sy, z: sz });
-      } else if (axis === 1) {
-        vertices.push({ x: sx, y: sy * RHOMBICUBOCTAHEDRON_LONG, z: sz });
-      } else {
-        vertices.push({ x: sx, y: sy, z: sz * RHOMBICUBOCTAHEDRON_LONG });
-      }
-    }
+  for (let mask = 0; mask < 8; mask += 1) {
+    const sx = signForBit(mask, 1);
+    const sy = signForBit(mask, 2);
+    const sz = signForBit(mask, 4);
+    vertices.push(
+      { x: sx * longCoord, y: sy, z: sz },
+      { x: sx, y: sy * longCoord, z: sz },
+      { x: sx, y: sy, z: sz * longCoord },
+    );
   }
 
   return vertices;
