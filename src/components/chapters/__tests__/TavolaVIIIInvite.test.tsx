@@ -1,0 +1,261 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PERSONAL_CONFIG } from '../../../content/personal';
+import { TavolaVIIIInvite } from '../TavolaVIIIInvite';
+
+function stubMatchMedia(reducedMotion: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)' ? reducedMotion : false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  );
+}
+
+function createMockCanvasContext() {
+  return {
+    clearRect: vi.fn(),
+    setTransform: vi.fn(),
+    beginPath: vi.fn(),
+    closePath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    arc: vi.fn(),
+    stroke: vi.fn(),
+    fill: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    strokeStyle: '',
+    fillStyle: '',
+    lineWidth: 1,
+    globalAlpha: 1,
+  };
+}
+
+function mockCanvasEnvironment(rect: { width: number; height: number }, dpr: number) {
+  const ctx = createMockCanvasContext();
+  vi.stubGlobal('devicePixelRatio', dpr);
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    ctx as unknown as CanvasRenderingContext2D,
+  );
+  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    x: 0,
+    y: 0,
+    top: 0,
+    left: 0,
+    right: rect.width,
+    bottom: rect.height,
+    width: rect.width,
+    height: rect.height,
+    toJSON: () => ({}),
+  });
+  return ctx;
+}
+
+describe('TavolaVIIIInvite', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('renders Act 1 & Act 2 on ceremonial charcoal with reveal copy, itinerary schematic, and Sim/Não buttons', () => {
+    const { container } = render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+
+    const section = container.querySelector('#epilogo');
+    expect(section).toBeInTheDocument();
+    expect(section?.className).toContain('--color-ceremony');
+
+    expect(screen.getByText(PERSONAL_CONFIG.revealEyebrow)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Zamel,/i })).toBeInTheDocument();
+    for (const paragraph of PERSONAL_CONFIG.revealParagraphs) {
+      expect(screen.getByText(paragraph)).toBeInTheDocument();
+    }
+
+    const schematic = screen.getByTestId('itinerary-schematic-svg');
+    expect(schematic).toBeInTheDocument();
+    expect(schematic).toHaveTextContent(/Roma & Veneza/i);
+    expect(schematic).toHaveTextContent(/Palermo, Sicília/i);
+    expect(schematic).toHaveTextContent(/90 dias/i);
+
+    expect(screen.getByText(PERSONAL_CONFIG.inviteQuestion)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sim' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Não' })).toBeInTheDocument();
+    expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
+  });
+
+  it('dodges on mobile pointerDown/touchStart/click, updates the witty footnote, and never triggers rejection', () => {
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+
+    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const initialLeft = naoButton.style.left;
+    const initialTop = naoButton.style.top;
+
+    fireEvent.pointerDown(naoButton);
+
+    expect(
+      naoButton.style.left !== initialLeft || naoButton.style.top !== initialTop,
+    ).toBe(true);
+    expect(naoButton.style.left).toMatch(/px$/);
+    expect(naoButton.style.top).toMatch(/px$/);
+
+    const footnote = screen.getByTestId('dodge-footnote');
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
+
+    const afterFirstLeft = naoButton.style.left;
+    const afterFirstTop = naoButton.style.top;
+    fireEvent.click(naoButton);
+
+    expect(
+      naoButton.style.left !== afterFirstLeft || naoButton.style.top !== afterFirstTop,
+    ).toBe(true);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+  });
+
+  it('cycles through all dodge footnotes cleanly across repeated dodges and scales Sim presence', () => {
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+
+    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const simButton = screen.getByRole('button', { name: 'Sim' });
+    const footnote = screen.getByTestId('dodge-footnote');
+
+    const count = PERSONAL_CONFIG.dodgeFootnotes.length;
+    for (let i = 0; i < count + 2; i += 1) {
+      fireEvent.touchStart(naoButton);
+      expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[i % count]);
+    }
+
+    expect(simButton.style.transform).toContain('scale(');
+  });
+
+  it('dodges on desktop mouseenter and pointer proximity inside the arena without overlapping Sim', () => {
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+
+    const arena = screen.getByTestId('invite-arena');
+    const simButton = screen.getByRole('button', { name: 'Sim' });
+    const naoButton = screen.getByRole('button', { name: 'Não' });
+
+    vi.spyOn(arena, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 640,
+      bottom: 240,
+      width: 640,
+      height: 240,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(simButton, 'getBoundingClientRect').mockReturnValue({
+      x: 200,
+      y: 97,
+      left: 200,
+      top: 97,
+      right: 310,
+      bottom: 143,
+      width: 110,
+      height: 46,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(naoButton, 'getBoundingClientRect').mockReturnValue({
+      x: 334,
+      y: 97,
+      left: 334,
+      top: 97,
+      right: 444,
+      bottom: 143,
+      width: 110,
+      height: 46,
+      toJSON: () => ({}),
+    });
+
+    // Pointer within 24px of Não triggers proximity dodge
+    fireEvent.mouseMove(arena, { clientX: 320, clientY: 120 });
+
+    const footnote = screen.getByTestId('dodge-footnote');
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(naoButton.style.left).toMatch(/px$/);
+
+    // Mouse enter also dodges again
+    fireEvent.mouseEnter(naoButton);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+  });
+
+  it('transitions to Act 3 (Projeto Aprovado) on warm parchment when Sim is clicked and invokes onReplay', () => {
+    stubMatchMedia(true);
+    const ctx = mockCanvasEnvironment({ width: 1024, height: 720 }, 2);
+    const rafSpy = vi.fn(() => 101);
+    vi.stubGlobal('requestAnimationFrame', rafSpy);
+    const onReplay = vi.fn();
+
+    render(<TavolaVIIIInvite onReplay={onReplay} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+
+    const plate = screen.getByTestId('projeto-aprovado-plate');
+    expect(plate).toBeInTheDocument();
+    expect(plate.className).toContain('--color-parchment');
+    expect(screen.getByText(PERSONAL_CONFIG.approvalStampLabel)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.projectTitle)).toBeInTheDocument();
+    expect(screen.getByText(/Isabela \(Zamel\)/i)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.senderName)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.startDate)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.phases[0].label)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.phases[1].label)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.approvalStatus)).toBeInTheDocument();
+
+    const quote = screen.getByText(PERSONAL_CONFIG.closingQuote);
+    expect(quote).toBeInTheDocument();
+    expect(quote).toHaveClass('font-signature');
+    const signature = screen.getByText(`— ${PERSONAL_CONFIG.senderName}`);
+    expect(signature).toBeInTheDocument();
+    expect(signature).toHaveClass('font-signature');
+
+    expect(screen.getByTestId('celebration-canvas')).toBeInTheDocument();
+    expect(ctx.stroke).toHaveBeenCalled();
+    expect(rafSpy).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
+    expect(onReplay).toHaveBeenCalledTimes(1);
+  });
+
+  it('cleans up CelebrationCanvas animation frame on unmount and handles zero dimensions safely', () => {
+    stubMatchMedia(false);
+    mockCanvasEnvironment({ width: 800, height: 600 }, 2);
+
+    let nextId = 1;
+    const rafSpy = vi.fn<(cb: FrameRequestCallback) => number>(() => nextId++);
+    const cancelSpy = vi.fn();
+    vi.stubGlobal('requestAnimationFrame', rafSpy);
+    vi.stubGlobal('cancelAnimationFrame', cancelSpy);
+
+    const { unmount } = render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+
+    expect(rafSpy).toHaveBeenCalledTimes(1);
+    const tick = rafSpy.mock.calls[0]?.[0];
+    tick?.(16.6);
+    expect(rafSpy).toHaveBeenCalledTimes(2);
+
+    unmount();
+    expect(cancelSpy).toHaveBeenCalledWith(2);
+
+    cleanup();
+    vi.restoreAllMocks();
+    stubMatchMedia(true);
+    const zeroCtx = mockCanvasEnvironment({ width: 0, height: 0 }, 2);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
+    expect(() => fireEvent.click(screen.getByRole('button', { name: 'Sim' }))).not.toThrow();
+    expect(zeroCtx.lineTo).not.toHaveBeenCalled();
+  });
+});

@@ -1,0 +1,495 @@
+import {
+  type CSSProperties,
+  type JSX,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  useRef,
+  useState,
+} from 'react';
+import { CHAPTERS } from '../../content/chapters';
+import { PERSONAL_CONFIG } from '../../content/personal';
+import { type Rect, computeRunawayPosition } from '../../lib/runawayPosition';
+import { CelebrationCanvas } from '../CelebrationCanvas';
+import { ItinerarySchematic } from '../svg/ItinerarySchematic';
+
+export interface TavolaVIIIInviteProps {
+  onReplay: () => void;
+}
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface ArenaGeometry {
+  arenaWidth: number;
+  arenaHeight: number;
+  buttonWidth: number;
+  buttonHeight: number;
+  avoidRect: Rect;
+  currentPos: Point;
+}
+
+const CHAPTER_VIII = CHAPTERS[7];
+const DEFAULT_ARENA_WIDTH = 360;
+const DEFAULT_ARENA_HEIGHT = 240;
+const DEFAULT_BUTTON_WIDTH = 110;
+const DEFAULT_BUTTON_HEIGHT = 46;
+const PROXIMITY_THRESHOLD_PX = 24;
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function isPointerNearButton(
+  clientX: number,
+  clientY: number,
+  buttonRect: Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom' | 'width' | 'height'>,
+  thresholdPx: number,
+): boolean {
+  if (buttonRect.width <= 0 || buttonRect.height <= 0) {
+    return false;
+  }
+  const dx = Math.max(buttonRect.left - clientX, 0, clientX - buttonRect.right);
+  const dy = Math.max(buttonRect.top - clientY, 0, clientY - buttonRect.bottom);
+  return Math.hypot(dx, dy) <= thresholdPx;
+}
+
+function getLogicalButtonRect(
+  arenaEl: HTMLDivElement,
+  naoEl: HTMLButtonElement,
+  naoPos: Point | null,
+): Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom' | 'width' | 'height'> {
+  const arenaRect = arenaEl.getBoundingClientRect();
+  const naoRect = naoEl.getBoundingClientRect();
+
+  if (naoPos === null || arenaRect.width <= 0 || naoRect.width <= 0) {
+    return naoRect;
+  }
+
+  const left = arenaRect.left + naoPos.x;
+  const top = arenaRect.top + naoPos.y;
+  return {
+    left,
+    top,
+    right: left + naoRect.width,
+    bottom: top + naoRect.height,
+    width: naoRect.width,
+    height: naoRect.height,
+  };
+}
+
+function resolveArenaGeometry(
+  arenaEl: HTMLDivElement | null,
+  simEl: HTMLButtonElement | null,
+  naoEl: HTMLButtonElement | null,
+  currentNaoPos: Point | null,
+): ArenaGeometry {
+  const arenaRect = arenaEl?.getBoundingClientRect();
+  const arenaHasSize = Boolean(arenaRect && arenaRect.width > 0 && arenaRect.height > 0);
+  const arenaWidth = arenaHasSize && arenaRect ? arenaRect.width : DEFAULT_ARENA_WIDTH;
+  const arenaHeight = arenaHasSize && arenaRect ? arenaRect.height : DEFAULT_ARENA_HEIGHT;
+
+  const simRectRaw = simEl?.getBoundingClientRect();
+  const simHasSize = Boolean(simRectRaw && simRectRaw.width > 0 && simRectRaw.height > 0);
+  const simWidth = simHasSize && simRectRaw ? simRectRaw.width : DEFAULT_BUTTON_WIDTH;
+  const simHeight = simHasSize && simRectRaw ? simRectRaw.height : DEFAULT_BUTTON_HEIGHT;
+
+  const avoidRect: Rect =
+    arenaHasSize && simHasSize && arenaRect && simRectRaw
+      ? {
+          x: simRectRaw.left - arenaRect.left,
+          y: simRectRaw.top - arenaRect.top,
+          width: simWidth,
+          height: simHeight,
+        }
+      : {
+          x: arenaWidth / 2 - 120,
+          y: arenaHeight / 2 - simHeight / 2,
+          width: simWidth,
+          height: simHeight,
+        };
+
+  const naoRectRaw = naoEl?.getBoundingClientRect();
+  const naoHasSize = Boolean(naoRectRaw && naoRectRaw.width > 0 && naoRectRaw.height > 0);
+  const buttonWidth = naoHasSize && naoRectRaw ? naoRectRaw.width : DEFAULT_BUTTON_WIDTH;
+  const buttonHeight = naoHasSize && naoRectRaw ? naoRectRaw.height : DEFAULT_BUTTON_HEIGHT;
+
+  const currentPos: Point =
+    currentNaoPos ??
+    (arenaHasSize && naoHasSize && arenaRect && naoRectRaw
+      ? { x: naoRectRaw.left - arenaRect.left, y: naoRectRaw.top - arenaRect.top }
+      : { x: arenaWidth / 2 + 16, y: arenaHeight / 2 - buttonHeight / 2 });
+
+  return { arenaWidth, arenaHeight, buttonWidth, buttonHeight, avoidRect, currentPos };
+}
+
+function getDodgeFootnote(dodgeCount: number): string | null {
+  if (dodgeCount <= 0) {
+    return null;
+  }
+  const index = (dodgeCount - 1) % PERSONAL_CONFIG.dodgeFootnotes.length;
+  return PERSONAL_CONFIG.dodgeFootnotes[index];
+}
+
+function ActRevealIntro(): JSX.Element {
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
+      <p className="codex-eyebrow text-[var(--color-ochre)]">{PERSONAL_CONFIG.revealEyebrow}</p>
+
+      <h2
+        id="tavola-viii-heading"
+        className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.88] tracking-[-0.035em] text-[var(--color-ceremony-text)]"
+      >
+        {PERSONAL_CONFIG.recipientNickname},
+      </h2>
+
+      <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.2rem,2.1vw,1.55rem)] leading-[1.45] text-[var(--color-ceremony-text)]/90">
+        {PERSONAL_CONFIG.revealParagraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="w-full max-w-3xl border border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)]/65 px-4 py-6 sm:px-8">
+        <ItinerarySchematic />
+      </div>
+    </div>
+  );
+}
+
+interface ActInviteArenaProps {
+  dodgeCount: number;
+  naoPos: Point | null;
+  onAccept: () => void;
+  onDodge: () => void;
+  arenaRef: React.RefObject<HTMLDivElement | null>;
+  simButtonRef: React.RefObject<HTMLButtonElement | null>;
+  naoButtonRef: React.RefObject<HTMLButtonElement | null>;
+}
+
+function ActInviteArena({
+  dodgeCount,
+  naoPos,
+  onAccept,
+  onDodge,
+  arenaRef,
+  simButtonRef,
+  naoButtonRef,
+}: ActInviteArenaProps): JSX.Element {
+  const pressStateRef = useRef<{ awaitingClick: boolean; lastTouchPointerTimestamp: number }>({
+    awaitingClick: false,
+    lastTouchPointerTimestamp: -1,
+  });
+
+  const simScale = Math.min(1.24, 1 + dodgeCount * 0.04);
+  const reducedMotion = prefersReducedMotion();
+  const footnote = getDodgeFootnote(dodgeCount);
+
+  const naoStyle: CSSProperties = naoPos
+    ? {
+        left: `${naoPos.x}px`,
+        top: `${naoPos.y}px`,
+        transitionDuration: reducedMotion ? '0ms' : '260ms',
+      }
+    : {
+        left: 'calc(50% + 14px)',
+        top: 'calc(50% - 23px)',
+        transitionDuration: reducedMotion ? '0ms' : '260ms',
+      };
+
+  const handleArenaMouseMove = (event: ReactMouseEvent<HTMLDivElement>): void => {
+    const arenaEl = arenaRef.current;
+    const naoEl = naoButtonRef.current;
+    if (!arenaEl || !naoEl) {
+      return;
+    }
+    const targetRect = getLogicalButtonRect(arenaEl, naoEl, naoPos);
+    if (isPointerNearButton(event.clientX, event.clientY, targetRect, PROXIMITY_THRESHOLD_PX)) {
+      onDodge();
+    }
+  };
+
+  const handleNaoPointerDown = (event: ReactPointerEvent<HTMLButtonElement>): void => {
+    pressStateRef.current.awaitingClick = true;
+    if (event.pointerType === 'touch') {
+      pressStateRef.current.lastTouchPointerTimestamp = event.timeStamp;
+    }
+    onDodge();
+  };
+
+  const handleNaoTouchStart = (timeStamp: number): void => {
+    const lastTouchTs = pressStateRef.current.lastTouchPointerTimestamp;
+    if (lastTouchTs >= 0 && Math.abs(timeStamp - lastTouchTs) < 80) {
+      pressStateRef.current.lastTouchPointerTimestamp = -1;
+      return;
+    }
+    pressStateRef.current.lastTouchPointerTimestamp = -1;
+    pressStateRef.current.awaitingClick = true;
+    onDodge();
+  };
+
+  const handleNaoClick = (event: ReactMouseEvent<HTMLButtonElement>): void => {
+    event.preventDefault();
+    if (pressStateRef.current.awaitingClick && event.detail > 0) {
+      pressStateRef.current.awaitingClick = false;
+      return;
+    }
+    pressStateRef.current.awaitingClick = false;
+    onDodge();
+  };
+
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
+      <p className="font-serif-italic text-[clamp(1.6rem,3.4vw,2.45rem)] leading-[1.2] text-[var(--color-ceremony-text)]">
+        {PERSONAL_CONFIG.inviteQuestion}
+      </p>
+
+      <div
+        ref={arenaRef}
+        data-testid="invite-arena"
+        role="group"
+        aria-label="Resposta ao convite para a Itália"
+        onMouseMove={handleArenaMouseMove}
+        className="relative h-[240px] w-full max-w-[640px] overflow-hidden border border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)]/70"
+      >
+        {/* Subtle drafting corner ticks */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-[var(--color-ochre)]/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 right-2 h-2.5 w-2.5 border-t border-r border-[var(--color-ochre)]/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 left-2 h-2.5 w-2.5 border-b border-l border-[var(--color-ochre)]/45"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r border-b border-[var(--color-ochre)]/45"
+        />
+
+        <button
+          ref={simButtonRef}
+          type="button"
+          onClick={onAccept}
+          style={{
+            left: 'calc(50% - 66px)',
+            top: '50%',
+            transform: `translate(-50%, -50%) scale(${simScale})`,
+          }}
+          className="btn-framed-ochre absolute z-10 min-w-[106px]"
+        >
+          Sim
+        </button>
+
+        <button
+          ref={naoButtonRef}
+          type="button"
+          onMouseEnter={onDodge}
+          onPointerDown={handleNaoPointerDown}
+          onPointerCancel={() => {
+            pressStateRef.current.awaitingClick = false;
+          }}
+          onTouchStart={(event) => handleNaoTouchStart(event.timeStamp)}
+          onClick={handleNaoClick}
+          style={naoStyle}
+          className="absolute z-10 inline-flex min-w-[106px] touch-none items-center justify-center rounded-[2px] border border-[var(--color-parchment)]/80 bg-transparent px-7 py-3.5 font-sans text-[0.8125rem] leading-none font-medium tracking-[0.08em] uppercase text-[var(--color-ceremony-text)] transition-[left,top,border-color,color] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--color-ochre)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ochre)] cursor-pointer"
+        >
+          Não
+        </button>
+      </div>
+
+      <p
+        data-testid="dodge-footnote"
+        aria-live="polite"
+        className="min-h-[1.5rem] font-serif-italic text-base text-[var(--color-ochre)]"
+      >
+        {footnote ?? 'Escolha com o coração.'}
+      </p>
+    </div>
+  );
+}
+
+interface PlateField {
+  readonly label: string;
+  readonly value: string;
+}
+
+function buildApprovalFields(): readonly PlateField[] {
+  return [
+    { label: 'Início', value: PERSONAL_CONFIG.startDate },
+    { label: 'Duração', value: `${PERSONAL_CONFIG.totalDays} dias` },
+    {
+      label: 'Coautora',
+      value: `${PERSONAL_CONFIG.recipientName} (${PERSONAL_CONFIG.recipientNickname})`,
+    },
+    { label: 'Assinatura', value: PERSONAL_CONFIG.senderName },
+    { label: 'Fase I', value: PERSONAL_CONFIG.phases[0].label },
+    { label: 'Fase II', value: PERSONAL_CONFIG.phases[1].label },
+  ];
+}
+
+function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
+  const fields = buildApprovalFields();
+
+  return (
+    <div className="relative flex w-full items-center justify-center py-4 sm:py-8">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <CelebrationCanvas />
+      </div>
+
+      <article
+        data-testid="projeto-aprovado-plate"
+        aria-label="Prancha final Projeto Aprovado"
+        className="relative z-10 w-full max-w-3xl border border-[var(--color-ink)] bg-[var(--color-parchment)] p-2.5 text-[var(--color-ink)] shadow-2xl sm:p-3.5"
+      >
+        <div className="flex flex-col gap-7 border border-[var(--color-ink)]/75 px-5 py-8 sm:px-10 sm:py-11">
+          {/* Top stamp & title block header */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
+            <div className="flex flex-col gap-1.5">
+              <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+                PRANCHA FINAL · QUADRO TÉCNICO
+              </span>
+              <h2
+                id="tavola-viii-heading"
+                className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[0.95] tracking-[-0.02em] uppercase text-[var(--color-ink)]"
+              >
+                {PERSONAL_CONFIG.projectTitle}
+              </h2>
+            </div>
+
+            <div className="inline-flex items-center border-2 border-[var(--color-sienna)] px-3.5 py-2 font-sans text-xs font-medium tracking-[0.14em] uppercase text-[var(--color-sienna)]">
+              {PERSONAL_CONFIG.approvalStampLabel}
+            </div>
+          </div>
+
+          {/* Formal architectural specification grid */}
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-b border-[var(--color-rule)] pb-6 sm:grid-cols-2">
+            {fields.map((field) => (
+              <div
+                key={field.label}
+                className="flex flex-col gap-1 border-b border-[var(--color-rule-soft)] pb-2.5"
+              >
+                <dt className="codex-eyebrow text-[var(--color-ink-muted)]">{field.label}</dt>
+                <dd className="font-sans text-sm font-medium text-[var(--color-ink)]">
+                  {field.value}
+                </dd>
+              </div>
+            ))}
+            <div className="flex flex-col gap-1 border-b border-[var(--color-rule-soft)] pb-2.5 sm:col-span-2">
+              <dt className="codex-eyebrow text-[var(--color-ink-muted)]">Status</dt>
+              <dd className="font-sans text-sm font-medium text-[var(--color-sienna)]">
+                {PERSONAL_CONFIG.approvalStatus}
+              </dd>
+            </div>
+          </dl>
+
+          {/* Personal handwritten closing note & signature */}
+          <blockquote className="flex flex-col gap-3 text-center sm:px-4">
+            <p className="font-signature text-[clamp(1.15rem,2.1vw,1.45rem)] leading-[1.6] text-[var(--color-ink)]">
+              {PERSONAL_CONFIG.closingQuote}
+            </p>
+            <footer className="font-signature text-lg text-[var(--color-sienna)]">
+              — {PERSONAL_CONFIG.senderName}
+            </footer>
+          </blockquote>
+
+          <div className="flex justify-center pt-2">
+            <button type="button" onClick={onReplay} className="btn-framed">
+              Rever o Caderno
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+/**
+ * Tavola VIII (Epílogo): ceremonial charcoal surprise reveal for Zamel, bounded
+ * runaway "Não" arena safe across desktop & mobile touch, and formal parchment
+ * "Projeto Aprovado" architectural title block on acceptance.
+ */
+export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
+  const [accepted, setAccepted] = useState(false);
+  const [dodgeCount, setDodgeCount] = useState(0);
+  const [naoPos, setNaoPos] = useState<Point | null>(null);
+
+  const arenaRef = useRef<HTMLDivElement | null>(null);
+  const simButtonRef = useRef<HTMLButtonElement | null>(null);
+  const naoButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleDodge = (): void => {
+    const geometry = resolveArenaGeometry(
+      arenaRef.current,
+      simButtonRef.current,
+      naoButtonRef.current,
+      naoPos,
+    );
+    const nextPos = computeRunawayPosition({
+      arenaWidth: geometry.arenaWidth,
+      arenaHeight: geometry.arenaHeight,
+      buttonWidth: geometry.buttonWidth,
+      buttonHeight: geometry.buttonHeight,
+      avoidRect: geometry.avoidRect,
+      currentPos: geometry.currentPos,
+      padding: 12,
+      avoidMargin: 12,
+      minMove: 48,
+    });
+
+    setNaoPos(nextPos);
+    setDodgeCount((count) => count + 1);
+  };
+
+  return (
+    <section
+      id={CHAPTER_VIII.slug}
+      aria-labelledby="tavola-viii-heading"
+      data-state={accepted ? 'approved' : 'invite'}
+      className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)] px-5 py-24 text-[var(--color-ceremony-text)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
+    >
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
+          <span className="codex-eyebrow text-[var(--color-ochre)]">
+            TAVOLA {CHAPTER_VIII.roman} · {CHAPTER_VIII.italianTitle}
+          </span>
+          <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
+            {CHAPTER_VIII.coordinates}
+          </span>
+        </header>
+
+        {accepted ? (
+          <ActApprovedPlate onReplay={onReplay} />
+        ) : (
+          <div className="my-auto flex flex-col gap-12">
+            <ActRevealIntro />
+            <ActInviteArena
+              dodgeCount={dodgeCount}
+              naoPos={naoPos}
+              onAccept={() => setAccepted(true)}
+              onDodge={handleDodge}
+              arenaRef={arenaRef}
+              simButtonRef={simButtonRef}
+              naoButtonRef={naoButtonRef}
+            />
+          </div>
+        )}
+
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule-reverse)] pt-4">
+          <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
+            CODEX · ITALIA — PRANCHA {CHAPTER_VIII.roman}
+          </span>
+          <span className="codex-eyebrow text-[var(--color-ochre)]">
+            {PERSONAL_CONFIG.startDate} · {PERSONAL_CONFIG.totalDays} DIAS
+          </span>
+        </footer>
+      </div>
+    </section>
+  );
+}
