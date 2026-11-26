@@ -168,7 +168,7 @@ function ActRevealIntro(): JSX.Element {
         {PERSONAL_CONFIG.recipientNickname},
       </h2>
 
-      <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.2rem,2.1vw,1.55rem)] leading-[1.45] text-[var(--color-ceremony-text)]/90">
+      <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.25rem,2.15vw,1.6rem)] leading-[1.58] text-[var(--color-ceremony-text)]">
         {PERSONAL_CONFIG.revealParagraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
