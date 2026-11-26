@@ -4,4 +4,14 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom/client'],
+          motion: ['gsap', 'gsap/ScrollTrigger', 'lenis'],
+        },
+      },
+    },
+  },
 });

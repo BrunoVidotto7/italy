@@ -55,10 +55,7 @@ const COLUMN_X_POSITIONS: readonly number[] = Array.from(
   (_, index) => BAY_START_X + index * BAY_WIDTH,
 );
 
-const BAY_INDICES: readonly number[] = Array.from(
-  { length: ARCH_BAY_COUNT },
-  (_, index) => index,
-);
+const BAY_INDICES: readonly number[] = Array.from({ length: ARCH_BAY_COUNT }, (_, index) => index);
 
 function renderCapital(order: ClassicalOrder, x: number, y: number, stroke: string): JSX.Element {
   if (order === 'dorico') {
@@ -323,11 +320,7 @@ export function ColosseumElevation({ activeOrder }: ColosseumElevationProps): JS
 
       {/* Three superimposed classical arched tiers */}
       {TIERS.map((tier) => (
-        <TierElevation
-          key={tier.id}
-          tier={tier}
-          isHighlighted={activeOrder === tier.id}
-        />
+        <TierElevation key={tier.id} tier={tier} isHighlighted={activeOrder === tier.id} />
       ))}
 
       {/* Footer scale annotation */}

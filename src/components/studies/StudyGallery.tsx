@@ -1,0 +1,50 @@
+import type { JSX } from 'react';
+
+export interface StudyPlace {
+  readonly id: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
+  readonly captionTitle: string;
+  readonly captionDetail: string;
+}
+
+interface StudyGalleryProps {
+  places: readonly StudyPlace[];
+  activePlaceId: string;
+}
+
+export function StudyGallery({ places, activePlaceId }: StudyGalleryProps): JSX.Element {
+  return (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {places.map((place) => {
+        const isSelected = place.id === activePlaceId;
+        return (
+          <figure
+            key={place.id}
+            data-selected={String(isSelected)}
+            className={`border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
+              isSelected
+                ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
+                : 'border-[var(--color-rule)]'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <img
+                src={place.imageSrc}
+                alt={place.imageAlt}
+                className="codex-photo aspect-[3/4] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+              <span className={isSelected ? 'text-[var(--color-sienna)]' : undefined}>
+                {place.captionTitle}
+              </span>
+              <span>{place.captionDetail}</span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}

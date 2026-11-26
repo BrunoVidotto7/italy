@@ -231,11 +231,7 @@ export function PantheonSection({ showSphere }: PantheonSectionProps): JSX.Eleme
           strokeDasharray="3 3"
         />
         {/* Solar beam descending from the open oculus */}
-        <polygon
-          points="240,42 280,42 356,264 316,264"
-          fill="#d49653"
-          fillOpacity={0.18}
-        />
+        <polygon points="240,42 280,42 356,264 316,264" fill="#d49653" fillOpacity={0.18} />
         <line
           x1={240}
           y1={42}

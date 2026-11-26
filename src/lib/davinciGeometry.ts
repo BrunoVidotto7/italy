@@ -82,8 +82,9 @@ export const RHOMBICUBOCTAHEDRON_VERTICES: readonly Vec3[] =
 /**
  * 48 nearest-neighbor edge index pairs connecting vertices at pre-normalized distance 2.
  */
-export const RHOMBICUBOCTAHEDRON_EDGES: readonly [number, number][] =
-  buildNearestNeighborEdges(RAW_RHOMBICUBOCTAHEDRON_VERTICES);
+export const RHOMBICUBOCTAHEDRON_EDGES: readonly [number, number][] = buildNearestNeighborEdges(
+  RAW_RHOMBICUBOCTAHEDRON_VERTICES,
+);
 
 /**
  * Rotates a 3D point around the X, Y, and optional Z axes in radians.

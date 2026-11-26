@@ -1,5 +1,6 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { NapoliOvenSection, type RitualStepId } from '../svg/NapoliOvenSection';
 
 interface RitualStep {
@@ -157,7 +158,11 @@ export function TavolaIIINapoli(): JSX.Element {
             <span className="codex-eyebrow text-[var(--color-ink-muted)]">
               Ritual Napolitano · Cadência Térmica e Temporal
             </span>
-            <div role="group" aria-label="Etapas do Ritual Napolitano" className="flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-label="Etapas do Ritual Napolitano"
+              className="flex flex-wrap gap-2.5"
+            >
               {RITUAL_STEPS.map((step) => (
                 <button
                   key={step.id}
@@ -205,12 +210,7 @@ export function TavolaIIINapoli(): JSX.Element {
   );
 }
 
-interface NapoliGelatoLedgerRow {
-  readonly label: string;
-  readonly value: string;
-}
-
-const NAPOLI_GELATO_NOTES: readonly NapoliGelatoLedgerRow[] = [
+const NAPOLI_GELATO_NOTES: readonly StudyLedgerRow[] = [
   { label: 'Temperatura', value: '-12°C · Denso e sedoso, nunca cristalizado' },
   { label: 'Processo', value: 'Mantecazione lenta com incorporação mínima de ar' },
   {
@@ -250,9 +250,9 @@ function NapoliGelatoStudy(): JSX.Element {
 
         <div className="flex flex-col gap-3 font-sans text-sm leading-[1.68] text-[var(--color-ink)]/85">
           <p>
-            Do calor vulcânico de 485°C no forno a lenha ao silêncio denso dos -12°C na
-            mantecazione lenta: a mesa italiana domina os dois extremos da temperatura com a mesma
-            disciplina artesanal.
+            Do calor vulcânico de 485°C no forno a lenha ao silêncio denso dos -12°C na mantecazione
+            lenta: a mesa italiana domina os dois extremos da temperatura com a mesma disciplina
+            artesanal.
           </p>
           <p>
             Servido em pátios de pedra no fim da tarde — entre pistache de Bronte, fior di latte e
@@ -261,22 +261,11 @@ function NapoliGelatoStudy(): JSX.Element {
           </p>
         </div>
 
-        <dl
+        <StudyLedger
           data-testid="napoli-gelato-ledger"
           className="border-t border-b border-[var(--color-rule)] divide-y divide-[var(--color-rule-soft)]"
-        >
-          {NAPOLI_GELATO_NOTES.map((row) => (
-            <div
-              key={row.label}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-            >
-              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
-              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          rows={NAPOLI_GELATO_NOTES}
+        />
       </div>
     </div>
   );

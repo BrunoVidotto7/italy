@@ -43,10 +43,7 @@ describe('davinciGeometry', () => {
       Math.hypot(point.x, point.y, point.z),
       6,
     );
-    expect(Math.hypot(noZ.x, noZ.y, noZ.z)).toBeCloseTo(
-      Math.hypot(point.x, point.y, point.z),
-      6,
-    );
+    expect(Math.hypot(noZ.x, noZ.y, noZ.z)).toBeCloseTo(Math.hypot(point.x, point.y, point.z), 6);
     expect(rotated.z).toBeCloseTo(noZ.z, 6);
   });
 

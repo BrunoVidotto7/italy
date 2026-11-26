@@ -148,10 +148,7 @@ export async function preloadAssets(options: PreloadOptions): Promise<PreloadRes
     timerId = setTimeout(() => resolve(true), Math.max(0, timeoutMs));
   });
 
-  const timedOut = await Promise.race([
-    Promise.all(tasks).then(() => false),
-    timeoutPromise,
-  ]);
+  const timedOut = await Promise.race([Promise.all(tasks).then(() => false), timeoutPromise]);
 
   clearTimeout(timerId);
   emitProgress(state, onProgress, 100);

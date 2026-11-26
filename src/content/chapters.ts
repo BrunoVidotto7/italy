@@ -118,7 +118,8 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     navLabel: 'IV · Venezia',
     italianTitle: 'VENEZIA · LA LAGUNA',
     portugueseTitle: 'Geometria Suspensa sobre a Água',
-    subtitle: 'fundações submersas, o rendilhado de San Marco, o arco de Rialto e o silêncio das calli',
+    subtitle:
+      'fundações submersas, o rendilhado de San Marco, o arco de Rialto e o silêncio das calli',
     coordinates: '45°26′15″N · 12°20′09″E — VENEZIA',
     prose: [
       'Tudo o que parece leveza na superfície do Grande Canal repousa sobre milhões de estacas de lariço e amieiro cravadas na lama da laguna, petrificadas pela ausência de oxigênio sob uma base contínua de pedra da Ístria.',

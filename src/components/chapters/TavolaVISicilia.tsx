@@ -1,5 +1,7 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { StudyGallery } from '../studies/StudyGallery';
+import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { SiciliaCoastProfile, type SiciliaPlaceId } from '../svg/SiciliaCoastProfile';
 
 interface SiciliaPlace {
@@ -22,7 +24,8 @@ const SICILIA_PLACES: readonly SiciliaPlace[] = [
     captionTitle: 'Prancha VI.A · Cefalù',
     captionDetail: 'Casario Medieval & La Rocca',
     imageSrc: CHAPTER_IMAGES.siciliaCefalu,
-    imageAlt: 'Cefalù na Sicília com casas medievais sobre a praia de água turquesa e catedral normanda',
+    imageAlt:
+      'Cefalù na Sicília com casas medievais sobre a praia de água turquesa e catedral normanda',
     coordinates: '38°02′22″N · 14°01′19″E',
     note: 'Cefalù: fachadas de pedra dourada assentadas diretamente sobre a muralha e a areia, com as torres normandas recortadas diante do paredão calcário de La Rocca.',
   },
@@ -32,7 +35,8 @@ const SICILIA_PLACES: readonly SiciliaPlace[] = [
     captionTitle: 'Prancha VI.B · Riserva dello Zingaro',
     captionDetail: 'Enseada de Calcário',
     imageSrc: CHAPTER_IMAGES.siciliaZingaro,
-    imageAlt: 'Enseada de água cristalina esmeralda cercada por falésias na Riserva dello Zingaro, Sicília',
+    imageAlt:
+      'Enseada de água cristalina esmeralda cercada por falésias na Riserva dello Zingaro, Sicília',
     coordinates: '38°06′42″N · 12°47′28″E',
     note: 'Riserva dello Zingaro: sete quilômetros de trilhas costeiras intactas entre falésias brancas e pequenas praias de seixos banhadas por água esmeralda.',
   },
@@ -42,7 +46,8 @@ const SICILIA_PLACES: readonly SiciliaPlace[] = [
     captionTitle: 'Prancha VI.C · Scala dei Turchi',
     captionDetail: 'Marga Branca & Tirreno',
     imageSrc: CHAPTER_IMAGES.siciliaScala,
-    imageAlt: 'Degraus naturais de calcário branco da Scala dei Turchi descendo até o mar azul da Sicília',
+    imageAlt:
+      'Degraus naturais de calcário branco da Scala dei Turchi descendo até o mar azul da Sicília',
     coordinates: '37°17′23″N · 13°28′22″E',
     note: 'Scala dei Turchi: uma arquibancada geológica de marga calcária esculpida pelo vento e pelo mar em degraus brancos que refletem o sol da tarde.',
   },
@@ -102,37 +107,7 @@ export function TavolaVISicilia(): JSX.Element {
         </div>
 
         {/* 3-plate coastal gallery: Cefalù + Sicilian beaches */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SICILIA_PLACES.map((place) => {
-            const isSelected = place.id === activeId;
-            return (
-              <figure
-                key={place.id}
-                data-selected={String(isSelected)}
-                className={`border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
-                  isSelected
-                    ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
-                    : 'border-[var(--color-rule)]'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={place.imageSrc}
-                    alt={place.imageAlt}
-                    className="codex-photo aspect-[3/4] w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                  <span className={isSelected ? 'text-[var(--color-sienna)]' : undefined}>
-                    {place.captionTitle}
-                  </span>
-                  <span>{place.captionDetail}</span>
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
+        <StudyGallery places={SICILIA_PLACES} activePlaceId={activeId} />
 
         {/* Interactive coastal drafting profile + selector & note */}
         <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
@@ -199,12 +174,7 @@ export function TavolaVISicilia(): JSX.Element {
   );
 }
 
-interface SiciliaLemonLedgerRow {
-  readonly label: string;
-  readonly value: string;
-}
-
-const SICILIA_LEMON_NOTES: readonly SiciliaLemonLedgerRow[] = [
+const SICILIA_LEMON_NOTES: readonly StudyLedgerRow[] = [
   { label: 'Variedade', value: 'Femminello Siracusano & Zagara Bianca' },
   { label: 'Paisagem', value: "Pomares da Conca d'Oro entre muros de calcário e mar" },
   {
@@ -244,9 +214,9 @@ function SiciliaLemonStudy(): JSX.Element {
 
         <div className="flex flex-col gap-3 font-sans text-sm leading-[1.68] text-[var(--color-ink-muted)]">
           <p>
-            Antes mesmo de chegar às muralhas de Palermo, o ar da ilha anuncia a Conca d&apos;Oro:
-            a planície histórica de pomares de limoeiros que abraça a costa entre o calcário quente
-            e a brisa do Tirreno.
+            Antes mesmo de chegar às muralhas de Palermo, o ar da ilha anuncia a Conca d&apos;Oro: a
+            planície histórica de pomares de limoeiros que abraça a costa entre o calcário quente e
+            a brisa do Tirreno.
           </p>
           <p>
             O limão siciliano carrega a própria paleta do sul — amarelo solar contra folhas
@@ -255,22 +225,11 @@ function SiciliaLemonStudy(): JSX.Element {
           </p>
         </div>
 
-        <dl
+        <StudyLedger
           data-testid="sicilia-lemon-ledger"
           className="border-t border-b border-[var(--color-rule)] divide-y divide-[var(--color-rule-soft)]"
-        >
-          {SICILIA_LEMON_NOTES.map((row) => (
-            <div
-              key={row.label}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-            >
-              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
-              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          rows={SICILIA_LEMON_NOTES}
+        />
       </div>
     </div>
   );

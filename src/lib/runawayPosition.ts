@@ -35,7 +35,11 @@ const DEFAULT_AVOID_MARGIN = 12;
 const DEFAULT_MIN_MOVE = 48;
 const MAX_RANDOM_SAMPLES = 40;
 
-function resolveAxisBounds(arenaSize: number, buttonSize: number, padding: number): { min: number; max: number } {
+function resolveAxisBounds(
+  arenaSize: number,
+  buttonSize: number,
+  padding: number,
+): { min: number; max: number } {
   const usable = Math.max(0, arenaSize - buttonSize);
   const safePad = Math.min(Math.max(0, padding), usable / 2);
   return { min: safePad, max: usable - safePad };
@@ -88,7 +92,9 @@ function sampleRandomPosition(
       x: bounds.minX + rng() * spanX,
       y: bounds.minY + rng() * spanY,
     };
-    if (isValidCandidate(candidate, buttonWidth, buttonHeight, avoidExpanded, currentPos, minMove)) {
+    if (
+      isValidCandidate(candidate, buttonWidth, buttonHeight, avoidExpanded, currentPos, minMove)
+    ) {
       return candidate;
     }
   }
@@ -174,9 +180,30 @@ function pickFallbackPosition(
   const candidates = buildFallbackCandidates(bounds);
 
   return (
-    pickFarthestValidCandidate(candidates, buttonWidth, buttonHeight, avoidExpanded, currentPos, minMove) ??
-    pickFarthestValidCandidate(candidates, buttonWidth, buttonHeight, avoidExpanded, currentPos, 0) ??
-    pickFarthestValidCandidate(candidates, buttonWidth, buttonHeight, avoidRaw, currentPos, minMove) ??
+    pickFarthestValidCandidate(
+      candidates,
+      buttonWidth,
+      buttonHeight,
+      avoidExpanded,
+      currentPos,
+      minMove,
+    ) ??
+    pickFarthestValidCandidate(
+      candidates,
+      buttonWidth,
+      buttonHeight,
+      avoidExpanded,
+      currentPos,
+      0,
+    ) ??
+    pickFarthestValidCandidate(
+      candidates,
+      buttonWidth,
+      buttonHeight,
+      avoidRaw,
+      currentPos,
+      minMove,
+    ) ??
     pickFarthestValidCandidate(candidates, buttonWidth, buttonHeight, avoidRaw, currentPos, 0) ??
     pickFarthestFromCenter(candidates, buttonWidth, buttonHeight, avoidRaw)
   );

@@ -1,5 +1,7 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { StudyGallery } from '../studies/StudyGallery';
+import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { type ClassicalOrder, ColosseumElevation } from '../svg/ColosseumElevation';
 import { PantheonSection } from '../svg/PantheonSection';
 
@@ -23,11 +25,6 @@ interface RomaGalleryPlace {
   readonly imageAlt: string;
   readonly coordinates: string;
   readonly note: string;
-}
-
-interface PantheonLedgerRow {
-  readonly label: string;
-  readonly value: string;
 }
 
 const CHAPTER_II = CHAPTERS[1];
@@ -66,7 +63,8 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     captionTitle: 'Prancha II.B · Panteão',
     captionDetail: 'Rotunda & Óculo Zenital',
     imageSrc: CHAPTER_IMAGES.romaPantheon,
-    imageAlt: 'Interior do Panteão em Roma com cúpula em caixotões e feixe de luz entrando pelo óculo zenital',
+    imageAlt:
+      'Interior do Panteão em Roma com cúpula em caixotões e feixe de luz entrando pelo óculo zenital',
     coordinates: '41°53′55″N · 12°28′36″E',
     note: 'Panteão: erguido sob Adriano em 125 d.C., sua rotunda inscreve uma esfera perfeita de 43,3 metros de diâmetro. O óculo aberto ao céu transforma o próprio movimento do sol em relógio arquitetônico sobre os mármores polidos.',
   },
@@ -76,7 +74,8 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     captionTitle: 'Prancha II.C · Fontana di Trevi',
     captionDetail: 'Travertino Barroco & Água',
     imageSrc: CHAPTER_IMAGES.romaTrevi,
-    imageAlt: 'Fontana di Trevi em Roma ao amanhecer com água turquesa jorrando sobre o travertino barroco esculpido',
+    imageAlt:
+      'Fontana di Trevi em Roma ao amanhecer com água turquesa jorrando sobre o travertino barroco esculpido',
     coordinates: '41°54′03″N · 12°29′00″E',
     note: 'Fontana di Trevi: desenhada por Nicola Salvi como um teatro hidráulico encostado ao Palazzo Poli, onde o antigo aqueduto romano Aqua Virgo encontra o travertino em movimento perpétuo sob a luz silenciosa da manhã.',
   },
@@ -86,13 +85,14 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     captionTitle: 'Prancha II.D · Trastevere',
     captionDetail: 'Sampietrini & Luz Ocre',
     imageSrc: CHAPTER_IMAGES.romaTrastevere,
-    imageAlt: 'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
+    imageAlt:
+      'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
     coordinates: '41°53′21″N · 12°28′15″E',
     note: 'Trastevere: além do Tibre, a escala monumental cede lugar a vielas estreitas de sampietrini, hera subindo por muros de cal ocre, venezianas de madeira e cafés onde a tarde romana esfria devagar.',
   },
 ];
 
-const PANTHEON_LEDGER: readonly PantheonLedgerRow[] = [
+const PANTHEON_LEDGER: readonly StudyLedgerRow[] = [
   { label: 'Diâmetro & Altura', value: '43,3 m · Esfera perfeita inscrita (1 : 1)' },
   { label: 'Óculo Zenital', value: '8,7 m de abertura direta ao céu e à luz solar' },
   {
@@ -124,44 +124,18 @@ function RomaLandmarksGallery(): JSX.Element {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {ROMA_GALLERY_PLACES.map((place) => {
-          const isSelected = place.id === activePlaceId;
-          return (
-            <figure
-              key={place.id}
-              data-selected={String(isSelected)}
-              className={`border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
-                isSelected
-                  ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
-                  : 'border-[var(--color-rule)]'
-              }`}
-            >
-              <div className="overflow-hidden">
-                <img
-                  src={place.imageSrc}
-                  alt={place.imageAlt}
-                  className="codex-photo aspect-[3/4] w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span className={isSelected ? 'text-[var(--color-sienna)]' : undefined}>
-                  {place.captionTitle}
-                </span>
-                <span>{place.captionDetail}</span>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
+      <StudyGallery places={ROMA_GALLERY_PLACES} activePlaceId={activePlaceId} />
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
             Percursos de Roma · Pedra, Água e Escala Humana
           </span>
-          <div role="group" aria-label="Lugares e arquitetura de Roma" className="flex flex-wrap gap-2.5">
+          <div
+            role="group"
+            aria-label="Lugares e arquitetura de Roma"
+            className="flex flex-wrap gap-2.5"
+          >
             {ROMA_GALLERY_PLACES.map((place) => (
               <button
                 key={place.id}
@@ -218,22 +192,11 @@ function RomaPantheonStudy(): JSX.Element {
           um anel luminoso aberto diretamente para o céu de Roma.
         </p>
 
-        <dl
+        <StudyLedger
           data-testid="roma-pantheon-ledger"
           className="divide-y divide-[var(--color-rule-soft)] border-t border-b border-[var(--color-rule)]"
-        >
-          {PANTHEON_LEDGER.map((row) => (
-            <div
-              key={row.label}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-            >
-              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
-              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          rows={PANTHEON_LEDGER}
+        />
 
         <div>
           <button
@@ -256,8 +219,8 @@ function RomaPantheonStudy(): JSX.Element {
                 Proporção 1:1 · Luz Solar Zenital
               </p>
               <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
-                O círculo inscrito toca o pavimento de mármore e a borda interna do óculo sem sobras:
-                altura total e diâmetro coincidem exatamente em 43,3 metros.
+                O círculo inscrito toca o pavimento de mármore e a borda interna do óculo sem
+                sobras: altura total e diâmetro coincidem exatamente em 43,3 metros.
               </p>
             </aside>
           )}
@@ -356,9 +319,7 @@ export function TavolaIIRoma(): JSX.Element {
               <span className="codex-eyebrow text-[var(--color-ink-muted)]">
                 Estudo de Elevação · Três Ordens
               </span>
-              <span className="codex-eyebrow text-[var(--color-sienna)]">
-                Escala Gráfica 1:200
-              </span>
+              <span className="codex-eyebrow text-[var(--color-sienna)]">Escala Gráfica 1:200</span>
             </div>
             <ColosseumElevation activeOrder={activeOrder} />
           </div>
@@ -373,7 +334,11 @@ export function TavolaIIRoma(): JSX.Element {
               </h3>
             </div>
 
-            <div role="group" aria-label="Ordens clássicas do Coliseu" className="flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-label="Ordens clássicas do Coliseu"
+              className="flex flex-wrap gap-2.5"
+            >
               {CLASSICAL_ORDERS.map((order) => (
                 <button
                   key={order.id}

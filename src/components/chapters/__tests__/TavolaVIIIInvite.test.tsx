@@ -103,9 +103,7 @@ describe('TavolaVIIIInvite', () => {
 
     fireEvent.pointerDown(naoButton);
 
-    expect(
-      naoButton.style.left !== initialLeft || naoButton.style.top !== initialTop,
-    ).toBe(true);
+    expect(naoButton.style.left !== initialLeft || naoButton.style.top !== initialTop).toBe(true);
     expect(naoButton.style.left).toMatch(/px$/);
     expect(naoButton.style.top).toMatch(/px$/);
 
@@ -117,9 +115,9 @@ describe('TavolaVIIIInvite', () => {
     const afterFirstTop = naoButton.style.top;
     fireEvent.click(naoButton);
 
-    expect(
-      naoButton.style.left !== afterFirstLeft || naoButton.style.top !== afterFirstTop,
-    ).toBe(true);
+    expect(naoButton.style.left !== afterFirstLeft || naoButton.style.top !== afterFirstTop).toBe(
+      true,
+    );
     expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
   });
 

@@ -75,10 +75,30 @@ describe('Tavole III–VII (Nápoles, Veneza, Amalfi, Sicília & Palermo)', () =
       expect(stamp).toHaveTextContent('72h');
 
       const steps = [
-        { id: 'forno', pattern: /485°C · Forno a Lenha/i, stampText: '485°C', notePattern: /pedra vulcânica|Vesúvio|lenha/i },
-        { id: 'perfeicao', pattern: /90s · Perfeição/i, stampText: '90s', notePattern: /noventa segundos|cúpula|calor/i },
-        { id: 'mesa', pattern: /Sem Pressa · A Mesa/i, stampText: 'Sem Pressa', notePattern: /mesa|ritual|convívio/i },
-        { id: 'fermentacao', pattern: /72h · Fermentação/i, stampText: '72h', notePattern: /fermentação|setenta e duas/i },
+        {
+          id: 'forno',
+          pattern: /485°C · Forno a Lenha/i,
+          stampText: '485°C',
+          notePattern: /pedra vulcânica|Vesúvio|lenha/i,
+        },
+        {
+          id: 'perfeicao',
+          pattern: /90s · Perfeição/i,
+          stampText: '90s',
+          notePattern: /noventa segundos|cúpula|calor/i,
+        },
+        {
+          id: 'mesa',
+          pattern: /Sem Pressa · A Mesa/i,
+          stampText: 'Sem Pressa',
+          notePattern: /mesa|ritual|convívio/i,
+        },
+        {
+          id: 'fermentacao',
+          pattern: /72h · Fermentação/i,
+          stampText: '72h',
+          notePattern: /fermentação|setenta e duas/i,
+        },
       ];
 
       for (const step of steps) {
@@ -253,7 +273,9 @@ describe('Tavole III–VII (Nápoles, Veneza, Amalfi, Sicília & Palermo)', () =
       expect(lemonImg).toHaveAttribute('src', CHAPTER_IMAGES.siciliaLimone);
       expect(lemonImg).toHaveClass('codex-photo');
       expect(screen.getByRole('heading', { name: /Limone di Sicilia/i })).toBeInTheDocument();
-      expect(screen.getByTestId('sicilia-lemon-ledger')).toHaveTextContent(/Femminello Siracusano/i);
+      expect(screen.getByTestId('sicilia-lemon-ledger')).toHaveTextContent(
+        /Femminello Siracusano/i,
+      );
     });
   });
 

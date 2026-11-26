@@ -76,9 +76,7 @@ describe('TavolaIDaVinci', () => {
     stubMatchMedia(true);
     mockCanvasEnvironment({ width: 1200, height: 800 }, 2);
 
-    const { container } = render(
-      <TavolaIDaVinci scrollProgress={0} onStartReading={vi.fn()} />,
-    );
+    const { container } = render(<TavolaIDaVinci scrollProgress={0} onStartReading={vi.fn()} />);
 
     const section = container.querySelector('#da-vinci');
     expect(section).toBeInTheDocument();
@@ -129,9 +127,7 @@ describe('TavolaIDaVinci', () => {
     const rafSpy = vi.fn(() => 101);
     vi.stubGlobal('requestAnimationFrame', rafSpy);
 
-    const { container } = render(
-      <TavolaIDaVinci scrollProgress={0.25} onStartReading={vi.fn()} />,
-    );
+    const { container } = render(<TavolaIDaVinci scrollProgress={0.25} onStartReading={vi.fn()} />);
 
     const canvas = container.querySelector('canvas')!;
     expect(canvas.width).toBe(2400);
@@ -151,9 +147,7 @@ describe('TavolaIDaVinci', () => {
     vi.stubGlobal('requestAnimationFrame', rafSpy);
     vi.stubGlobal('cancelAnimationFrame', cancelSpy);
 
-    const { unmount } = render(
-      <TavolaIDaVinci scrollProgress={0} onStartReading={vi.fn()} />,
-    );
+    const { unmount } = render(<TavolaIDaVinci scrollProgress={0} onStartReading={vi.fn()} />);
 
     expect(rafSpy).toHaveBeenCalledTimes(1);
 

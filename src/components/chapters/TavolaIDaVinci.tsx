@@ -1,6 +1,7 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS } from '../../content/chapters';
 import { DaVinciCanvas } from '../DaVinciCanvas';
+import { LeonardoMargins } from '../leonardo/LeonardoMargins';
 
 export interface TavolaIDaVinciProps {
   scrollProgress: number;
@@ -30,6 +31,8 @@ export function TavolaIDaVinci({
       <div className="pointer-events-none absolute inset-0 z-0">
         <DaVinciCanvas showGoldenMesh={showGoldenMesh} scrollProgress={scrollProgress} />
       </div>
+
+      <LeonardoMargins />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">

@@ -171,8 +171,8 @@ export function TavolaVIIPalermo(): JSX.Element {
                     Regra de Compasso · Síntese Árabe-Normanda
                   </p>
                   <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
-                    Os dois focos deslocados (O₁ e O₂) elevam o vértice ogival sem pesar nas
-                    colunas esbeltas, enquanto o raio hemisférico das cúpulas calibra a luz interna.
+                    Os dois focos deslocados (O₁ e O₂) elevam o vértice ogival sem pesar nas colunas
+                    esbeltas, enquanto o raio hemisférico das cúpulas calibra a luz interna.
                   </p>
                 </aside>
               )}

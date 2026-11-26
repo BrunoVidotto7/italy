@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALL_PRELOAD_IMAGES, CHAPTERS } from '../content/chapters';
 import { PERSONAL_CONFIG } from '../content/personal';
@@ -107,8 +108,14 @@ vi.mock('gsap/ScrollTrigger', () => ({
   },
 }));
 
+vi.mock('../components/chapters/TavolaIIRoma', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../components/chapters/TavolaIIRoma')>();
+  return { TavolaIIRoma: vi.fn(actual.TavolaIIRoma) };
+});
+
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { App } from '../App';
+import { TavolaIIRoma } from '../components/chapters/TavolaIIRoma';
 
 function stubMatchMedia(reducedMotion: boolean) {
   vi.stubGlobal(
@@ -218,6 +225,92 @@ describe('App integration', () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it('preserves the complete chapter markup before and after every study interaction', async () => {
+    const { container } = await renderReadyApp({ reducedMotion: true });
+    const captureChapters = () =>
+      Object.fromEntries(
+        [...container.querySelectorAll('main > section, main > aside')].map((section) => [
+          section.id,
+          createHash('sha256').update(section.outerHTML).digest('hex'),
+        ]),
+      );
+
+    expect(captureChapters()).toMatchInlineSnapshot(`
+      {
+        "amalfi": "9041236577c292df8fda9e3b475ab741c3c16c89a7808a7864b18fa9bf05db8c",
+        "creazione": "c7926420e06bf34d6ab806d5ecb84ba0b7e4191534cd8aae80594eb63165db45",
+        "da-vinci": "4fc685fffbb7176bc0a4c69a3d16992de38ead3ebb6f89e590c733e58b025de5",
+        "epilogo": "975236e8077ed9e3f82d58371516b4dba856ecfd63295da96db8219a11f3fc2f",
+        "napoli": "fe386edf195007b3406df470e43540c56afb35772272424e2c39e6f461d7d420",
+        "palermo": "048de713fce7cbb58791af94e7502a7e67b9b0652f21222fc3922085f07db7f5",
+        "roma": "aa184fb5af1df7a23900f3445dbd07a69baf4546baa7848a630ca73d3b9d3b6d",
+        "sicilia": "3babb5d01005846133dbf6b810f3c53cb83ad567aed2f867e00cc73ae001646d",
+        "venezia": "8eb1dc7548f72ed7cf12a43fe4653bf62ab58fe5a9ae4dbb865c1da3b387576b",
+      }
+    `);
+
+    for (const label of [
+      'Ativar Malha Áurea · φ 1.618',
+      'II. Jônico',
+      'III. Coríntio',
+      'II. Fontana di Trevi',
+      'III. Trastevere',
+      'Traçar Esfera Inscrita',
+      'Aproximar o Instante',
+      '485°C · Forno a Lenha',
+      '90s · Perfeição',
+      'Sem Pressa · A Mesa',
+      "Ver Abaixo da Linha d'Água",
+      'II. Ponte di Rialto',
+      'III. Calli & Canais',
+      'Linha de Empuxo · Estacas',
+      'Curvas de Nível',
+      'II. Riserva dello Zingaro',
+      'III. Scala dei Turchi',
+      'Abrir Nota de Margem',
+      'Traçado de Compasso',
+      'Sim',
+    ]) {
+      fireEvent.click(screen.getByRole('button', { name: label }));
+    }
+
+    expect(captureChapters()).toMatchInlineSnapshot(`
+      {
+        "amalfi": "f6d34a11226b9b7b9b3b9de1d1f3a519f3e71e036e6b8db9eaa4ca2f1183b469",
+        "creazione": "41f545c1787294df198957bf4462faca949b86050d5a348f824f8b677f1ed317",
+        "da-vinci": "90f9f7d323e0684ac0c1eed075ead0c36bf86e9ed810ff6d0c2e9dbade8f1707",
+        "epilogo": "bab1036e389bd8834e52b11d61c6fd76f649095ba0c1ff6d1301428972fbf41e",
+        "napoli": "a7d6e1c1402dec7957c6920e8e214457b16d2391607d77ea371c6b507c7cba97",
+        "palermo": "f067cb8d909a76dafc7928b6eeed8c7f2ccbecd86324883688cd630f74d7eb76",
+        "roma": "672d015a40e3996826dfb7fd984c5f9c42d7ab59e51458ecc4c87efd9ef9aa5a",
+        "sicilia": "8a3ab2a092707021c8eb777de7e6a8eaf07bba6da87b1b9012a80d86d9dd776f",
+        "venezia": "1940ab6f1742ba6c717c869aee4fa38dd86a8b6ae0dcef1b2f2ad613277fe901",
+      }
+    `);
+  });
+
+  it('does not redraw static chapter trees for reading-progress updates', async () => {
+    await renderReadyApp({ reducedMotion: true });
+    fireEvent.click(screen.getByRole('button', { name: 'III. Coríntio' }));
+    const rendersBeforeScroll = vi.mocked(TavolaIIRoma).mock.calls.length;
+    const progressTrigger = mocks.capturedScrollTriggers.find(
+      (vars) => vars.trigger === screen.getByRole('main'),
+    );
+
+    for (const progress of [0.1, 0.2, 0.3]) {
+      act(() => {
+        (progressTrigger?.onUpdate as (self: { progress: number }) => void)({ progress });
+      });
+    }
+
+    expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '30%' });
+    expect(screen.getByRole('button', { name: 'III. Coríntio' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(vi.mocked(TavolaIIRoma).mock.calls.length).toBe(rendersBeforeScroll);
   });
 
   it('renders Preloader initially and reveals the full codex once asset preloading completes', async () => {

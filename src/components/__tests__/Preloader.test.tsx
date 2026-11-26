@@ -65,6 +65,7 @@ describe('Preloader', () => {
     vi.stubGlobal('Image', ControlledImage);
 
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {});
     const onReady = vi.fn();
     render(<Preloader imageUrls={['/a.webp', '/b.webp']} onReady={onReady} />);
 
@@ -103,6 +104,13 @@ describe('Preloader', () => {
 
     expect(onReady).toHaveBeenCalledTimes(1);
     expect(warnSpy).not.toHaveBeenCalled();
+    expect(infoSpy).toHaveBeenCalledWith({
+      event: 'codex.preload',
+      outcome: 'success',
+      loaded: 2,
+      failed: 0,
+      timedOut: false,
+    });
     expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
   });
 
@@ -147,6 +155,14 @@ describe('Preloader', () => {
     });
 
     expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(warnSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event: 'codex.preload',
+        outcome: 'degraded',
+        cause: 'timeout',
+        timedOut: true,
+      }),
+    );
     expect(onReady).toHaveBeenCalledTimes(1);
   });
 
@@ -164,6 +180,14 @@ describe('Preloader', () => {
     });
 
     expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(warnSpy).toHaveBeenCalledWith({
+      event: 'codex.preload',
+      outcome: 'degraded',
+      cause: 'image_load',
+      loaded: 1,
+      failed: 1,
+      timedOut: false,
+    });
     expect(onReady).toHaveBeenCalledTimes(1);
   });
 

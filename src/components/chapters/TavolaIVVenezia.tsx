@@ -1,5 +1,7 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { StudyGallery } from '../studies/StudyGallery';
+import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { RialtoBridgeElevation } from '../svg/RialtoBridgeElevation';
 import { VeniceFoundation } from '../svg/VeniceFoundation';
 
@@ -16,11 +18,6 @@ interface VeneziaGalleryPlace {
   readonly note: string;
 }
 
-interface RialtoLedgerRow {
-  readonly label: string;
-  readonly value: string;
-}
-
 const CHAPTER_IV = CHAPTERS[3];
 
 const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
@@ -30,7 +27,8 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     captionTitle: 'Prancha IV.B · San Marco & Palazzo Ducale',
     captionDetail: 'Gótico Veneziano · Mármore & Ístria',
     imageSrc: CHAPTER_IMAGES.veneziaSanMarco,
-    imageAlt: 'Fachada do Palazzo Ducale em San Marco com arcadas rendilhadas em pedra da Ístria e mármore rosado',
+    imageAlt:
+      'Fachada do Palazzo Ducale em San Marco com arcadas rendilhadas em pedra da Ístria e mármore rosado',
     coordinates: '45°26′02″N · 12°20′25″E',
     note: 'San Marco & Palazzo Ducale: desafiando a gravidade clássica, duas loggias abertas e esguias em pedra da Ístria sustentam o grande volume cego de mármore rosado de Verona, como se o edifício flutuasse diante da laguna.',
   },
@@ -40,7 +38,8 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     captionTitle: 'Prancha IV.C · Ponte di Rialto',
     captionDetail: 'Arco Único · 28,8 m',
     imageSrc: CHAPTER_IMAGES.veneziaRialto,
-    imageAlt: 'Arco único em pedra branca da Ponte di Rialto iluminado ao crepúsculo sobre as águas da laguna veneziana',
+    imageAlt:
+      'Arco único em pedra branca da Ponte di Rialto iluminado ao crepúsculo sobre as águas da laguna veneziana',
     coordinates: '45°26′17″N · 12°20′09″E',
     note: 'Ponte di Rialto: projetada por Antonio da Ponte em 1591 onde todos temiam o colapso, cruza o ponto mais estreito do Grande Canal num único arco abatido de 28,8 metros para permitir a passagem livre das embarcações.',
   },
@@ -50,13 +49,14 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     captionTitle: 'Prancha IV.D · Calli & Canais',
     captionDetail: 'Dorsoduro · Reflexos Calmos',
     imageSrc: CHAPTER_IMAGES.veneziaCalli,
-    imageAlt: 'Canal silencioso em Dorsoduro em Veneza com pequena ponte de pedra branca e fachadas antigas ao entardecer',
+    imageAlt:
+      'Canal silencioso em Dorsoduro em Veneza com pequena ponte de pedra branca e fachadas antigas ao entardecer',
     coordinates: '45°25′49″N · 12°19′42″E',
     note: 'Calli & Canais: quando o mapa se fecha em Dorsoduro, restam apenas pequenas pontes sem balaustrada sobre rios silenciosos, tijolo exposto tocando a maré e o eco abafado dos passos sobre a pedra gasta.',
   },
 ];
 
-const RIALTO_LEDGER: readonly RialtoLedgerRow[] = [
+const RIALTO_LEDGER: readonly StudyLedgerRow[] = [
   { label: 'Vão do Arco Único', value: '28,8 m de vão livre · 7,5 m de flecha sobre a água' },
   { label: 'Fundações de Margem', value: '12.000 estacas inclinadas de olmo (6.000 por margem)' },
   { label: 'Obra & Projeto', value: 'Antonio da Ponte · 1588–1591 em pedra da Ístria' },
@@ -83,37 +83,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {VENEZIA_GALLERY_PLACES.map((place) => {
-          const isSelected = place.id === activePlaceId;
-          return (
-            <figure
-              key={place.id}
-              data-selected={String(isSelected)}
-              className={`border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
-                isSelected
-                  ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
-                  : 'border-[var(--color-rule)]'
-              }`}
-            >
-              <div className="overflow-hidden">
-                <img
-                  src={place.imageSrc}
-                  alt={place.imageAlt}
-                  className="codex-photo aspect-[3/4] w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span className={isSelected ? 'text-[var(--color-sienna)]' : undefined}>
-                  {place.captionTitle}
-                </span>
-                <span>{place.captionDetail}</span>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
+      <StudyGallery places={VENEZIA_GALLERY_PLACES} activePlaceId={activePlaceId} />
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
@@ -181,22 +151,11 @@ function VeneziaRialtoStudy(): JSX.Element {
           recebendo o empuxo horizontal direto das duas rampas de pedra.
         </p>
 
-        <dl
+        <StudyLedger
           data-testid="venezia-rialto-ledger"
           className="divide-y divide-[var(--color-rule-soft)] border-t border-b border-[var(--color-rule)]"
-        >
-          {RIALTO_LEDGER.map((row) => (
-            <div
-              key={row.label}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-            >
-              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
-              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          rows={RIALTO_LEDGER}
+        />
 
         <div>
           <button

@@ -13,6 +13,7 @@ type CurtainPhase = 'loading' | 'exiting' | 'done';
 const COMPASS_RADIUS = 68;
 const COMPASS_CIRCUMFERENCE = 2 * Math.PI * COMPASS_RADIUS;
 const CURTAIN_EXIT_MS = 500;
+const PRELOAD_EVENT = 'codex.preload';
 
 function getStatusLabel(percent: number): string {
   if (percent >= 100) {
@@ -52,9 +53,14 @@ function useAssetPreload(
         return;
       }
       if (result.failed > 0 || result.timedOut) {
-        console.warn(
-          `[Preloader] Preload completed with warnings (loaded=${result.loaded}, failed=${result.failed}, timedOut=${String(result.timedOut)}).`,
-        );
+        console.warn({
+          event: PRELOAD_EVENT,
+          outcome: 'degraded',
+          cause: result.timedOut ? 'timeout' : 'image_load',
+          ...result,
+        });
+      } else {
+        console.info({ event: PRELOAD_EVENT, outcome: 'success', ...result });
       }
       setPercent(100);
       onSettledRef.current();
@@ -68,11 +74,7 @@ function useAssetPreload(
   return percent;
 }
 
-function useCurtainExit(
-  phase: CurtainPhase,
-  onPhaseDone: () => void,
-  onReady: () => void,
-): void {
+function useCurtainExit(phase: CurtainPhase, onPhaseDone: () => void, onReady: () => void): void {
   const onReadyRef = useRef(onReady);
   const onPhaseDoneRef = useRef(onPhaseDone);
   const readyCalledRef = useRef(false);
@@ -234,7 +236,9 @@ export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JS
           >
             {formattedPercent}
           </span>
-          <p className="codex-eyebrow text-[var(--color-ink-muted)]">{getStatusLabel(clampedPercent)}</p>
+          <p className="codex-eyebrow text-[var(--color-ink-muted)]">
+            {getStatusLabel(clampedPercent)}
+          </p>
         </div>
       </div>
     </div>

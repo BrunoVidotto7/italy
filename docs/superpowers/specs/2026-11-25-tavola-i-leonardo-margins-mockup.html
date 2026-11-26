@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavola I · escrita livre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=DM+Sans:wght@400;500&family=Mrs+Saint+Delafield&family=Meddon&family=La+Belle+Aurore&display=block" rel="stylesheet">
+<style>
+:root{--ink:#2c2c2c;--muted:#595855;--rule:rgba(44,44,44,.2);--sepia:#4e3119;--sienna:#9a5b1f;}
+*{box-sizing:border-box}
+body{margin:0;background:#cbbea9;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:34px 28px 90px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.page>h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:38px;margin:8px 0 8px;letter-spacing:-.02em}
+.lead{max-width:880px;line-height:1.55;color:#3f3d3a;margin:0 0 16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:4px 0 16px}
+.group{display:flex;gap:10px;align-items:center}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:0;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#d8cbb8}
+.ghost{font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.ghost:hover{background:var(--ink);color:#d8cbb8}
+.frame{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;outline:1px solid var(--rule);background:#d8cbb8}
+.inner{position:absolute;left:0;top:0;transform-origin:0 0}
+.inner iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#d8cbb8}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.el{position:absolute;transition:opacity 1.8s ease}
+.el.out{opacity:0}
+.sk{display:block;width:100%;height:100%;overflow:visible}
+.sk text{font-family:"Mrs Saint Delafield",cursive}
+.origimg{position:absolute;display:block;filter:grayscale(1) contrast(2.6) brightness(1.18) sepia(.35);mix-blend-mode:multiply}
+.tblock{position:absolute;pointer-events:auto;cursor:help;color:var(--sepia);transform-origin:50% 0}
+.tblock .it{position:relative;transform:scaleX(-1);transition:opacity .6s}
+.tblock .ln{white-space:pre;line-height:1.08;transform-origin:0 60%}
+.tblock .ch{display:inline-block}
+.tblock .pt{position:absolute;left:0;top:0;width:100%;opacity:0;transition:opacity .6s;color:var(--sienna);text-align:right}
+.tblock .pt .ln{transform:none!important;margin-left:0!important}
+.tblock:hover .pt{opacity:1}
+.tblock:hover .it{opacity:0}
+.nib{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#2e1a0b;opacity:0;transition:opacity .25s;pointer-events:none}
+.below{display:flex;gap:32px;align-items:flex-start;margin-top:34px}
+.mframe{position:relative;width:351px;height:760px;overflow:hidden;outline:1px solid var(--rule);flex:none;background:#d8cbb8}
+.mtext{max-width:540px;line-height:1.55;color:#3f3d3a;font-size:15px}
+.mtext h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;margin:0 0 8px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Tela inicial · Tavola I</div>
+  <h1>Menos escrita, letra maior</h1>
+  <p class="lead">Quatro desenhos e quatro blocos de escrita, um embaixo de cada desenho, com a letra maior. Tudo aparece junto e devagar, e depois fica parado. Passe o mouse num bloco para ler a tradução.</p>
+
+  <div class="toolbar">
+    <div class="group"><span class="lbl">Letra</span>
+      <div class="seg" id="fontSeg">
+        <button class="on" data-font="Mrs Saint Delafield" data-choice="letra-miuda">1 · miúda e densa</button>
+        <button data-font="Meddon" data-choice="letra-antiga">2 · antiga, mais larga</button>
+        <button data-font="La Belle Aurore" data-choice="letra-rapida">3 · anotação rápida</button>
+      </div>
+    </div>
+    <button class="ghost" id="replay">↻ Recomeçar</button>
+  </div>
+
+  <div class="frame" id="dframe">
+    <div class="inner" id="dinner" style="width:1440px;height:900px">
+      <iframe id="dsite" src="http://localhost:4187/" title="site desktop"></iframe>
+      <div class="overlay" id="dover"></div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="mframe">
+      <div class="inner" id="minner" style="width:390px;height:844px;transform:scale(.9)">
+        <iframe id="msite" src="http://localhost:4187/" title="site celular"></iframe>
+        <div class="overlay" id="mover"></div>
+      </div>
+    </div>
+    <div class="mtext">
+      <h3>No celular</h3>
+      <p>As duas faixas livres acima e abaixo do círculo recebem um desenho e um bloco de escrita cada, com menos linhas.</p>
+      <h3 style="margin-top:22px">Os textos</h3>
+      <p>Trechos reais do Leonardo: a folha do Homem Vitruviano (as medidas do homem segundo Vitrúvio), a nota sobre o arco (“uma força causada por duas fraquezas”), “todo o nosso conhecimento começa pelos sentidos” e “não me leia quem não for matemático”.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const STOP={stop:true};
+const CFG={speed:125,orig:15000,cps:7,maxWrite:17000,start:4200};
+const INK='#5a3a1e',SIENNA='#9a5b1f',CONS='#6b4a2b';
+let MODE='fill',FONT='Mrs Saint Delafield';
+const FONT_SIZE={'Mrs Saint Delafield':26,'Meddon':15.5,'La Belle Aurore':18};
+
+function S(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const raf=()=>new Promise(r=>requestAnimationFrame(r));
+async function tween(ms,fn,tk){const t0=performance.now();for(;;){if(tk.dead)throw STOP;const q=Math.min(1,(performance.now()-t0)/ms);fn(q);if(q>=1)return;await raf();}}
+async function wait(ms,tk){const t0=performance.now();while(performance.now()-t0<ms){if(tk.dead)throw STOP;await raf();}}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- geometry ---------- */
+function arc(cx,cy,r,a0,a1){const n=Math.max(10,Math.ceil(Math.abs(a1-a0)*r/2.5));const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}return o;}
+const circ=(cx,cy,r,s=-Math.PI/2)=>arc(cx,cy,r,s,s+Math.PI*2);
+function quad(a,c,b,n=26){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]);}return o;}
+function subdiv(p,step=2.5){const o=[p[0]];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}return o;}
+function wobble(p,amp=.32){const s1=Math.random()*9,s2=Math.random()*9;return p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,n=amp*(Math.sin(i*.33+s1)*.6+Math.sin(i*.87+s2)*.4);return[q[0]-dy/l*n,q[1]+dx/l*n];});}
+const toD=p=>'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L');
+const Mn=(pts,x={})=>({pts,w:.95,o:.92,c:INK,...x});
+const Kn=(pts,x={})=>({pts,w:.5,o:.5,c:CONS,...x});
+const Ac=(pts,x={})=>({pts,w:.85,o:.95,c:SIENNA,...x});
+
+/* ---------- sketches (200 x 200 box) ---------- */
+function skOct(){const s=[],cx=100,cy=96,R=50,v=[];
+  s.push(Kn(circ(cx,cy,84)));
+  for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;v.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+  s.push(Mn([...v,v[0]]));
+  for(let k=0;k<8;k++){const a=v[k],b=v[(k+1)%8],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],tl=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/tl,uy=(b[1]-a[1])/tl;let nx=m[0]-cx,ny=m[1]-cy;const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;const r=tl*.36,p=[];
+    for(let i=0;i<=16;i++){const th=Math.PI*i/16;p.push([m[0]-ux*r*Math.cos(th)+nx*r*Math.sin(th),m[1]-uy*r*Math.cos(th)+ny*r*Math.sin(th)]);}s.push(Mn(p));}
+  s.push(Kn(circ(cx,cy,R*.68)));s.push(Mn(circ(cx,cy,7)));
+  s.push(Kn([[cx-84,cy],[cx+84,cy]]));s.push(Kn([[cx,cy-84],[cx,cy+84]]));
+  for(const p of v)s.push(Mn(circ(p[0],p[1],2),{w:.8,fast:true}));
+  return{s,labels:[{x:cx+70,y:cy+4,t:'a'},{x:cx+5,y:cy-12,t:'b'}]};}
+function skCross(){const s=[],cx=100,cy=98;
+  s.push(Kn([[cx-86,cy-86],[cx+86,cy-86],[cx+86,cy+86],[cx-86,cy+86],[cx-86,cy-86]]));
+  s.push(Mn(circ(cx,cy,24)));
+  const rot=(p,k)=>{const a=k*Math.PI/2,c=Math.cos(a),sn=Math.sin(a);return[cx+p[0]*c-p[1]*sn,cy+p[0]*sn+p[1]*c];};
+  for(let k=0;k<4;k++){const loc=[[-18,-23],[-18,-54],...arc(0,-54,18,Math.PI,2*Math.PI).slice(1),[18,-23]];s.push(Mn(loc.map(p=>rot(p,k))));}
+  for(const [dx,dy] of [[-46,-46],[46,-46],[46,46],[-46,46]])s.push(Mn(circ(cx+dx,cy+dy,13)));
+  s.push(Kn(circ(cx,cy,15)));s.push(Kn([[cx-80,cy-80],[cx+80,cy+80]]));s.push(Kn([[cx+80,cy-80],[cx-80,cy+80]]));
+  return{s,labels:[{x:cx+5,y:cy-76,t:'a'}]};}
+function skElev(){const s=[],Y=24,P=(x,y)=>[x,y+Y];
+  s.push(Kn([P(6,132),P(194,132)]));
+  s.push(Mn([P(60,132),P(60,88),P(140,88),P(140,132)]));
+  s.push(Mn([P(24,132),P(24,104),P(60,104)]));s.push(Mn([P(140,104),P(176,104),P(176,132)]));
+  s.push(Mn(arc(42,104+Y,18,Math.PI,2*Math.PI)));s.push(Mn(arc(158,104+Y,18,Math.PI,2*Math.PI)));
+  s.push(Mn([P(72,88),P(72,68),P(128,68),P(128,88)]));
+  s.push(Mn([...quad(P(72,68),P(74,28),P(100,20)),...quad(P(100,20),P(126,28),P(128,68)).slice(1)]));
+  s.push(Kn(quad(P(86,68),P(88,32),P(100,20))));s.push(Kn(quad(P(114,68),P(112,32),P(100,20))));
+  s.push(Mn([P(95,20),P(95,9),P(105,9),P(105,20)]));s.push(Mn([P(93,9),P(100,3),P(107,9)]));
+  for(let i=0;i<4;i++){const x=78+i*13;s.push(Mn([P(x,84),P(x,77),...arc(x+3,77+Y,3,Math.PI,2*Math.PI).slice(1),P(x+6,84)],{w:.6,fast:true}));}
+  s.push(Mn([P(94,132),P(94,117),...arc(100,117+Y,6,Math.PI,2*Math.PI).slice(1),P(106,132)]));
+  return{s,labels:[{x:150,y:132+Y+16,t:'alzato'}]};}
+function skArch(){const s=[],cx=100,cy=118;
+  s.push(Kn([[8,178],[192,178]]));
+  for(const x of [30,48,152,170])s.push(Mn([[x,178],[x,cy]]));
+  s.push(Mn([[26,cy],[52,cy]]));s.push(Mn([[148,cy],[174,cy]]));
+  s.push(Mn(arc(cx,cy,52,Math.PI,2*Math.PI)));s.push(Mn(arc(cx,cy,70,Math.PI,2*Math.PI)));
+  for(let k=1;k<9;k++){const a=Math.PI+k*Math.PI/9;s.push(Mn([[cx+52*Math.cos(a),cy+52*Math.sin(a)],[cx+70*Math.cos(a),cy+70*Math.sin(a)]],{w:.7,fast:true}));}
+  const a1=Math.PI+4*Math.PI/9,a2=Math.PI+5*Math.PI/9;
+  s.push(Ac([[cx+52*Math.cos(a1),cy+52*Math.sin(a1)],[cx+70*Math.cos(a1),cy+70*Math.sin(a1)],...arc(cx,cy,70,a1,a2).slice(1),[cx+52*Math.cos(a2),cy+52*Math.sin(a2)]]));
+  const thr=[[39,178],[39,cy]];for(let i=0;i<=30;i++){const t=-1+2*i/30;thr.push([cx+t*61,cy-61+61*t*t]);}thr.push([161,cy],[161,178]);s.push(Kn(thr,{o:.6}));
+  s.push(Ac([[100,12],[100,40]]));s.push(Ac([[95.5,33],[100,40],[104.5,33]]));
+  return{s,labels:[{x:39,y:196,t:'a'},{x:161,y:196,t:'b'}]};}
+function skPersp(){const s=[],vx=100,vy=66,by=184;
+  s.push(Kn([[8,vy],[192,vy]]));s.push(Mn([[14,by],[186,by]]));
+  for(let i=0;i<=8;i++){const x=14+i*21.5,t=.86;s.push(Mn([[x,by],[x+(vx-x)*t,by+(vy-by)*t]],{w:.6,fast:true}));}
+  for(let k=1;k<=6;k++){const y=vy+(by-vy)/(1+k*.45),t=(by-y)/(by-vy);s.push(Mn([[14+(vx-14)*t,y],[186-(186-vx)*t,y]],{w:.55,fast:true}));}
+  for(const side of [0,1]){const tops=[];for(let k=0;k<=3;k++){const y=vy+(by-vy)/(1+k*.45),t=(by-y)/(by-vy),x=side?186-(186-vx)*t:14+(vx-14)*t,h=(y-vy)*.95;s.push(Mn([[x,y],[x,y-h]],{w:.8}));tops.push([x,y-h]);}s.push(Mn([tops[0],tops[3]]));}
+  s.push(Ac(circ(vx,vy,1.8)));
+  return{s,labels:[{x:vx+7,y:vy-6,t:'o'}]};}
+function lineDisk(c,ox,oy,r){const b=2*((c-ox)-oy),cc=(c-ox)**2+oy*oy-r*r,D=b*b-8*cc;if(D<=0)return null;const q=Math.sqrt(D);return[(-b-q)/4,(-b+q)/4];}
+function minus([a1,a2],[b1,b2]){const o=[];if(b1>a1)o.push([a1,Math.min(a2,b1)]);if(b2<a2)o.push([Math.max(a1,b2),a2]);return o.filter(([x,y])=>y>x);}
+function skLunes(){const s=[],cx=100,cy=96,R=50,h=R/Math.SQRT2,disks=[];
+  s.push(Mn(circ(cx,cy,R)));
+  const sq=[[cx+h,cy-h],[cx+h,cy+h],[cx-h,cy+h],[cx-h,cy-h]];s.push(Mn([...sq,sq[0]]));
+  for(const th of [-Math.PI/2,0,Math.PI/2,Math.PI]){const mx=cx+h*Math.cos(th),my=cy+h*Math.sin(th);s.push(Mn(arc(mx,my,h,th-Math.PI/2,th+Math.PI/2)));disks.push([mx,my,h]);}
+  for(let c=-150;c<=150;c+=4.4){for(const [ox,oy,r] of disks){const iv=lineDisk(c,ox,oy,r);if(!iv)continue;const big=lineDisk(c,cx,cy,R);for(const [t1,t2] of (big?minus(iv,big):[iv])){if(t2-t1<1.4)continue;s.push(Kn([[t2+c,t2],[t1+c,t1]],{w:.45,o:.65,fast:true}));}}}
+  return{s,labels:[]};}
+function skVortex(){const s=[];
+  s.push(Mn(quad([42,8],[60,60],[96,98])));s.push(Mn(quad([52,8],[68,56],[104,98])));
+  const surf=[];for(let x=14;x<=186;x+=3)surf.push([x,100+Math.sin(x*.09)*2.2]);s.push(Kn(surf));
+  const spiral=(ox,oy,r0,turns,k,dir=1)=>{const p=[],N=Math.round(turns*48);for(let i=0;i<=N;i++){const th=i/48*2*Math.PI,r=r0*Math.exp(k*th);p.push([ox+dir*r*Math.cos(th),oy+r*Math.sin(th)]);}return p;};
+  s.push(Mn(spiral(100,140,2.2,2.2,.19)));s.push(Mn(spiral(62,152,1.6,1.8,.2,-1),{w:.8}));s.push(Mn(spiral(140,154,1.6,1.8,.2),{w:.8}));
+  s.push(Mn(quad([96,100],[78,82],[70,100]),{w:.7}));s.push(Mn(quad([104,100],[124,80],[132,100]),{w:.7}));
+  for(const y of [178,186]){const p=[];for(let x=24;x<=176;x+=3)p.push([x,y+Math.sin(x*.07+y)*2]);s.push(Kn(p));}
+  return{s,labels:[]};}
+function skIcosa(){const phi=(1+Math.sqrt(5))/2,V=[];for(const a of [-1,1])for(const b of [-1,1])V.push([0,a,b*phi],[a,b*phi,0],[b*phi,0,a]);
+  const ax=.52,ay=.74,R=V.map(([x,y,z])=>{let c=Math.cos(ax),sn=Math.sin(ax);[y,z]=[y*c-z*sn,y*sn+z*c];c=Math.cos(ay);sn=Math.sin(ay);[x,z]=[x*c+z*sn,-x*sn+z*c];return[100+x*38,96+y*38,z];});
+  const s=[],back=[],front=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++){if(Math.abs(Math.hypot(V[i][0]-V[j][0],V[i][1]-V[j][1],V[i][2]-V[j][2])-2)<1e-6){const z=(R[i][2]+R[j][2])/2;(z<-.35?back:front).push([[R[i][0],R[i][1]],[R[j][0],R[j][1]]]);}}
+  back.forEach(e=>s.push(Kn(e,{fast:true})));front.forEach(e=>s.push(Mn(e,{fast:true})));
+  return{s,labels:[{x:100,y:192,t:'icosaedron'}]};}
+function skGolden(){const s=[],A=[30,62],B=[110,62],C=[110,142],D=[30,142],m=[70,142],r=Math.hypot(40,80),E=[70+r,142];
+  s.push(Mn([A,B,C,D,A]));s.push(Kn([[70,58],[70,146]]));s.push(Kn([m,B]));
+  s.push(Ac(arc(70,142,r,Math.atan2(-80,40),0)));
+  s.push(Mn([B,[E[0],62],E]));s.push(Mn([C,E]));
+  return{s,labels:[{x:23,y:58,t:'a'},{x:110,y:55,t:'b'},{x:113,y:157,t:'c'},{x:23,y:157,t:'d'},{x:70,y:158,t:'m'},{x:E[0]+3,y:157,t:'e'},{x:135,y:106,t:'φ'}]};}
+function skRose(){const s=[],cx=100,cy=96,r=28;s.push(Kn(circ(cx,cy,2*r)));s.push(Mn(circ(cx,cy,r)));
+  for(let k=0;k<6;k++){const a=k*Math.PI/3-Math.PI/2;s.push(Mn(circ(cx+r*Math.cos(a),cy+r*Math.sin(a),r,a+Math.PI)));}return{s,labels:[]};}
+const SK={oct:skOct,cross:skCross,elev:skElev,arch:skArch,persp:skPersp,lunes:skLunes,vortex:skVortex,icosa:skIcosa,golden:skGolden,rose:skRose};
+
+/* ---------- texts (real Leonardo passages) ---------- */
+const TX={
+  v1:{it:"Vetruvio architetto mette nella sua opera d'architettura che le misure dell'omo sono dalla natura distribuite in questo modo cioè che 4 diti fa 1 palmo e 4 palmi fa 1 piede 6 palmi fa un cubito 4 cubiti fa 1 omo e 4 cubiti fa 1 passo e 24 palmi fa 1 omo e queste misure son ne' sua edifizi",
+      pt:"Vitrúvio, arquiteto, diz em sua obra de arquitetura que as medidas do homem são distribuídas pela natureza desta maneira: 4 dedos fazem 1 palmo, 4 palmos fazem 1 pé, 6 palmos fazem 1 côvado, 4 côvados fazem 1 homem, e 4 côvados fazem 1 passo, e 24 palmos fazem 1 homem; e essas medidas estão em seus edifícios"},
+  v2:{it:"se tu apri tanto le gambe che tu cali da capo 1/14 di tua altezza e apri e alza tanto le braccia che colle lunghe dita tu tocchi la linia della sommità del capo sappi che 'l centro delle stremità delle aperte membra fia il bellico",
+      pt:"se abrires tanto as pernas que baixes 1/14 da tua altura, e abrires e ergueres os braços até tocar com os dedos a linha do topo da cabeça, sabe que o centro das extremidades dos membros abertos será o umbigo"},
+  v3:{it:"tanto apre l'omo nelle braccia quanto è la sua altezza dal nascimento de' capegli al fine di sotto del mento è il decimo dell'altezza dell'omo",
+      pt:"o homem abre os braços tanto quanto é a sua altura; do nascimento dos cabelos ao fim do queixo é a décima parte da altura do homem"},
+  arco:{it:"l'arco non è altro che una fortezza causata da due debolezze imperocché l'arco negli edifizi è composto di due quarti di circulo i quali ciascuno debolissimo per sé desidera cadere",
+      pt:"o arco nada mais é que uma força causada por duas fraquezas, pois o arco nos edifícios é feito de dois quartos de círculo, cada um fraquíssimo por si, que deseja cair"},
+  effetto:{it:"nessuno effetto è in natura sanza ragione intendi la ragione e non ti bisogna sperienza",
+      pt:"nenhum efeito na natureza existe sem razão; entende a razão e não precisarás de experiência"},
+  prosp:{it:"la prospettiva è briglia e timone della pittura",pt:"a perspectiva é rédea e leme da pintura"},
+  mate:{it:"non mi legga chi non è matematico ne' mia principi",pt:"não me leia quem não for matemático, nos meus princípios"},
+  cogn:{it:"ogni nostra cognizione principia da' sentimenti",pt:"todo o nosso conhecimento começa pelos sentidos"}
+};
+
+/* ---------- pen: sketches ---------- */
+async function drawSketch(holder,name,sw,tk){
+  const data=SK[name]();
+  const svg=S('svg',{viewBox:'0 0 200 200',class:'sk',preserveAspectRatio:'xMidYMid meet'});holder.appendChild(svg);
+  const g=S('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},svg);
+  const items=data.s.map(st=>{const p=S('path',{d:toD(wobble(subdiv(st.pts))),stroke:st.c,'stroke-width':(st.w*sw).toFixed(2),opacity:st.o},g);const L=p.getTotalLength();p.style.strokeDasharray=L+' '+(L+1);p.style.strokeDashoffset=L;return{p,L,fast:st.fast};});
+  const nib=S('circle',{r:(1.6*sw).toFixed(2),fill:'#2e1a0b',opacity:0},svg);
+  for(const it of items){
+    nib.setAttribute('opacity','.85');
+    const ms=Math.max(it.fast?110:280,it.L/CFG.speed*1000*(it.fast?.8:1));
+    await tween(ms,q=>{it.p.style.strokeDashoffset=it.L*(1-q);const pt=it.p.getPointAtLength(it.L*q);nib.setAttribute('cx',pt.x);nib.setAttribute('cy',pt.y);},tk);
+    it.p.style.strokeDasharray='none';
+    await wait(it.fast?60:160,tk);
+  }
+  for(const lb of data.labels){
+    const t=S('text',{x:lb.x,y:lb.y,'text-anchor':'middle','font-size':(lb.t.length>2?15:18)*Math.min(sw,1.25),fill:INK,opacity:0},svg);t.textContent=lb.t;
+    nib.setAttribute('cx',lb.x);nib.setAttribute('cy',lb.y-3);
+    await tween(520,q=>t.setAttribute('opacity',(q*.9).toFixed(2)),tk);await wait(200,tk);
+  }
+  nib.setAttribute('opacity','0');
+}
+async function drawOriginal(holder,tk){
+  const w=holder.clientWidth,h=holder.clientHeight,size=Math.min(w,h);
+  const img=new Image();img.className='origimg';img.alt='';img.src='/files/vitruvio-crop.jpg';
+  Object.assign(img.style,{width:size+'px',height:size+'px',left:((w-size)/2)+'px',top:((h-size)/2)+'px'});
+  const setMask=y=>{const m=`linear-gradient(to bottom,#000 ${(y-7).toFixed(1)}%,transparent ${(y+5).toFixed(1)}%),radial-gradient(circle at 50% 49%,#000 58%,transparent 71%)`;img.style.webkitMaskImage=m;img.style.maskImage=m;img.style.webkitMaskComposite='source-in';img.style.maskComposite='intersect';};
+  setMask(-10);holder.appendChild(img);
+  try{await img.decode();}catch(e){}
+  const nib=document.createElement('span');nib.className='nib';holder.appendChild(nib);nib.style.opacity=1;
+  await tween(CFG.orig,q=>{const y=q*112-6;setMask(y);nib.style.top=((h-size)/2+size*Math.min(1,Math.max(0,y/100)))+'px';nib.style.left=((w-size)/2+size*(.5+.36*Math.sin(q*Math.PI*2*13)))+'px';},tk);
+  nib.style.opacity=0;
+}
+
+/* ---------- pen: free-style writing ---------- */
+const measureCtx=document.createElement('canvas').getContext('2d');
+function avgCharW(fs,font,text){measureCtx.font=`${fs}px "${font}"`;return measureCtx.measureText(text).width/text.length;}
+function breakFree(text,width,fs,font,maxLines){
+  const avg=avgCharW(fs,font,text),words=text.split(' '),lines=[];let cur='',target=width*rnd(.62,1)/avg;
+  for(const w of words){const next=cur?cur+' '+w:w;if(next.length>target&&cur){lines.push(cur);cur=w;target=width*rnd(.62,1)/avg;}else cur=next;}
+  if(cur)lines.push(cur);
+  if(maxLines&&lines.length>maxLines){lines.length=maxLines;}
+  return lines;
+}
+function lineHTML(line,jitter){return [...line].map(ch=>jitter?`<span class="ch" style="transform:translateY(${rnd(-.9,.9).toFixed(2)}px) rotate(${rnd(-4,4).toFixed(1)}deg)">${ch===' '?' ':ch}</span>`:ch).join('');}
+async function writeBlock(parent,spec,sizeMul,tk){
+  const t=TX[spec.key],fs=FONT_SIZE[FONT]*sizeMul*(spec.scale||1);
+  const blk=document.createElement('div');blk.className='tblock';
+  Object.assign(blk.style,{left:spec.x+'px',top:spec.y+'px',width:spec.w+'px',fontFamily:`"${FONT}",cursive`,fontSize:fs+'px',transform:`rotate(${(spec.rot??rnd(-2.5,2.5)).toFixed(2)}deg)`});
+  const itLines=breakFree(t.it,spec.w,fs,FONT,spec.max),ptLines=breakFree(t.pt,spec.w,fs,FONT,spec.max?spec.max+1:0);
+  let ink=rnd(.8,.95);
+  const it=document.createElement('div');it.className='it';
+  it.innerHTML=itLines.map(l=>{ink=Math.random()<.25?rnd(.85,.97):Math.max(.55,ink-rnd(.03,.09));return `<div class="ln" style="margin-left:${rnd(0,spec.w*.12).toFixed(1)}px;transform:rotate(${rnd(-1.4,1.4).toFixed(2)}deg);opacity:${ink.toFixed(2)};font-size:${rnd(.92,1.07).toFixed(2)}em">${lineHTML(l,true)}</div>`;}).join('')+'<span class="nib"></span>';
+  const pt=document.createElement('div');pt.className='pt';pt.innerHTML=ptLines.map(l=>`<div class="ln">${l}</div>`).join('');
+  blk.append(it,pt);parent.appendChild(blk);
+  const nib=it.querySelector('.nib'),lns=[...it.querySelectorAll('.ln')];
+  lns.forEach(l=>l.style.clipPath='inset(-30% 100% -30% 0)');
+  const chars=itLines.reduce((a,l)=>a+l.length,0),cps=Math.max(CFG.cps,chars/(CFG.maxWrite/1000));
+  for(const ln of lns){
+    nib.style.opacity=1;
+    await tween(ln.textContent.length/cps*1000,q=>{ln.style.clipPath=`inset(-30% ${((1-q)*100).toFixed(2)}% -30% 0)`;nib.style.left=(ln.offsetLeft+ln.offsetWidth*q)+'px';nib.style.top=(ln.offsetTop+ln.offsetHeight*.72)+'px';},tk);
+    ln.style.clipPath='none';await wait(rnd(150,450),tk);
+  }
+  nib.style.opacity=0;
+}
+
+/* ---------- layouts ---------- */
+const SKETCH_POOL=['vitruvio','oct','arch','golden','persp','cross','vortex','lunes','icosa','elev','rose'];
+const TEXT_POOL=Object.keys(TX);
+const DESK={over:'dover',sw:1,size:1,els:[
+  {kind:'sketch',x:70,y:136,w:232,h:232,sk:'vitruvio'},
+  {kind:'text',x:52,y:376,w:272,key:'v1',max:5,rot:-1.6},
+  {kind:'sketch',x:86,y:528,w:200,h:168,sk:'arch'},
+  {kind:'text',x:52,y:704,w:280,key:'arco',max:2,rot:1.2},
+  {kind:'sketch',x:1112,y:146,w:226,h:214,sk:'oct'},
+  {kind:'text',x:1092,y:378,w:262,key:'cogn',max:2,rot:2.2},
+  {kind:'sketch',x:1118,y:500,w:222,h:196,sk:'golden'},
+  {kind:'text',x:1092,y:704,w:262,key:'mate',max:2,rot:-2}
+]};
+const MOB={over:'mover',sw:1.7,size:.8,els:[
+  {kind:'sketch',x:12,y:118,w:132,h:116,sk:'vitruvio'},
+  {kind:'text',x:150,y:130,w:228,key:'v1',max:4,rot:-2},
+  {kind:'sketch',x:252,y:582,w:126,h:108,sk:'arch'},
+  {kind:'text',x:12,y:598,w:232,key:'arco',max:3,rot:1.6}
+]};
+
+async function drawEl(st,el,spec,tk){
+  if(spec.kind==='sketch'){
+    const h=document.createElement('div');h.className='el';Object.assign(h.style,{left:spec.x+'px',top:spec.y+'px',width:spec.w+'px',height:spec.h+'px'});el.appendChild(h);
+    spec.sk==='vitruvio'?await drawOriginal(h,tk):await drawSketch(h,spec.sk,st.sw,tk);
+  }else{
+    const wrap=document.createElement('div');wrap.className='el';Object.assign(wrap.style,{left:0,top:0});el.appendChild(wrap);
+    await writeBlock(wrap,spec,st.size,tk);
+  }
+}
+async function runEl(st,spec,idx,tk){
+  const over=document.getElementById(st.over);const host=document.createElement('div');over.appendChild(host);
+  await wait(rnd(0,2200),tk);
+  await drawEl(st,host,spec,tk);
+  if(MODE!=='cycle')return;
+  let i=idx;
+  for(;;){
+    await wait(rnd(8000,13000),tk);
+    [...host.children].forEach(c=>c.classList.add('out'));await wait(1900,tk);host.innerHTML='';
+    i+=5;
+    const next=spec.kind==='sketch'?{...spec,sk:SKETCH_POOL[i%SKETCH_POOL.length]}:{...spec,key:TEXT_POOL[i%TEXT_POOL.length]};
+    await drawEl(st,host,next,tk);
+  }
+}
+async function runStage(st,tk,delay){
+  document.getElementById(st.over).innerHTML='';
+  await wait(delay,tk);
+  await Promise.all(st.els.map((spec,k)=>runEl(st,spec,k,tk)));
+}
+let token={dead:false};
+function restart(delay){token.dead=true;const tk=token={dead:false};
+  for(const st of [DESK,MOB])runStage(st,tk,delay).catch(e=>{if(e!==STOP)console.error(e);});}
+
+function fit(){const f=document.getElementById('dframe');document.getElementById('dinner').style.transform=`scale(${f.clientWidth/1440})`;}
+window.addEventListener('resize',fit);fit();
+document.querySelectorAll('#fontSeg button').forEach(b=>b.addEventListener('click',()=>{FONT=b.dataset.font;document.querySelectorAll('#fontSeg button').forEach(x=>x.classList.toggle('on',x===b));restart(400);}));
+document.getElementById('replay').addEventListener('click',()=>restart(400));
+const fontsReady=Promise.all(Object.keys(FONT_SIZE).map(f=>document.fonts.load(`16px "${f}"`))).catch(()=>{});
+let started=false;const go=()=>{if(started)return;started=true;fontsReady.then(()=>restart(CFG.start));};
+document.getElementById('dsite').addEventListener('load',go);setTimeout(go,2500);
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,9 @@
 import { type JSX, useEffect, useRef } from 'react';
+import { type CanvasMetrics, observeCanvasResize, resolveCanvasMetrics } from '../lib/canvas';
 import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface CelebrationCanvasProps {
   className?: string;
-}
-
-interface CanvasMetrics {
-  width: number;
-  height: number;
-  dpr: number;
 }
 
 interface SparkParticle {
@@ -29,36 +24,6 @@ interface SparkParticle {
 const PARTICLE_COUNT = 32;
 const MAX_DT_SECONDS = 0.05;
 const SPARK_COLORS = ['#d49653', '#d8cbb8', '#ffedd7', '#9a5b1f'] as const;
-
-function clampDpr(rawDpr: number): number {
-  if (!Number.isFinite(rawDpr) || rawDpr <= 0) {
-    return 1;
-  }
-  return Math.min(3, Math.max(1, rawDpr));
-}
-
-function resolveCanvasMetrics(canvas: HTMLCanvasElement): CanvasMetrics | null {
-  const rect = canvas.getBoundingClientRect();
-  if (!Number.isFinite(rect.width) || !Number.isFinite(rect.height)) {
-    return null;
-  }
-  if (rect.width <= 0 || rect.height <= 0) {
-    return null;
-  }
-
-  const dpr = clampDpr(typeof window !== 'undefined' ? window.devicePixelRatio : 1);
-  const backingWidth = Math.round(rect.width * dpr);
-  const backingHeight = Math.round(rect.height * dpr);
-
-  if (canvas.width !== backingWidth) {
-    canvas.width = backingWidth;
-  }
-  if (canvas.height !== backingHeight) {
-    canvas.height = backingHeight;
-  }
-
-  return { width: rect.width, height: rect.height, dpr };
-}
 
 function seededUnit(seed: number): number {
   const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
@@ -131,7 +96,8 @@ function drawConstellation(
   ctx.clearRect(0, 0, metrics.width, metrics.height);
 
   for (const particle of particles) {
-    const driftX = Math.sin(elapsedSeconds * particle.driftFreq + particle.phase) * particle.driftAmp;
+    const driftX =
+      Math.sin(elapsedSeconds * particle.driftFreq + particle.phase) * particle.driftAmp;
     ctx.save();
     ctx.translate(particle.x + driftX, particle.y);
     ctx.rotate(particle.rotation);
@@ -172,23 +138,9 @@ function renderStaticConstellation(canvas: HTMLCanvasElement): void {
 }
 
 function subscribeReducedCelebration(canvas: HTMLCanvasElement): () => void {
-  const redraw = (): void => {
+  return observeCanvasResize(canvas, () => {
     renderStaticConstellation(canvas);
-  };
-
-  const resizeObserver =
-    typeof ResizeObserver !== 'undefined' ? new ResizeObserver(redraw) : null;
-  if (resizeObserver && canvas.parentElement) {
-    resizeObserver.observe(canvas.parentElement);
-  }
-
-  redraw();
-  window.addEventListener('resize', redraw, { passive: true });
-
-  return () => {
-    window.removeEventListener('resize', redraw);
-    resizeObserver?.disconnect();
-  };
+  });
 }
 
 interface AnimationState {

@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import { CHAPTERS, type ChapterId, type ChapterMeta } from '../content/chapters';
 import { canJumpToChapter } from '../lib/navigationState';
+import { clampUnit } from '../lib/numbers';
 
 export interface CodexChromeProps {
   activeChapter: ChapterId;
@@ -23,13 +24,6 @@ const TOTAL_ROMAN = CHAPTERS[CHAPTERS.length - 1].roman;
 
 function findActiveChapter(activeChapter: ChapterId): ChapterMeta {
   return CHAPTERS.find((chapter) => chapter.id === activeChapter) ?? CHAPTERS[0];
-}
-
-function clampProgressPercent(scrollProgress: number): number {
-  if (!Number.isFinite(scrollProgress)) {
-    return 0;
-  }
-  return Math.max(0, Math.min(1, scrollProgress)) * 100;
 }
 
 function getDotToneClass(isActive: boolean, isAllowed: boolean, darkTheme: boolean): string {
@@ -60,7 +54,9 @@ function ChapterDot({
   const focusClass = darkTheme
     ? 'focus-visible:outline-[var(--color-ochre)]'
     : 'focus-visible:outline-[var(--color-sienna)]';
-  const labelTone = darkTheme ? 'text-[var(--color-ceremony-text)]/75' : 'text-[var(--color-ink-muted)]';
+  const labelTone = darkTheme
+    ? 'text-[var(--color-ceremony-text)]/75'
+    : 'text-[var(--color-ink-muted)]';
 
   return (
     <button
@@ -117,13 +113,15 @@ export function CodexChrome({
   onNavigate,
 }: CodexChromeProps): JSX.Element {
   const activeMeta = findActiveChapter(activeChapter);
-  const progressPercent = clampProgressPercent(scrollProgress);
+  const progressPercent = clampUnit(scrollProgress) * 100;
 
   const headerTone = darkTheme
     ? 'bg-[var(--color-ceremony)]/85 text-[var(--color-ceremony-text)] border-[var(--color-rule-reverse)]'
     : 'bg-[var(--color-parchment)]/85 text-[var(--color-ink)] border-[var(--color-rule-soft)]';
 
-  const mutedTone = darkTheme ? 'text-[var(--color-ceremony-text)]/75' : 'text-[var(--color-ink-muted)]';
+  const mutedTone = darkTheme
+    ? 'text-[var(--color-ceremony-text)]/75'
+    : 'text-[var(--color-ink-muted)]';
   const trackTone = darkTheme ? 'bg-[var(--color-ceremony-text)]/20' : 'bg-[var(--color-ink)]/15';
   const fillTone = darkTheme ? 'bg-[var(--color-ochre)]' : 'bg-[var(--color-sienna)]';
 
@@ -141,7 +139,12 @@ export function CodexChrome({
           <span className="codex-eyebrow tracking-[0.16em]">CODEX · ITALIA</span>
 
           <div className="flex items-center gap-3.5 sm:gap-4">
-            <span className={['codex-eyebrow tabular-nums transition-colors duration-500', mutedTone].join(' ')}>
+            <span
+              className={[
+                'codex-eyebrow tabular-nums transition-colors duration-500',
+                mutedTone,
+              ].join(' ')}
+            >
               TAVOLA {activeMeta.roman} / {TOTAL_ROMAN}
             </span>
 
@@ -151,11 +154,17 @@ export function CodexChrome({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(progressPercent)}
-              className={['h-[1px] w-16 sm:w-24 overflow-hidden transition-colors duration-500', trackTone].join(' ')}
+              className={[
+                'h-[1px] w-16 sm:w-24 overflow-hidden transition-colors duration-500',
+                trackTone,
+              ].join(' ')}
             >
               <div
                 data-testid="codex-scroll-progress"
-                className={['h-full transition-[width,background-color] duration-150', fillTone].join(' ')}
+                className={[
+                  'h-full transition-[width,background-color] duration-150',
+                  fillTone,
+                ].join(' ')}
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
