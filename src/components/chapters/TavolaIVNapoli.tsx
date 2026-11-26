@@ -55,7 +55,7 @@ function findRitualStep(activeId: RitualStepId): RitualStep {
 
 /**
  * Tavola IV (Nápoles): tonal shift onto travertine (#bfb4a3) pairing a
- * circular pizza vignette and framed Neapolitan street study with the
+ * two-plate architectural diptych (forno e massa + street study) with the
  * interactive four-stage Ritual Napolitano selector.
  */
 export function TavolaIVNapoli(): JSX.Element {

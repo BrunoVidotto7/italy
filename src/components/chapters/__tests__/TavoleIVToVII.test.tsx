@@ -17,7 +17,7 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
   });
 
   describe('TavolaIVNapoli', () => {
-    it('renders TAVOLA IV on a travertine band with pizza vignette, street photo, and 4 ritual tabs', () => {
+    it('renders TAVOLA IV on a travertine band with two-plate architectural diptych and 4 ritual tabs', () => {
       const { container } = render(<TavolaIVNapoli />);
 
       const section = container.querySelector('#napoli');
@@ -32,11 +32,13 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(pizzaImg).toHaveClass('codex-photo');
       expect(pizzaImg.closest('.rounded-full')).toBeNull();
       expect(pizzaImg.closest('figure')).not.toBeNull();
+      expect(screen.getByText(/Prancha IV\.A · Forno e Massa/i)).toBeInTheDocument();
 
       const streetImg = screen.getByRole('img', { name: /rua de Nápoles/i });
       expect(streetImg).toHaveAttribute('src', CHAPTER_IMAGES.napoliStreet);
       expect(streetImg).toHaveClass('codex-photo');
       expect(streetImg.closest('figure')).not.toBeNull();
+      expect(screen.getByText(/Prancha IV\.B · Quartieri Spagnoli/i)).toBeInTheDocument();
 
       const tab72 = screen.getByRole('button', { name: /72h · Fermentação/i });
       const tab485 = screen.getByRole('button', { name: /485°C · Forno a Lenha/i });
