@@ -2,6 +2,7 @@ import { type JSX, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CodexChrome } from './components/CodexChrome';
+import { CreationOfAdamInterlude } from './components/CreationOfAdamInterlude';
 import { Preloader } from './components/Preloader';
 import { TavolaIDaVinci } from './components/chapters/TavolaIDaVinci';
 import { TavolaIIIFirenze } from './components/chapters/TavolaIIIFirenze';
@@ -176,6 +177,25 @@ function setupSvgDrawings(mainEl: HTMLElement): void {
   }
 }
 
+function setupCreationHandsApproach(mainEl: HTMLElement): void {
+  const stageEl = mainEl.querySelector('#creazione');
+  const leftHand = mainEl.querySelector('.js-adam-hand-left');
+  const rightHand = mainEl.querySelector('.js-adam-hand-right');
+  if (!stageEl || !leftHand || !rightHand) {
+    return;
+  }
+
+  const scrubTrigger = {
+    trigger: stageEl,
+    start: 'top 82%',
+    end: 'center center',
+    scrub: true,
+  };
+
+  gsap.fromTo(leftHand, { xPercent: -6 }, { xPercent: 0, ease: 'none', scrollTrigger: scrubTrigger });
+  gsap.fromTo(rightHand, { xPercent: 6 }, { xPercent: 0, ease: 'none', scrollTrigger: scrubTrigger });
+}
+
 function registerCodexChoreography(mainEl: HTMLElement, callbacks: ChoreographyCallbacks): void {
   gsap.registerPlugin(ScrollTrigger);
   setupProgressTriggers(mainEl, callbacks);
@@ -183,6 +203,7 @@ function registerCodexChoreography(mainEl: HTMLElement, callbacks: ChoreographyC
 
   if (!prefersReducedMotion()) {
     setupHeadingReveals(mainEl);
+    setupCreationHandsApproach(mainEl);
     setupPhotoParallax(mainEl);
     setupSvgDrawings(mainEl);
   }
@@ -274,6 +295,7 @@ export function App(): JSX.Element {
             onStartReading={() => scrollToSection('roma')}
           />
           <TavolaIIRoma />
+          <CreationOfAdamInterlude />
           <TavolaIIIFirenze />
           <TavolaIVNapoli />
           <TavolaVVenezia />

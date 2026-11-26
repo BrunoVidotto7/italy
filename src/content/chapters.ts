@@ -2,7 +2,10 @@ export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export type ChapterImageKey =
   | 'romaColosseum'
+  | 'adamLeft'
+  | 'adamRight'
   | 'firenzeDuomo'
+  | 'firenzeDavid'
   | 'napoliPizza'
   | 'napoliStreet'
   | 'veneziaCanal'
@@ -13,7 +16,10 @@ export type ChapterImageKey =
 
 export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   romaColosseum: '/images/roma-colosseum.webp',
+  adamLeft: '/images/adam-left.webp',
+  adamRight: '/images/adam-right.webp',
   firenzeDuomo: '/images/firenze-duomo.webp',
+  firenzeDavid: '/images/firenze-david.webp',
   napoliPizza: '/images/napoli-pizza.webp',
   napoliStreet: '/images/napoli-street.webp',
   veneziaCanal: '/images/venezia-canal.webp',

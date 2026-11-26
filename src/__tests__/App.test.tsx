@@ -266,6 +266,11 @@ describe('App integration', () => {
     const sections = Array.from(main.querySelectorAll(':scope > section'));
     expect(sections.map((section) => section.id)).toEqual(CHAPTERS.map((chapter) => chapter.slug));
 
+    const creazioneEl = container.querySelector('#creazione');
+    expect(creazioneEl).toBeInTheDocument();
+    expect(creazioneEl?.previousElementSibling?.id).toBe('roma');
+    expect(creazioneEl?.nextElementSibling?.id).toBe('firenze');
+
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
     expect(header).toHaveTextContent('CODEX · ITALIA');

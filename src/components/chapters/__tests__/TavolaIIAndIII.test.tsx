@@ -131,5 +131,33 @@ describe('Tavola II (Roma) & Tavola III (Florença)', () => {
       expect(svg).toHaveAttribute('data-view', 'fachada');
       expect(screen.queryByTestId('spina-pesce-annotation')).not.toBeInTheDocument();
     });
+
+    it('renders Michelangelo David study with local WebP plate and toggles optical correction metrics', () => {
+      render(<TavolaIIIFirenze />);
+
+      const davidImg = screen.getByRole('img', { name: /David de Michelangelo/i });
+      expect(davidImg).toHaveAttribute('src', CHAPTER_IMAGES.firenzeDavid);
+      expect(davidImg).toHaveClass('codex-photo');
+
+      expect(
+        screen.getByRole('heading', { name: /David — A Proporção Pensada para o Olhar/i }),
+      ).toBeInTheDocument();
+
+      const studyBtn = screen.getByRole('button', { name: /Estudo de Correção Óptica/i });
+      expect(studyBtn).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.queryByTestId('david-proportion-note')).not.toBeInTheDocument();
+
+      fireEvent.click(studyBtn);
+
+      expect(studyBtn).toHaveAttribute('aria-pressed', 'true');
+      const note = screen.getByTestId('david-proportion-note');
+      expect(note).toHaveTextContent(/5,17 m/i);
+      expect(note).toHaveTextContent(/Cabeça e Mão Direita/i);
+      expect(note).toHaveTextContent(/Contrapposto/i);
+
+      fireEvent.click(studyBtn);
+      expect(studyBtn).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.queryByTestId('david-proportion-note')).not.toBeInTheDocument();
+    });
   });
 });
