@@ -185,7 +185,7 @@ async function renderReadyApp(options?: { reducedMotion?: boolean; withSvgLength
   }
 
   mocks.preloadAssetsMock.mockResolvedValue({
-    loaded: 9,
+    loaded: 18,
     failed: 0,
     timedOut: false,
   });
@@ -240,7 +240,7 @@ describe('App integration', () => {
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
 
     await act(async () => {
-      resolvePreload({ loaded: 9, failed: 0, timedOut: false });
+      resolvePreload({ loaded: 18, failed: 0, timedOut: false });
       await Promise.resolve();
       await Promise.resolve();
     });
@@ -257,9 +257,29 @@ describe('App integration', () => {
     expect(mocks.lenisCtorSpy).toHaveBeenCalledTimes(1);
     expect(mocks.gsapFromMock).toHaveBeenCalled();
     expect(mocks.gsapFromToMock).toHaveBeenCalled();
+
+    const leftHandEl = screen.getByTestId('adam-hand-left');
+    const rightHandEl = screen.getByTestId('adam-hand-right');
+    const creazioneEl = document.querySelector('#creazione');
+    expect(mocks.gsapFromToMock).toHaveBeenCalledWith(
+      leftHandEl,
+      { xPercent: -6 },
+      expect.objectContaining({
+        xPercent: 0,
+        scrollTrigger: expect.objectContaining({ trigger: creazioneEl, scrub: true }),
+      }),
+    );
+    expect(mocks.gsapFromToMock).toHaveBeenCalledWith(
+      rightHandEl,
+      { xPercent: 6 },
+      expect.objectContaining({
+        xPercent: 0,
+        scrollTrigger: expect.objectContaining({ trigger: creazioneEl, scrub: true }),
+      }),
+    );
   });
 
-  it('renders all 8 chapter sections in sequence and keeps dot VIII locked initially', async () => {
+  it('renders all 9 chapter sections in sequence and keeps dot IX locked initially', async () => {
     const { container } = await renderReadyApp({ withSvgLength: true });
 
     const main = screen.getByRole('main');
@@ -274,10 +294,10 @@ describe('App integration', () => {
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
     expect(header).toHaveTextContent('CODEX · ITALIA');
-    expect(header).toHaveTextContent('TAVOLA I / VIII');
+    expect(header).toHaveTextContent('TAVOLA I / IX');
     expect(header).toHaveAttribute('data-theme', 'light');
 
-    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'IX · Epílogo' });
     expect(epilogueDot).toBeDisabled();
 
     // SVG architectural paths are prepared and animated when getTotalLength is supported
@@ -291,11 +311,16 @@ describe('App integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'III · Firenze' }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#firenze');
 
+    fireEvent.click(screen.getByRole('button', { name: 'VII · Sicilia' }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#sicilia');
+
     expect(container.querySelector('#da-vinci')).toBeInTheDocument();
+    expect(container.querySelector('#sicilia')).toBeInTheDocument();
+    expect(container.querySelector('#palermo')).toBeInTheDocument();
     expect(container.querySelector('#epilogo')).toBeInTheDocument();
   });
 
-  it('tracks active chapters via ScrollTrigger, unlocks dot VIII at Palermo, and switches chrome to dark at Epílogo', async () => {
+  it('tracks active chapters via ScrollTrigger, unlocks dot IX at Palermo, and switches chrome to dark at Epílogo', async () => {
     const { container } = await renderReadyApp();
 
     const heroEl = container.querySelector('#da-vinci');
@@ -334,25 +359,25 @@ describe('App integration', () => {
 
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
-    expect(header).toHaveTextContent('TAVOLA VII / VIII');
+    expect(header).toHaveTextContent('TAVOLA VIII / IX');
     expect(header).toHaveAttribute('data-theme', 'light');
     expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '72%' });
 
-    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'IX · Epílogo' });
     expect(epilogueDot).toBeEnabled();
 
-    // Scrolling back up to Roma keeps dot VIII permanently unlocked
+    // Scrolling back up to Roma keeps dot IX permanently unlocked
     act(() => {
       (romaTrigger?.onEnterBack as () => void)();
     });
-    expect(header).toHaveTextContent('TAVOLA II / VIII');
+    expect(header).toHaveTextContent('TAVOLA II / IX');
     expect(epilogueDot).toBeEnabled();
 
     act(() => {
       (epilogoTrigger?.onEnter as () => void)();
     });
 
-    expect(header).toHaveTextContent('TAVOLA VIII / VIII');
+    expect(header).toHaveTextContent('TAVOLA IX / IX');
     expect(header).toHaveAttribute('data-theme', 'dark');
 
     fireEvent.click(epilogueDot);
@@ -409,7 +434,7 @@ describe('App integration', () => {
     });
 
     mocks.preloadAssetsMock.mockResolvedValue({
-      loaded: 9,
+      loaded: 18,
       failed: 0,
       timedOut: false,
     });

@@ -60,34 +60,36 @@ export function CreationOfAdamInterlude(): JSX.Element {
           />
 
           <div className="relative grid grid-cols-2 items-center gap-3 sm:gap-8">
-            <div
-              data-testid="adam-hand-left"
-              className={`js-adam-hand-left flex justify-end transition-transform duration-700 ease-out ${
-                sparked ? 'translate-x-2 sm:translate-x-6' : ''
-              }`}
-            >
-              <img
-                src={CHAPTER_IMAGES.adamLeft}
-                alt="Mão estendida à esquerda inspirada em A Criação de Adão"
-                style={LEFT_HAND_MASK}
-                className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
-                loading="lazy"
-              />
+            <div data-testid="adam-hand-left" className="js-adam-hand-left flex justify-end">
+              <div
+                className={`transition-transform duration-700 ease-out ${
+                  sparked ? 'translate-x-2 sm:translate-x-6' : ''
+                }`}
+              >
+                <img
+                  src={CHAPTER_IMAGES.adamLeft}
+                  alt="Mão estendida à esquerda inspirada em A Criação de Adão"
+                  style={LEFT_HAND_MASK}
+                  className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
-            <div
-              data-testid="adam-hand-right"
-              className={`js-adam-hand-right flex justify-start transition-transform duration-700 ease-out ${
-                sparked ? '-translate-x-2 sm:-translate-x-6' : ''
-              }`}
-            >
-              <img
-                src={CHAPTER_IMAGES.adamRight}
-                alt="Mão estendida à direita inspirada em A Criação de Adão"
-                style={RIGHT_HAND_MASK}
-                className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
-                loading="lazy"
-              />
+            <div data-testid="adam-hand-right" className="js-adam-hand-right flex justify-start">
+              <div
+                className={`transition-transform duration-700 ease-out ${
+                  sparked ? '-translate-x-2 sm:-translate-x-6' : ''
+                }`}
+              >
+                <img
+                  src={CHAPTER_IMAGES.adamRight}
+                  alt="Mão estendida à direita inspirada em A Criação de Adão"
+                  style={RIGHT_HAND_MASK}
+                  className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
 

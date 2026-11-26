@@ -4,12 +4,14 @@ import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
 import { TavolaIVNapoli } from '../TavolaIVNapoli';
 import { TavolaVVenezia } from '../TavolaVVenezia';
 import { TavolaVIAmalfi } from '../TavolaVIAmalfi';
-import { TavolaVIIPalermo } from '../TavolaVIIPalermo';
+import { TavolaVIISicilia } from '../TavolaVIISicilia';
+import { TavolaVIIIPalermo } from '../TavolaVIIIPalermo';
 
 const NAPOLI = CHAPTERS[3];
 const VENEZIA = CHAPTERS[4];
 const AMALFI = CHAPTERS[5];
-const PALERMO = CHAPTERS[6];
+const SICILIA = CHAPTERS[6];
+const PALERMO = CHAPTERS[7];
 
 describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
   afterEach(() => {
@@ -190,21 +192,70 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
     });
   });
 
-  describe('TavolaVIIPalermo', () => {
-    it('renders TAVOLA VII with sunlit Palermo photography and spoiler-free poetic prose', () => {
-      const { container } = render(<TavolaVIIPalermo />);
+  describe('TavolaVIISicilia', () => {
+    it('renders TAVOLA VII with Cefalù and Sicilian beach plates and updates coastal note on click', () => {
+      const { container } = render(<TavolaVIISicilia />);
+
+      const section = container.querySelector('#sicilia');
+      expect(section).toBeInTheDocument();
+      expect(screen.getByText(/TAVOLA VII/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: SICILIA.italianTitle })).toBeInTheDocument();
+      expect(screen.getByText(SICILIA.coordinates)).toBeInTheDocument();
+      expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
+
+      expect(screen.getByRole('img', { name: /Cefalù na Sicília/i })).toHaveAttribute(
+        'src',
+        CHAPTER_IMAGES.siciliaCefalu,
+      );
+      expect(screen.getByRole('img', { name: /Riserva dello Zingaro/i })).toHaveAttribute(
+        'src',
+        CHAPTER_IMAGES.siciliaZingaro,
+      );
+      expect(screen.getByRole('img', { name: /Scala dei Turchi/i })).toHaveAttribute(
+        'src',
+        CHAPTER_IMAGES.siciliaScala,
+      );
+
+      const note = screen.getByTestId('sicilia-place-note');
+      expect(note).toHaveTextContent(/Cefalù/i);
+
+      const zingaroBtn = screen.getByRole('button', { name: /II\. Riserva dello Zingaro/i });
+      fireEvent.click(zingaroBtn);
+      expect(zingaroBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(note).toHaveTextContent(/água esmeralda|sete quilômetros/i);
+
+      const scalaBtn = screen.getByRole('button', { name: /III\. Scala dei Turchi/i });
+      fireEvent.click(scalaBtn);
+      expect(scalaBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(note).toHaveTextContent(/marga calcária|degraus brancos/i);
+    });
+  });
+
+  describe('TavolaVIIIPalermo', () => {
+    it('renders TAVOLA VIII with 4 Palermo architectural and coastal plates and spoiler-free prose', () => {
+      const { container } = render(<TavolaVIIIPalermo />);
 
       const section = container.querySelector('#palermo');
       expect(section).toBeInTheDocument();
-      expect(screen.getByText(/TAVOLA VII/i)).toBeInTheDocument();
+      expect(screen.getByText(/TAVOLA VIII/i)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: PALERMO.italianTitle })).toBeInTheDocument();
       expect(screen.getByText(PALERMO.coordinates)).toBeInTheDocument();
 
-      const photo = screen.getByRole('img', { name: /arquitetura em Palermo/i });
-      expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.palermoArchitecture);
-      expect(photo).toHaveClass('codex-photo');
+      const cattedrale = screen.getByRole('img', { name: /Cattedrale di Palermo/i });
+      const arch = screen.getByRole('img', { name: /árabe-normanda e barroca/i });
+      const quattroCanti = screen.getByRole('img', { name: /Quattro Canti/i });
+      const mondello = screen.getByRole('img', { name: /Baía de Mondello/i });
 
-      expect(section?.textContent).not.toMatch(/zamel|2027|casamento/i);
+      expect(cattedrale).toHaveAttribute('src', CHAPTER_IMAGES.palermoCattedrale);
+      expect(arch).toHaveAttribute('src', CHAPTER_IMAGES.palermoArchitecture);
+      expect(quattroCanti).toHaveAttribute('src', CHAPTER_IMAGES.palermoQuattroCanti);
+      expect(mondello).toHaveAttribute('src', CHAPTER_IMAGES.palermoMondello);
+
+      for (const img of [cattedrale, arch, quattroCanti, mondello]) {
+        expect(img).toHaveClass('codex-photo');
+      }
+
+      expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
       const toggleBtn = screen.getByRole('button', { name: /Abrir Nota de Margem/i });
       expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
@@ -212,8 +263,8 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(screen.queryByTestId('palermo-margin-note')).not.toBeInTheDocument();
     });
 
-    it('unfolds the ruled sketchbook margin note bridging toward the twist on click', () => {
-      render(<TavolaVIIPalermo />);
+    it('unfolds and closes the ruled sketchbook margin note bridging toward the twist on click', () => {
+      render(<TavolaVIIIPalermo />);
 
       const toggleBtn = screen.getByRole('button', { name: /Abrir Nota de Margem/i });
       fireEvent.click(toggleBtn);
@@ -224,7 +275,11 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       const marginNote = screen.getByTestId('palermo-margin-note');
       expect(marginNote).toBeInTheDocument();
       expect(marginNote).toHaveTextContent(/caderno de referências/i);
-      expect(marginNote.textContent).not.toMatch(/zamel|2027|casamento/i);
+      expect(marginNote.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
+
+      fireEvent.click(toggleBtn);
+      expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByTestId('palermo-margin-note')).not.toBeInTheDocument();
     });
   });
 });

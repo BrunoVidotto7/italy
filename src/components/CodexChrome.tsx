@@ -19,6 +19,7 @@ interface ChapterDotProps {
 }
 
 const LOCKED_EPILOGUE_HINT = 'Continue lendo até Palermo para revelar o Epílogo';
+const TOTAL_ROMAN = CHAPTERS[CHAPTERS.length - 1].roman;
 
 function findActiveChapter(activeChapter: ChapterId): ChapterMeta {
   return CHAPTERS.find((chapter) => chapter.id === activeChapter) ?? CHAPTERS[0];
@@ -141,7 +142,7 @@ export function CodexChrome({
 
           <div className="flex items-center gap-3.5 sm:gap-4">
             <span className={['codex-eyebrow tabular-nums transition-colors duration-500', mutedTone].join(' ')}>
-              TAVOLA {activeMeta.roman} / VIII
+              TAVOLA {activeMeta.roman} / {TOTAL_ROMAN}
             </span>
 
             <div

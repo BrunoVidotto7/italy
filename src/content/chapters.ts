@@ -1,4 +1,4 @@
-export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export type ChapterImageKey =
   | 'romaColosseum'
@@ -12,7 +12,13 @@ export type ChapterImageKey =
   | 'amalfi1'
   | 'amalfi2'
   | 'amalfi3'
-  | 'palermoArchitecture';
+  | 'siciliaCefalu'
+  | 'siciliaZingaro'
+  | 'siciliaScala'
+  | 'palermoCattedrale'
+  | 'palermoArchitecture'
+  | 'palermoQuattroCanti'
+  | 'palermoMondello';
 
 export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   romaColosseum: '/images/roma-colosseum.webp',
@@ -26,14 +32,20 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   amalfi1: '/images/amalfi-1.webp',
   amalfi2: '/images/amalfi-2.webp',
   amalfi3: '/images/amalfi-3.webp',
+  siciliaCefalu: '/images/sicilia-cefalu.webp',
+  siciliaZingaro: '/images/sicilia-zingaro.webp',
+  siciliaScala: '/images/sicilia-scala-dei-turchi.webp',
+  palermoCattedrale: '/images/palermo-cattedrale.webp',
   palermoArchitecture: '/images/palermo-architecture.webp',
+  palermoQuattroCanti: '/images/palermo-quattro-canti.webp',
+  palermoMondello: '/images/palermo-mondello.webp',
 };
 
 export const ALL_PRELOAD_IMAGES: readonly string[] = Object.values(CHAPTER_IMAGES);
 
 export interface ChapterMeta {
   readonly id: ChapterId;
-  readonly roman: 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
+  readonly roman: 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII' | 'IX';
   readonly slug: string;
   readonly navLabel: string;
   readonly italianTitle: string;
@@ -55,7 +67,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     coordinates: '43°46′N · 11°15′E — DE DIVINA PROPORTIONE',
     prose: [
       'Antes que uma cidade exista em mármore ou tijolo, ela nasce como linha seca sobre o papel: um compasso, uma razão áurea e a convicção de que a medida humana conversa com a eternidade.',
-      'Este códice reúne sete pranchas de arquitetura italiana — da gravidade do arco romano ao silêncio dourado da Sicília.',
+      'Este códice reúne oito pranchas de arquitetura italiana — da gravidade do arco romano às falésias e ao silêncio dourado da Sicília.',
     ],
   },
   {
@@ -131,22 +143,36 @@ export const CHAPTERS: readonly ChapterMeta[] = [
   {
     id: 7,
     roman: 'VII',
-    slug: 'palermo',
-    navLabel: 'VII · Palermo',
-    italianTitle: 'PALERMO · LA DIMORA',
-    portugueseTitle: 'Onde o Tempo Decide Ficar',
-    subtitle: 'cúpulas árabe-normandas, calcário quente e a calma do sul',
-    coordinates: '38°06′56″N · 13°21′41″E — PALERMO',
+    slug: 'sicilia',
+    navLabel: 'VII · Sicilia',
+    italianTitle: "SICILIA · L'ISOLA DI LUCE",
+    portugueseTitle: 'Cefalù, Calcário e Mar',
+    subtitle: 'praias de água translúcida, falésias esculpidas e a porta dourada do sul',
+    coordinates: '38°02′22″N · 14°01′19″E — CEFALÙ · SICILIA',
     prose: [
-      'Em Palermo, as camadas da história não competem entre si — elas convivem sob o mesmo sol dourado. Arcos normandos, geometria árabe, cantaria espanhola e varandas barrocas respiram no passo lento do Mediterrâneo.',
-      'Alguns lugares a gente visita para fotografar; outros, a gente reconhece em silêncio como o lugar exato para morar um pedaço da vida.',
+      'Ao atravessar o mar rumo à Sicília, a luz muda de temperatura: o calcário claro encontra águas de azul translúcido em enseadas esculpidas entre montanhas e ruínas milenares.',
+      'De Cefalù, onde casas medievais tocam a areia sob a rocha normanda, até as trilhas do Zingaro e os degraus brancos da Scala dei Turchi, a ilha parece desenhada sem pressa pelo próprio Mediterrâneo.',
     ],
   },
   {
     id: 8,
     roman: 'VIII',
+    slug: 'palermo',
+    navLabel: 'VIII · Palermo',
+    italianTitle: 'PALERMO · LA DIMORA',
+    portugueseTitle: 'Onde o Tempo Decide Ficar',
+    subtitle: 'cúpulas árabe-normandas, praças barrocas, mar turquesa e a calma do sul',
+    coordinates: '38°06′56″N · 13°21′41″E — PALERMO',
+    prose: [
+      'Em Palermo, as camadas da história não competem entre si — elas convivem sob o mesmo sol dourado. Arcos normandos, geometria árabe, cantaria espanhola, palácios barrocos e o mar de Mondello respiram no passo lento do Mediterrâneo.',
+      'Alguns lugares a gente visita para fotografar; outros, a gente reconhece em silêncio como o lugar exato para morar um pedaço da vida.',
+    ],
+  },
+  {
+    id: 9,
+    roman: 'IX',
     slug: 'epilogo',
-    navLabel: 'VIII · Epílogo',
+    navLabel: 'IX · Epílogo',
     italianTitle: 'EPILOGO',
     portugueseTitle: 'Prancha Final',
     subtitle: 'a transição do estudo para a vida real',

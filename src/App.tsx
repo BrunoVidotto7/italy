@@ -8,9 +8,10 @@ import { TavolaIDaVinci } from './components/chapters/TavolaIDaVinci';
 import { TavolaIIIFirenze } from './components/chapters/TavolaIIIFirenze';
 import { TavolaIIRoma } from './components/chapters/TavolaIIRoma';
 import { TavolaIVNapoli } from './components/chapters/TavolaIVNapoli';
+import { TavolaIXInvite } from './components/chapters/TavolaIXInvite';
 import { TavolaVIAmalfi } from './components/chapters/TavolaVIAmalfi';
-import { TavolaVIIIInvite } from './components/chapters/TavolaVIIIInvite';
-import { TavolaVIIPalermo } from './components/chapters/TavolaVIIPalermo';
+import { TavolaVIIIPalermo } from './components/chapters/TavolaVIIIPalermo';
+import { TavolaVIISicilia } from './components/chapters/TavolaVIISicilia';
 import { TavolaVVenezia } from './components/chapters/TavolaVVenezia';
 import { ALL_PRELOAD_IMAGES, CHAPTERS, type ChapterId } from './content/chapters';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -192,8 +193,16 @@ function setupCreationHandsApproach(mainEl: HTMLElement): void {
     scrub: true,
   };
 
-  gsap.fromTo(leftHand, { xPercent: -6 }, { xPercent: 0, ease: 'none', scrollTrigger: scrubTrigger });
-  gsap.fromTo(rightHand, { xPercent: 6 }, { xPercent: 0, ease: 'none', scrollTrigger: scrubTrigger });
+  gsap.fromTo(
+    leftHand,
+    { xPercent: -6 },
+    { xPercent: 0, ease: 'none', scrollTrigger: { ...scrubTrigger } },
+  );
+  gsap.fromTo(
+    rightHand,
+    { xPercent: 6 },
+    { xPercent: 0, ease: 'none', scrollTrigger: { ...scrubTrigger } },
+  );
 }
 
 function registerCodexChoreography(mainEl: HTMLElement, callbacks: ChoreographyCallbacks): void {
@@ -285,7 +294,7 @@ export function App(): JSX.Element {
           activeChapter={activeChapter}
           scrollProgress={scrollProgress}
           epilogueUnlocked={epilogueUnlocked}
-          darkTheme={activeChapter === 8}
+          darkTheme={activeChapter === 9}
           onNavigate={handleNavigate}
         />
 
@@ -300,8 +309,9 @@ export function App(): JSX.Element {
           <TavolaIVNapoli />
           <TavolaVVenezia />
           <TavolaVIAmalfi />
-          <TavolaVIIPalermo />
-          <TavolaVIIIInvite onReplay={scrollToTop} />
+          <TavolaVIISicilia />
+          <TavolaVIIIPalermo />
+          <TavolaIXInvite onReplay={scrollToTop} />
         </main>
       </div>
     </div>
