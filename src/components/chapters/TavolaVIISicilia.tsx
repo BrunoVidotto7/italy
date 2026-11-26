@@ -1,7 +1,6 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
-
-type SiciliaPlaceId = 'cefalu' | 'zingaro' | 'scala';
+import { SiciliaCoastProfile, type SiciliaPlaceId } from '../svg/SiciliaCoastProfile';
 
 interface SiciliaPlace {
   readonly id: SiciliaPlaceId;
@@ -135,9 +134,24 @@ export function TavolaVIISicilia(): JSX.Element {
           })}
         </div>
 
-        {/* Interactive coastal selector + note */}
-        <div className="grid grid-cols-1 gap-6 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col gap-4 lg:col-span-6">
+        {/* Interactive coastal drafting profile + selector & note */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
+                <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+                  Perfil Costeiro &amp; Geológico · Sicilia
+                </span>
+                <span className="codex-eyebrow text-[var(--color-sienna)]">
+                  {currentPlace.buttonLabel.toUpperCase()}
+                </span>
+              </div>
+
+              <SiciliaCoastProfile activePlace={activeId} />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5 lg:col-span-5">
             <span className="codex-eyebrow text-[var(--color-ink-muted)]">
               Cartografia Costeira · Praias &amp; Calcário
             </span>
@@ -158,27 +172,106 @@ export function TavolaVIISicilia(): JSX.Element {
                 </button>
               ))}
             </div>
-          </div>
 
-          <article
-            data-testid="sicilia-place-note"
-            aria-live="polite"
-            className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/35 p-5 lg:col-span-6"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
-              <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
-                {currentPlace.captionTitle}
-              </h3>
-              <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                {currentPlace.coordinates}
-              </span>
-            </div>
-            <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
-              {currentPlace.note}
-            </p>
-          </article>
+            <article
+              data-testid="sicilia-place-note"
+              aria-live="polite"
+              className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/35 p-5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
+                <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
+                  {currentPlace.captionTitle}
+                </h3>
+                <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+                  {currentPlace.coordinates}
+                </span>
+              </div>
+              <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
+                {currentPlace.note}
+              </p>
+            </article>
+          </div>
         </div>
+
+        <SiciliaLemonStudy />
       </div>
     </section>
+  );
+}
+
+interface SiciliaLemonLedgerRow {
+  readonly label: string;
+  readonly value: string;
+}
+
+const SICILIA_LEMON_NOTES: readonly SiciliaLemonLedgerRow[] = [
+  { label: 'Variedade', value: 'Femminello Siracusano & Zagara Bianca' },
+  { label: 'Paisagem', value: "Pomares da Conca d'Oro entre muros de calcário e mar" },
+  {
+    label: 'Nota Sensorial',
+    value: 'Casca aromática, flor cítrica e frescor de verão mediterrâneo',
+  },
+];
+
+function SiciliaLemonStudy(): JSX.Element {
+  return (
+    <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
+      <div className="lg:col-span-5">
+        <figure className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/35 p-2.5">
+          <div className="overflow-hidden">
+            <img
+              src={CHAPTER_IMAGES.siciliaLimone}
+              alt="Limões sicilianos maduros no galho com folhas verdes sob luz dourada contra muro de calcário na Sicília"
+              className="codex-photo aspect-[3/4] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+            <span>Prancha VII.D · Limone di Sicilia</span>
+            <span>Conca d&apos;Oro · Agrumi do Sul</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="flex flex-col gap-5 lg:col-span-7">
+        <span className="codex-eyebrow text-[var(--color-sienna)]">
+          ESTUDO BOTÂNICO · CONCA D&apos;ORO
+        </span>
+
+        <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
+          Limone di Sicilia — A Luz em Forma de Fruto
+        </h3>
+
+        <div className="flex flex-col gap-3 font-sans text-sm leading-[1.68] text-[var(--color-ink-muted)]">
+          <p>
+            Antes mesmo de chegar às muralhas de Palermo, o ar da ilha anuncia a Conca d&apos;Oro:
+            a planície histórica de pomares de limoeiros que abraça a costa entre o calcário quente
+            e a brisa do Tirreno.
+          </p>
+          <p>
+            O limão siciliano carrega a própria paleta do sul — amarelo solar contra folhas
+            verde-escuras, aroma intenso de casca fresca e a lembrança silenciosa de tardes longas
+            sob pérgulas de pedra.
+          </p>
+        </div>
+
+        <dl
+          data-testid="sicilia-lemon-ledger"
+          className="border-t border-b border-[var(--color-rule)] divide-y divide-[var(--color-rule-soft)]"
+        >
+          {SICILIA_LEMON_NOTES.map((row) => (
+            <div
+              key={row.label}
+              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+            >
+              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
+              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CHAPTERS } from '../content/chapters';
+import { ALL_PRELOAD_IMAGES, CHAPTERS } from '../content/chapters';
 import { PERSONAL_CONFIG } from '../content/personal';
 
 const mocks = vi.hoisted(() => {
@@ -185,7 +185,7 @@ async function renderReadyApp(options?: { reducedMotion?: boolean; withSvgLength
   }
 
   mocks.preloadAssetsMock.mockResolvedValue({
-    loaded: 18,
+    loaded: ALL_PRELOAD_IMAGES.length,
     failed: 0,
     timedOut: false,
   });
@@ -240,7 +240,7 @@ describe('App integration', () => {
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
 
     await act(async () => {
-      resolvePreload({ loaded: 18, failed: 0, timedOut: false });
+      resolvePreload({ loaded: ALL_PRELOAD_IMAGES.length, failed: 0, timedOut: false });
       await Promise.resolve();
       await Promise.resolve();
     });
@@ -434,7 +434,7 @@ describe('App integration', () => {
     });
 
     mocks.preloadAssetsMock.mockResolvedValue({
-      loaded: 18,
+      loaded: ALL_PRELOAD_IMAGES.length,
       failed: 0,
       timedOut: false,
     });

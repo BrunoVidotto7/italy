@@ -34,7 +34,7 @@ describe('content configuration and local image manifest', () => {
   });
 
   it('resolves every preloaded image path to a non-empty local WebP in public/', () => {
-    expect(ALL_PRELOAD_IMAGES.length).toBe(18);
+    expect(ALL_PRELOAD_IMAGES.length).toBe(20);
     for (const url of ALL_PRELOAD_IMAGES) {
       expect(url.startsWith('/images/')).toBe(true);
       const diskPath = resolve(process.cwd(), 'public', url.slice(1));

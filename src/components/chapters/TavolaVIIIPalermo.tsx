@@ -1,5 +1,6 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { PalermoArchStudy } from '../svg/PalermoArchStudy';
 
 interface PalermoGalleryPlate {
   readonly id: string;
@@ -42,6 +43,7 @@ const PALERMO_GALLERY: readonly PalermoGalleryPlate[] = [
  */
 export function TavolaVIIIPalermo(): JSX.Element {
   const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const [showGeometry, setShowGeometry] = useState(false);
 
   return (
     <section
@@ -130,6 +132,66 @@ export function TavolaVIIIPalermo(): JSX.Element {
                 <span>Árabe-Normando · 1185</span>
               </figcaption>
             </figure>
+          </div>
+        </div>
+
+        {/* Geometric Arab-Norman architectural drafting spread */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            <span className="codex-eyebrow text-[var(--color-sienna)]">
+              ESTUDO GEOMÉTRICO · PALERMO
+            </span>
+            <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
+              Arcos Ogivais &amp; Cúpulas Hemisféricas
+            </h3>
+            <p className="font-sans text-sm leading-[1.68] text-[var(--color-ink)]/85">
+              A assinatura arquitetônica de Palermo nasce do encontro entre a estereotomia normanda
+              e a geometria árabe: arcos ogivais lançados por dois centros de compasso sustentam
+              tambores escavados e cúpulas hemisféricas perfeitas.
+            </p>
+
+            <div className="pt-1">
+              <button
+                type="button"
+                aria-pressed={showGeometry}
+                onClick={() => setShowGeometry((current) => !current)}
+                className="btn-chip"
+              >
+                Traçado de Compasso
+              </button>
+            </div>
+
+            <div aria-live="polite">
+              {showGeometry && (
+                <aside
+                  data-testid="palermo-geometry-note"
+                  className="border border-[var(--color-sienna)]/40 bg-[var(--color-parchment)]/55 p-4"
+                >
+                  <p className="codex-eyebrow text-[var(--color-sienna)]">
+                    Regra de Compasso · Síntese Árabe-Normanda
+                  </p>
+                  <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
+                    Os dois focos deslocados (O₁ e O₂) elevam o vértice ogival sem pesar nas
+                    colunas esbeltas, enquanto o raio hemisférico das cúpulas calibra a luz interna.
+                  </p>
+                </aside>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-4 sm:p-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
+                <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+                  Elevação Árabe-Normanda · Cúpulas e Arcos
+                </span>
+                <span className="codex-eyebrow text-[var(--color-sienna)]">
+                  {showGeometry ? 'TRAÇADO ATIVO' : 'ELEVAÇÃO PURA'}
+                </span>
+              </div>
+
+              <PalermoArchStudy showGeometry={showGeometry} />
+            </div>
           </div>
         </div>
 

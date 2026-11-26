@@ -8,6 +8,7 @@ export type ChapterImageKey =
   | 'firenzeDavid'
   | 'napoliPizza'
   | 'napoliStreet'
+  | 'napoliGelato'
   | 'veneziaCanal'
   | 'amalfi1'
   | 'amalfi2'
@@ -15,6 +16,7 @@ export type ChapterImageKey =
   | 'siciliaCefalu'
   | 'siciliaZingaro'
   | 'siciliaScala'
+  | 'siciliaLimone'
   | 'palermoCattedrale'
   | 'palermoArchitecture'
   | 'palermoQuattroCanti'
@@ -28,6 +30,7 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   firenzeDavid: '/images/firenze-david.webp',
   napoliPizza: '/images/napoli-pizza.webp',
   napoliStreet: '/images/napoli-street.webp',
+  napoliGelato: '/images/napoli-gelato.webp',
   veneziaCanal: '/images/venezia-canal.webp',
   amalfi1: '/images/amalfi-1.webp',
   amalfi2: '/images/amalfi-2.webp',
@@ -35,6 +38,7 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   siciliaCefalu: '/images/sicilia-cefalu.webp',
   siciliaZingaro: '/images/sicilia-zingaro.webp',
   siciliaScala: '/images/sicilia-scala-dei-turchi.webp',
+  siciliaLimone: '/images/sicilia-limone.webp',
   palermoCattedrale: '/images/palermo-cattedrale.webp',
   palermoArchitecture: '/images/palermo-architecture.webp',
   palermoQuattroCanti: '/images/palermo-quattro-canti.webp',

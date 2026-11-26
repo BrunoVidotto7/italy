@@ -19,7 +19,7 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
   });
 
   describe('TavolaIVNapoli', () => {
-    it('renders TAVOLA IV on a travertine band with two-plate architectural diptych and 4 ritual tabs', () => {
+    it('renders TAVOLA IV on a travertine band with diptych, oven SVG, gelato study, and spoiler-free copy', () => {
       const { container } = render(<TavolaIVNapoli />);
 
       const section = container.querySelector('#napoli');
@@ -28,6 +28,7 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(screen.getByText(/TAVOLA IV/i)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: NAPOLI.italianTitle })).toBeInTheDocument();
       expect(screen.getByText(NAPOLI.coordinates)).toBeInTheDocument();
+      expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
       const pizzaImg = screen.getByRole('img', { name: /pizza napolitana/i });
       expect(pizzaImg).toHaveAttribute('src', CHAPTER_IMAGES.napoliPizza);
@@ -42,6 +43,17 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(streetImg.closest('figure')).not.toBeNull();
       expect(screen.getByText(/Prancha IV\.B · Quartieri Spagnoli/i)).toBeInTheDocument();
 
+      const ovenSvg = screen.getByTestId('napoli-oven-svg');
+      expect(ovenSvg).toBeInTheDocument();
+      expect(ovenSvg).toHaveAttribute('data-active-step', 'fermentacao');
+      expect(ovenSvg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
+
+      const gelatoImg = screen.getByRole('img', { name: /Gelato artesanal italiano/i });
+      expect(gelatoImg).toHaveAttribute('src', CHAPTER_IMAGES.napoliGelato);
+      expect(gelatoImg).toHaveClass('codex-photo');
+      expect(screen.getByRole('heading', { name: /Gelato Artigianale/i })).toBeInTheDocument();
+      expect(screen.getByTestId('napoli-gelato-ledger')).toHaveTextContent(/Mantecazione/i);
+
       const tab72 = screen.getByRole('button', { name: /72h · Fermentação/i });
       const tab485 = screen.getByRole('button', { name: /485°C · Forno a Lenha/i });
       const tab90 = screen.getByRole('button', { name: /90s · Perfeição/i });
@@ -53,19 +65,20 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       expect(tabSlow).toHaveAttribute('aria-pressed', 'false');
     });
 
-    it('updates active stamp and sensory architectural note when clicking each Ritual Napolitano tab', () => {
+    it('updates active stamp, oven SVG state, and sensory note when clicking each Ritual Napolitano tab', () => {
       render(<TavolaIVNapoli />);
 
+      const ovenSvg = screen.getByTestId('napoli-oven-svg');
       const stamp = screen.getByTestId('napoli-active-stamp');
       const note = screen.getByTestId('napoli-ritual-note');
 
       expect(stamp).toHaveTextContent('72h');
 
       const steps = [
-        { pattern: /485°C · Forno a Lenha/i, stampText: '485°C', notePattern: /pedra vulcânica|Vesúvio|lenha/i },
-        { pattern: /90s · Perfeição/i, stampText: '90s', notePattern: /noventa segundos|cúpula|calor/i },
-        { pattern: /Sem Pressa · A Mesa/i, stampText: 'Sem Pressa', notePattern: /mesa|ritual|convívio/i },
-        { pattern: /72h · Fermentação/i, stampText: '72h', notePattern: /fermentação|setenta e duas/i },
+        { id: 'forno', pattern: /485°C · Forno a Lenha/i, stampText: '485°C', notePattern: /pedra vulcânica|Vesúvio|lenha/i },
+        { id: 'perfeicao', pattern: /90s · Perfeição/i, stampText: '90s', notePattern: /noventa segundos|cúpula|calor/i },
+        { id: 'mesa', pattern: /Sem Pressa · A Mesa/i, stampText: 'Sem Pressa', notePattern: /mesa|ritual|convívio/i },
+        { id: 'fermentacao', pattern: /72h · Fermentação/i, stampText: '72h', notePattern: /fermentação|setenta e duas/i },
       ];
 
       for (const step of steps) {
@@ -73,6 +86,7 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
         fireEvent.click(button);
 
         expect(button).toHaveAttribute('aria-pressed', 'true');
+        expect(ovenSvg).toHaveAttribute('data-active-step', step.id);
         expect(stamp).toHaveTextContent(step.stampText);
         expect(note).toHaveTextContent(step.notePattern);
       }
@@ -216,23 +230,44 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
         CHAPTER_IMAGES.siciliaScala,
       );
 
+      const coastSvg = screen.getByTestId('sicilia-coast-svg');
+      expect(coastSvg).toBeInTheDocument();
+      expect(coastSvg).toHaveAttribute('data-active-place', 'cefalu');
+      expect(coastSvg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
+
       const note = screen.getByTestId('sicilia-place-note');
       expect(note).toHaveTextContent(/Cefalù/i);
 
       const zingaroBtn = screen.getByRole('button', { name: /II\. Riserva dello Zingaro/i });
       fireEvent.click(zingaroBtn);
       expect(zingaroBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(coastSvg).toHaveAttribute('data-active-place', 'zingaro');
+      expect(coastSvg.querySelector('[data-place="zingaro"]')).toHaveAttribute(
+        'data-highlighted',
+        'true',
+      );
       expect(note).toHaveTextContent(/água esmeralda|sete quilômetros/i);
 
       const scalaBtn = screen.getByRole('button', { name: /III\. Scala dei Turchi/i });
       fireEvent.click(scalaBtn);
       expect(scalaBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(coastSvg).toHaveAttribute('data-active-place', 'scala');
+      expect(coastSvg.querySelector('[data-place="scala"]')).toHaveAttribute(
+        'data-highlighted',
+        'true',
+      );
       expect(note).toHaveTextContent(/marga calcária|degraus brancos/i);
+
+      const lemonImg = screen.getByRole('img', { name: /Limões sicilianos/i });
+      expect(lemonImg).toHaveAttribute('src', CHAPTER_IMAGES.siciliaLimone);
+      expect(lemonImg).toHaveClass('codex-photo');
+      expect(screen.getByRole('heading', { name: /Limone di Sicilia/i })).toBeInTheDocument();
+      expect(screen.getByTestId('sicilia-lemon-ledger')).toHaveTextContent(/Femminello Siracusano/i);
     });
   });
 
   describe('TavolaVIIIPalermo', () => {
-    it('renders TAVOLA VIII with 4 Palermo architectural and coastal plates and spoiler-free prose', () => {
+    it('renders TAVOLA VIII with 4 Palermo plates, Arab-Norman arch SVG, and spoiler-free prose', () => {
       const { container } = render(<TavolaVIIIPalermo />);
 
       const section = container.querySelector('#palermo');
@@ -254,6 +289,24 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       for (const img of [cattedrale, arch, quattroCanti, mondello]) {
         expect(img).toHaveClass('codex-photo');
       }
+
+      const palermoSvg = screen.getByTestId('palermo-arch-svg');
+      expect(palermoSvg).toBeInTheDocument();
+      expect(palermoSvg).toHaveAttribute('data-geometry', 'false');
+      expect(palermoSvg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
+
+      const geometryBtn = screen.getByRole('button', { name: /Traçado de Compasso/i });
+      expect(geometryBtn).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.queryByTestId('palermo-geometry-note')).not.toBeInTheDocument();
+
+      fireEvent.click(geometryBtn);
+      expect(geometryBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(palermoSvg).toHaveAttribute('data-geometry', 'true');
+      expect(palermoSvg.querySelector('[data-layer="compass-geometry"]')).toHaveAttribute(
+        'data-visible',
+        'true',
+      );
+      expect(screen.getByTestId('palermo-geometry-note')).toHaveTextContent(/O₁ e O₂/i);
 
       expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 

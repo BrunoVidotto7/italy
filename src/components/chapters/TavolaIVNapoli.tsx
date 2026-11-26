@@ -1,7 +1,6 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
-
-type RitualStepId = 'fermentacao' | 'forno' | 'perfeicao' | 'mesa';
+import { NapoliOvenSection, type RitualStepId } from '../svg/NapoliOvenSection';
 
 interface RitualStep {
   readonly id: RitualStepId;
@@ -137,9 +136,24 @@ export function TavolaIVNapoli(): JSX.Element {
           </div>
         </div>
 
-        {/* Interactive Ritual Napolitano 4-tab strip */}
-        <div className="grid grid-cols-1 gap-6 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col gap-4 lg:col-span-7">
+        {/* Interactive Ritual Napolitano drafting study & selector */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <div className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-4 sm:p-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
+                <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+                  Corte Térmico · Forno a Lenha
+                </span>
+                <span className="codex-eyebrow text-[var(--color-sienna)]">
+                  {currentStep.stamp.toUpperCase()}
+                </span>
+              </div>
+
+              <NapoliOvenSection activeStep={activeId} />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5 lg:col-span-5">
             <span className="codex-eyebrow text-[var(--color-ink-muted)]">
               Ritual Napolitano · Cadência Térmica e Temporal
             </span>
@@ -156,35 +170,114 @@ export function TavolaIVNapoli(): JSX.Element {
                 </button>
               ))}
             </div>
-          </div>
 
-          <article
-            data-testid="napoli-ritual-note"
-            aria-live="polite"
-            className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/55 p-5 lg:col-span-5"
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--color-rule-soft)] pb-3">
-              <div>
-                <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
-                  {currentStep.title}
-                </h3>
-                <p className="codex-eyebrow mt-1 text-[var(--color-ink-muted)]">
-                  {currentStep.metric}
-                </p>
+            <article
+              data-testid="napoli-ritual-note"
+              aria-live="polite"
+              className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/55 p-5"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--color-rule-soft)] pb-3">
+                <div>
+                  <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
+                    {currentStep.title}
+                  </h3>
+                  <p className="codex-eyebrow mt-1 text-[var(--color-ink-muted)]">
+                    {currentStep.metric}
+                  </p>
+                </div>
+                <span
+                  data-testid="napoli-active-stamp"
+                  className="shrink-0 border border-[var(--color-sienna)] px-2.5 py-1 font-display text-sm tracking-[0.04em] text-[var(--color-sienna)]"
+                >
+                  {currentStep.stamp}
+                </span>
               </div>
-              <span
-                data-testid="napoli-active-stamp"
-                className="shrink-0 border border-[var(--color-sienna)] px-2.5 py-1 font-display text-sm tracking-[0.04em] text-[var(--color-sienna)]"
-              >
-                {currentStep.stamp}
-              </span>
-            </div>
-            <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
-              {currentStep.note}
-            </p>
-          </article>
+              <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
+                {currentStep.note}
+              </p>
+            </article>
+          </div>
         </div>
+
+        <NapoliGelatoStudy />
       </div>
     </section>
+  );
+}
+
+interface NapoliGelatoLedgerRow {
+  readonly label: string;
+  readonly value: string;
+}
+
+const NAPOLI_GELATO_NOTES: readonly NapoliGelatoLedgerRow[] = [
+  { label: 'Temperatura', value: '-12°C · Denso e sedoso, nunca cristalizado' },
+  { label: 'Processo', value: 'Mantecazione lenta com incorporação mínima de ar' },
+  {
+    label: 'Sabores Clássicos',
+    value: 'Pistacchio di Bronte, Fior di Latte e Limone di Sicilia',
+  },
+];
+
+function NapoliGelatoStudy(): JSX.Element {
+  return (
+    <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
+      <div className="lg:col-span-5">
+        <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2.5">
+          <div className="overflow-hidden">
+            <img
+              src={CHAPTER_IMAGES.napoliGelato}
+              alt="Gelato artesanal italiano de pistache e fior di latte em casquinha crocante sob luz dourada da tarde"
+              className="codex-photo aspect-[3/4] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+            <span>Prancha IV.C · Gelato Artigianale</span>
+            <span>Mantecazione · -12°C</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="flex flex-col gap-5 lg:col-span-7">
+        <span className="codex-eyebrow text-[var(--color-sienna)]">
+          ESTUDO SENSORIAL · GELATO ARTIGIANALE
+        </span>
+
+        <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
+          Gelato Artigianale — A Geometria do Frio
+        </h3>
+
+        <div className="flex flex-col gap-3 font-sans text-sm leading-[1.68] text-[var(--color-ink)]/85">
+          <p>
+            Do calor vulcânico de 485°C no forno a lenha ao silêncio denso dos -12°C na
+            mantecazione lenta: a mesa italiana domina os dois extremos da temperatura com a mesma
+            disciplina artesanal.
+          </p>
+          <p>
+            Servido em pátios de pedra no fim da tarde — entre pistache de Bronte, fior di latte e
+            limão siciliano — o gelato verdadeiro tem menos ar, textura de seda e derrete no
+            compasso de uma caminhada sem destino.
+          </p>
+        </div>
+
+        <dl
+          data-testid="napoli-gelato-ledger"
+          className="border-t border-b border-[var(--color-rule)] divide-y divide-[var(--color-rule-soft)]"
+        >
+          {NAPOLI_GELATO_NOTES.map((row) => (
+            <div
+              key={row.label}
+              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+            >
+              <dt className="codex-eyebrow shrink-0 text-[var(--color-ink-muted)]">{row.label}</dt>
+              <dd className="font-sans text-sm text-[var(--color-ink)] sm:text-right">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
   );
 }
