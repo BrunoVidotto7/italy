@@ -11,16 +11,16 @@ interface ItineraryNode {
 
 const ITINERARY_NODES: readonly ItineraryNode[] = [
   {
-    id: 'roma-veneza',
-    x: 120,
-    coordinates: '41°54′N · 45°26′N',
-    title: 'I. ROMA & VENEZA',
-    detail: '(10 DIAS)',
+    id: 'roma-veneza-napoli',
+    x: 134,
+    coordinates: '41°54′N · 45°26′N · 40°51′N',
+    title: 'I. ROMA & VENEZA & NAPOLI',
+    detail: '(15 DIAS)',
     isEndpoint: false,
   },
   {
     id: 'palermo',
-    x: 340,
+    x: 368,
     coordinates: '38°07′N · 13°21′E',
     title: 'II. PALERMO, SICÍLIA',
     detail: '(MORADA)',
@@ -28,7 +28,7 @@ const ITINERARY_NODES: readonly ItineraryNode[] = [
   },
   {
     id: 'marco-2027',
-    x: 560,
+    x: 572,
     coordinates: 'ESCALA 1:1',
     title: 'MARÇO 2027',
     detail: '· 90 DIAS NA ITÁLIA',
@@ -40,7 +40,7 @@ const ROUTE_Y = 84;
 
 /**
  * Architectural ochre itinerary schematic tracing the 90-day journey across
- * Rome & Venice (10 days) and Palermo, Sicily starting March 2027.
+ * Rome, Venice & Naples (15 days) and Palermo, Sicily starting March 2027.
  */
 export function ItinerarySchematic(): JSX.Element {
   return (
@@ -48,7 +48,7 @@ export function ItinerarySchematic(): JSX.Element {
       data-testid="itinerary-schematic-svg"
       viewBox="0 0 680 184"
       role="img"
-      aria-label="Diagrama esquemático do itinerário na Itália: I. Roma e Veneza por 10 dias, II. Palermo na Sicília como morada, totalizando 90 dias a partir de março de 2027"
+      aria-label="Diagrama esquemático do itinerário na Itália: I. Roma, Veneza e Napoli por 15 dias, II. Palermo na Sicília como morada, totalizando 90 dias a partir de março de 2027"
       className="h-auto w-full select-none"
     >
       {/* Subtle architectural drafting horizon */}
@@ -64,9 +64,9 @@ export function ItinerarySchematic(): JSX.Element {
 
       {/* Primary ochre itinerary axis */}
       <line
-        x1={120}
+        x1={134}
         y1={ROUTE_Y}
-        x2={560}
+        x2={572}
         y2={ROUTE_Y}
         stroke="#d49653"
         strokeWidth={1.6}
@@ -75,7 +75,7 @@ export function ItinerarySchematic(): JSX.Element {
 
       {/* Curved trajectory arcs linking phases */}
       <path
-        d={`M 120 ${ROUTE_Y} Q 230 34 340 ${ROUTE_Y}`}
+        d={`M 134 ${ROUTE_Y} Q 251 34 368 ${ROUTE_Y}`}
         fill="none"
         stroke="#d49653"
         strokeOpacity={0.65}
@@ -84,7 +84,7 @@ export function ItinerarySchematic(): JSX.Element {
         className="js-draw-path"
       />
       <path
-        d={`M 340 ${ROUTE_Y} Q 450 34 560 ${ROUTE_Y}`}
+        d={`M 368 ${ROUTE_Y} Q 470 34 572 ${ROUTE_Y}`}
         fill="none"
         stroke="#d49653"
         strokeOpacity={0.65}
@@ -129,9 +129,9 @@ export function ItinerarySchematic(): JSX.Element {
             textAnchor="middle"
             fill="#ffedd7"
             fillOpacity={0.56}
-            fontSize="9"
+            fontSize="8.5"
             fontFamily="var(--font-sans)"
-            letterSpacing="0.12em"
+            letterSpacing="0.1em"
           >
             {node.coordinates}
           </text>
@@ -141,15 +141,15 @@ export function ItinerarySchematic(): JSX.Element {
             y={132}
             textAnchor="middle"
             fill="#ffedd7"
-            fontSize="11.5"
+            fontSize="10.5"
             fontWeight="500"
             fontFamily="var(--font-sans)"
-            letterSpacing="0.08em"
+            letterSpacing="0.06em"
           >
             <tspan x={node.x} dy="0">
               {node.title}{' '}
             </tspan>
-            <tspan x={node.x} dy="18" fill="#d49653" fontSize="10.5">
+            <tspan x={node.x} dy="18" fill="#d49653" fontSize="10">
               {node.detail}
             </tspan>
           </text>

@@ -28,6 +28,7 @@ describe('content configuration and local image manifest', () => {
     expect(PERSONAL_CONFIG.senderName).toBe('Bruno Vidotto');
     expect(PERSONAL_CONFIG.startDate).toBe('Março 2027');
     expect(PERSONAL_CONFIG.totalDays).toBe(90);
+    expect(PERSONAL_CONFIG.phases[0].label).toBe('Roma & Veneza & Napoli · 15 dias');
     expect(PERSONAL_CONFIG.dodgeFootnotes.length).toBeGreaterThanOrEqual(6);
     expect(PERSONAL_CONFIG.closingQuote).toContain('Roma');
     expect(PERSONAL_CONFIG.closingQuote).toContain('Palermo');

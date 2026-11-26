@@ -34,11 +34,11 @@ export const PERSONAL_CONFIG: PersonalConfig = {
     {
       id: 'fase-1',
       roman: 'I',
-      label: 'Roma & Veneza · 10 dias',
-      title: 'Roma & Veneza',
-      duration: '10 dias',
+      label: 'Roma & Veneza & Napoli · 15 dias',
+      title: 'Roma & Veneza & Napoli',
+      duration: '15 dias',
       detail:
-        'Dez dias inaugurais entre as arcadas de travertino em Roma e os palácios suspensos sobre a laguna de Veneza.',
+        'Quinze dias inaugurais entre as arcadas de travertino em Roma, os palácios suspensos sobre a laguna de Veneza e a energia vulcânica de Nápoles.',
     },
     {
       id: 'fase-2',
@@ -53,7 +53,7 @@ export const PERSONAL_CONFIG: PersonalConfig = {
   revealEyebrow: 'NOTA PESSOAL · MARÇO 2027',
   revealParagraphs: [
     'Durante oito pranchas, fingimos que este caderno era apenas um estudo sobre proporção, cúpulas impossíveis e cidades desenhadas contra o tempo.',
-    'Mas toda planta baixa existe para ser habitada. Em Março de 2027, não vamos apenas fotografar fachadas: começamos com 10 dias entre Roma e Veneza e seguimos para Palermo, na Sicília, para morar lá até completar 3 meses inteiros.',
+    'Mas toda planta baixa existe para ser habitada. Em Março de 2027, não vamos apenas fotografar fachadas: começamos com 15 dias entre Roma, Veneza e Napoli e seguimos para Palermo, na Sicília, para morar lá até completar 3 meses inteiros.',
     'Noventa dias para você tocar cada pedra que sempre estudou — sem pressa de volta, sem roteiro de turista.',
   ],
   inviteQuestion: 'Você aceita viver esse sonho comigo na Itália?',

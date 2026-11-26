@@ -83,7 +83,8 @@ describe('TavolaIXInvite', () => {
 
     const schematic = screen.getByTestId('itinerary-schematic-svg');
     expect(schematic).toBeInTheDocument();
-    expect(schematic).toHaveTextContent(/Roma & Veneza/i);
+    expect(schematic).toHaveTextContent(/Roma & Veneza & Napoli/i);
+    expect(schematic).toHaveTextContent(/15 dias/i);
     expect(schematic).toHaveTextContent(/Palermo, Sicília/i);
     expect(schematic).toHaveTextContent(/90 dias/i);
 
