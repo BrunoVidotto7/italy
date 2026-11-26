@@ -4,6 +4,7 @@
   --color-travertine: #bfb4a3;
   --color-bone: #e7e5e4;
   --color-ink: #2c2c2c;
+  --color-ink-display: #1d1916;
   --color-ink-muted: #595855;
   --color-rule: rgba(44, 44, 44, 0.20);
   --color-rule-soft: rgba(44, 44, 44, 0.12);
@@ -22,11 +23,20 @@
 
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 11;
+  font-weight: 500;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
 }
 
 .font-serif-italic {
   font-family: var(--font-serif-italic);
   font-style: italic;
+  font-weight: 500;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 .font-sans {

@@ -79,28 +79,27 @@ export function TavolaIVNapoli(): JSX.Element {
           </span>
         </header>
 
-        {/* Editorial layout: circular vignette + framed street photo + prose */}
+        {/* Editorial layout: two-plate architectural diptych + prose */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12 lg:col-span-7">
-            {/* Circular Structured-inspired vignette */}
-            <figure className="flex flex-col items-center gap-3 sm:col-span-5">
-              <div className="rounded-full border border-[var(--color-rule)] bg-[var(--color-parchment)]/55 p-2.5">
-                <div className="aspect-square w-48 overflow-hidden rounded-full border border-[var(--color-rule-soft)] sm:w-52">
-                  <img
-                    src={CHAPTER_IMAGES.napoliPizza}
-                    alt="Pizza napolitana artesanal recém-saída do forno a lenha"
-                    className="codex-photo h-full w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
+          <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:col-span-7">
+            {/* Plate IV.A: Neapolitan wood-fired pizza */}
+            <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2">
+              <div className="overflow-hidden">
+                <img
+                  src={CHAPTER_IMAGES.napoliPizza}
+                  alt="Pizza napolitana artesanal recém-saída do forno a lenha"
+                  className="codex-photo aspect-[4/5] w-full object-cover"
+                  loading="lazy"
+                />
               </div>
-              <figcaption className="codex-eyebrow text-center text-[var(--color-ink-muted)]">
-                Vinheta IV.A · Forno e Massa
+              <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+                <span>Prancha IV.A · Forno e Massa</span>
+                <span>485°C · 90s</span>
               </figcaption>
             </figure>
 
-            {/* Framed Neapolitan street photography */}
-            <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2 sm:col-span-7">
+            {/* Plate IV.B: Neapolitan street study */}
+            <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2 sm:mt-8">
               <div className="overflow-hidden">
                 <img
                   src={CHAPTER_IMAGES.napoliStreet}
@@ -110,8 +109,8 @@ export function TavolaIVNapoli(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Quartieri Spagnoli · Basalto do Vesúvio</span>
-                <span>Escala Urbana</span>
+                <span>Prancha IV.B · Quartieri Spagnoli</span>
+                <span>Basalto do Vesúvio</span>
               </figcaption>
             </figure>
           </div>
@@ -122,7 +121,7 @@ export function TavolaIVNapoli(): JSX.Element {
             </p>
             <h2
               id="tavola-iv-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[0.92] tracking-[-0.03em] uppercase text-[var(--color-ink)]"
+              className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_IV.italianTitle}
             </h2>

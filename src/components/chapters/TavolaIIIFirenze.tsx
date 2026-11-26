@@ -53,7 +53,7 @@ export function TavolaIIIFirenze(): JSX.Element {
               </p>
               <h2
                 id="tavola-iii-heading"
-                className="font-display mt-2 text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[0.94] tracking-[-0.03em] uppercase text-[var(--color-ink)]"
+                className="font-display mt-2 text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
               >
                 {CHAPTER_III.italianTitle}
               </h2>

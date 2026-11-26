@@ -94,7 +94,7 @@ export function TavolaIIRoma(): JSX.Element {
             </p>
             <h2
               id="tavola-ii-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.92] tracking-[-0.03em] uppercase text-[var(--color-ink)]"
+              className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_II.italianTitle}
             </h2>
@@ -129,7 +129,7 @@ export function TavolaIIRoma(): JSX.Element {
               <span className="codex-eyebrow text-[var(--color-ink-muted)]">
                 Gramática Estrutural
               </span>
-              <h3 className="font-display mt-2 text-2xl tracking-[-0.02em] text-[var(--color-ink)]">
+              <h3 className="font-display mt-2 text-2xl font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
                 Selecione uma Ordem Clássica
               </h3>
             </div>

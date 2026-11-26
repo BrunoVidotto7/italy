@@ -30,11 +30,13 @@ describe('Tavole IV–VII (Nápoles, Veneza, Amalfi & Palermo)', () => {
       const pizzaImg = screen.getByRole('img', { name: /pizza napolitana/i });
       expect(pizzaImg).toHaveAttribute('src', CHAPTER_IMAGES.napoliPizza);
       expect(pizzaImg).toHaveClass('codex-photo');
-      expect(pizzaImg.closest('.rounded-full')).not.toBeNull();
+      expect(pizzaImg.closest('.rounded-full')).toBeNull();
+      expect(pizzaImg.closest('figure')).not.toBeNull();
 
       const streetImg = screen.getByRole('img', { name: /rua de Nápoles/i });
       expect(streetImg).toHaveAttribute('src', CHAPTER_IMAGES.napoliStreet);
       expect(streetImg).toHaveClass('codex-photo');
+      expect(streetImg.closest('figure')).not.toBeNull();
 
       const tab72 = screen.getByRole('button', { name: /72h · Fermentação/i });
       const tab485 = screen.getByRole('button', { name: /485°C · Forno a Lenha/i });

@@ -45,7 +45,7 @@ export function TavolaIDaVinci({
           <div className="flex max-w-4xl flex-col items-center rounded-xs bg-[radial-gradient(circle_at_center,rgba(216,203,184,0.74)_0%,rgba(216,203,184,0.28)_60%,transparent_100%)] px-4 py-6">
             <h1
               id="tavola-i-heading"
-              className="font-display text-[clamp(2.5rem,7.2vw,6rem)] leading-[0.88] tracking-[-0.035em] uppercase text-[var(--color-ink)]"
+              className="font-display text-[clamp(2.5rem,7.2vw,6rem)] leading-[0.98] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_I.italianTitle}
             </h1>

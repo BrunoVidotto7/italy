@@ -64,7 +64,7 @@ export function TavolaVIAmalfi(): JSX.Element {
             </p>
             <h2
               id="tavola-vi-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[0.92] tracking-[-0.03em] uppercase text-[var(--color-ink)]"
+              className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_VI.italianTitle}
             </h2>

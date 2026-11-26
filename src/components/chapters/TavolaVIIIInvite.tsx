@@ -163,7 +163,7 @@ function ActRevealIntro(): JSX.Element {
 
       <h2
         id="tavola-viii-heading"
-        className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.88] tracking-[-0.035em] text-[var(--color-ceremony-text)]"
+        className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.98] tracking-[-0.01em] text-[var(--color-ceremony-text)]"
       >
         {PERSONAL_CONFIG.recipientNickname},
       </h2>
@@ -391,7 +391,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
               </span>
               <h2
                 id="tavola-viii-heading"
-                className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[0.95] tracking-[-0.02em] uppercase text-[var(--color-ink)]"
+                className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
               >
                 {PERSONAL_CONFIG.projectTitle}
               </h2>

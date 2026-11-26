@@ -36,7 +36,7 @@ export function TavolaVVenezia(): JSX.Element {
             </p>
             <h2
               id="tavola-v-heading"
-              className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[0.94] tracking-[-0.03em] uppercase text-[var(--color-ink)]"
+              className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_V.italianTitle}
             </h2>
