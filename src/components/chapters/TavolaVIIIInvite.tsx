@@ -13,7 +13,7 @@ import { type Rect, computeRunawayPosition } from '../../lib/runawayPosition';
 import { CelebrationCanvas } from '../CelebrationCanvas';
 import { ItinerarySchematic } from '../svg/ItinerarySchematic';
 
-export interface TavolaIXInviteProps {
+export interface TavolaVIIIInviteProps {
   onReplay: () => void;
 }
 
@@ -31,7 +31,7 @@ interface ArenaGeometry {
   currentPos: Point;
 }
 
-const CHAPTER_IX = CHAPTERS[8];
+const CHAPTER_VIII = CHAPTERS[7];
 const DEFAULT_ARENA_WIDTH = 360;
 const DEFAULT_ARENA_HEIGHT = 240;
 const DEFAULT_BUTTON_WIDTH = 110;
@@ -162,7 +162,7 @@ function ActRevealIntro(): JSX.Element {
       <p className="codex-eyebrow text-[var(--color-ochre)]">{PERSONAL_CONFIG.revealEyebrow}</p>
 
       <h2
-        id="tavola-ix-heading"
+        id="tavola-viii-heading"
         className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.98] tracking-[-0.01em] text-[var(--color-ceremony-text)]"
       >
         {PERSONAL_CONFIG.recipientNickname},
@@ -368,7 +368,7 @@ function buildApprovalFields(): readonly PlateField[] {
   ];
 }
 
-function ActApprovedPlate({ onReplay }: TavolaIXInviteProps): JSX.Element {
+function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
   const fields = buildApprovalFields();
 
   return (
@@ -390,7 +390,7 @@ function ActApprovedPlate({ onReplay }: TavolaIXInviteProps): JSX.Element {
                 PRANCHA FINAL · QUADRO TÉCNICO
               </span>
               <h2
-                id="tavola-ix-heading"
+                id="tavola-viii-heading"
                 className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
               >
                 {PERSONAL_CONFIG.projectTitle}
@@ -445,11 +445,11 @@ function ActApprovedPlate({ onReplay }: TavolaIXInviteProps): JSX.Element {
 }
 
 /**
- * Tavola IX (Epílogo): ceremonial charcoal surprise reveal for Zamel, bounded
+ * Tavola VIII (Epílogo): ceremonial charcoal surprise reveal for Zamel, bounded
  * runaway "Não" arena safe across desktop & mobile touch, and formal parchment
  * "Projeto Aprovado" architectural title block on acceptance.
  */
-export function TavolaIXInvite({ onReplay }: TavolaIXInviteProps): JSX.Element {
+export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
   const [accepted, setAccepted] = useState(false);
   const [dodgeCount, setDodgeCount] = useState(0);
   const [naoPos, setNaoPos] = useState<Point | null>(null);
@@ -483,18 +483,18 @@ export function TavolaIXInvite({ onReplay }: TavolaIXInviteProps): JSX.Element {
 
   return (
     <section
-      id={CHAPTER_IX.slug}
-      aria-labelledby="tavola-ix-heading"
+      id={CHAPTER_VIII.slug}
+      aria-labelledby="tavola-viii-heading"
       data-state={accepted ? 'approved' : 'invite'}
       className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)] px-5 py-24 text-[var(--color-ceremony-text)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
           <span className="codex-eyebrow text-[var(--color-ochre)]">
-            TAVOLA {CHAPTER_IX.roman} · {CHAPTER_IX.italianTitle}
+            TAVOLA {CHAPTER_VIII.roman} · {CHAPTER_VIII.italianTitle}
           </span>
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
-            {CHAPTER_IX.coordinates}
+            {CHAPTER_VIII.coordinates}
           </span>
         </header>
 
@@ -517,7 +517,7 @@ export function TavolaIXInvite({ onReplay }: TavolaIXInviteProps): JSX.Element {
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule-reverse)] pt-4">
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
-            CODEX · ITALIA — PRANCHA {CHAPTER_IX.roman}
+            CODEX · ITALIA — PRANCHA {CHAPTER_VIII.roman}
           </span>
           <span className="codex-eyebrow text-[var(--color-ochre)]">
             {PERSONAL_CONFIG.startDate} · {PERSONAL_CONFIG.totalDays} DIAS

@@ -11,7 +11,7 @@ interface RitualStep {
   readonly note: string;
 }
 
-const CHAPTER_IV = CHAPTERS[3];
+const CHAPTER_III = CHAPTERS[2];
 
 const RITUAL_STEPS: readonly RitualStep[] = [
   {
@@ -53,35 +53,35 @@ function findRitualStep(activeId: RitualStepId): RitualStep {
 }
 
 /**
- * Tavola IV (Nápoles): tonal shift onto travertine (#bfb4a3) pairing a
+ * Tavola III (Nápoles): tonal shift onto travertine (#bfb4a3) pairing a
  * two-plate architectural diptych (forno e massa + street study) with the
  * interactive four-stage Ritual Napolitano selector.
  */
-export function TavolaIVNapoli(): JSX.Element {
+export function TavolaIIINapoli(): JSX.Element {
   const [activeId, setActiveId] = useState<RitualStepId>('fermentacao');
   const currentStep = findRitualStep(activeId);
 
   return (
     <section
-      id={CHAPTER_IV.slug}
-      aria-labelledby="tavola-iv-heading"
+      id={CHAPTER_III.slug}
+      aria-labelledby="tavola-iii-heading"
       className="relative w-full border-t border-[var(--color-rule)] bg-[var(--color-travertine)] px-5 py-16 text-[var(--color-ink)] sm:px-8 sm:py-24 lg:px-12"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_IV.roman} · NAPOLI
+            TAVOLA {CHAPTER_III.roman} · NAPOLI
           </span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_IV.coordinates}
+            {CHAPTER_III.coordinates}
           </span>
         </header>
 
         {/* Editorial layout: two-plate architectural diptych + prose */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:col-span-7">
-            {/* Plate IV.A: Neapolitan wood-fired pizza */}
+            {/* Plate III.A: Neapolitan wood-fired pizza */}
             <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2">
               <div className="overflow-hidden">
                 <img
@@ -92,12 +92,12 @@ export function TavolaIVNapoli(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Prancha IV.A · Forno e Massa</span>
+                <span>Prancha III.A · Forno e Massa</span>
                 <span>485°C · 90s</span>
               </figcaption>
             </figure>
 
-            {/* Plate IV.B: Neapolitan street study */}
+            {/* Plate III.B: Neapolitan street study */}
             <figure className="border border-[var(--color-rule)] bg-[var(--color-parchment)]/45 p-2 sm:mt-8">
               <div className="overflow-hidden">
                 <img
@@ -108,7 +108,7 @@ export function TavolaIVNapoli(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Prancha IV.B · Quartieri Spagnoli</span>
+                <span>Prancha III.B · Quartieri Spagnoli</span>
                 <span>Basalto do Vesúvio</span>
               </figcaption>
             </figure>
@@ -116,20 +116,20 @@ export function TavolaIVNapoli(): JSX.Element {
 
           <div className="flex flex-col gap-5 lg:col-span-5">
             <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-              PRANCHA SENSORIAL {CHAPTER_IV.roman}
+              PRANCHA SENSORIAL {CHAPTER_III.roman}
             </p>
             <h2
-              id="tavola-iv-heading"
+              id="tavola-iii-heading"
               className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_IV.italianTitle}
+              {CHAPTER_III.italianTitle}
             </h2>
             <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_IV.portugueseTitle} — {CHAPTER_IV.subtitle}
+              {CHAPTER_III.portugueseTitle} — {CHAPTER_III.subtitle}
             </p>
             <hr className="codex-rule" />
             <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]/85">
-              {CHAPTER_IV.prose.map((paragraph) => (
+              {CHAPTER_III.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
@@ -233,7 +233,7 @@ function NapoliGelatoStudy(): JSX.Element {
             />
           </div>
           <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-            <span>Prancha IV.C · Gelato Artigianale</span>
+            <span>Prancha III.C · Gelato Artigianale</span>
             <span>Mantecazione · -12°C</span>
           </figcaption>
         </figure>

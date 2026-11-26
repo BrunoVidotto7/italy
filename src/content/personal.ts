@@ -52,7 +52,7 @@ export const PERSONAL_CONFIG: PersonalConfig = {
   ],
   revealEyebrow: 'NOTA PESSOAL · MARÇO 2027',
   revealParagraphs: [
-    'Durante oito pranchas, fingimos que este caderno era apenas um estudo sobre proporção, cúpulas impossíveis e cidades desenhadas contra o tempo.',
+    'Durante sete pranchas, fingimos que este caderno era apenas um estudo sobre proporção, arcos milenares e cidades desenhadas contra o tempo.',
     'Mas toda planta baixa existe para ser habitada. Em Março de 2027, não vamos apenas fotografar fachadas: começamos com 15 dias entre Roma, Veneza e Napoli e seguimos para Palermo, na Sicília, para morar lá até completar 3 meses inteiros.',
     'Noventa dias para você tocar cada pedra que sempre estudou — sem pressa de volta, sem roteiro de turista.',
   ],
@@ -61,7 +61,7 @@ export const PERSONAL_CONFIG: PersonalConfig = {
     'Erro de cálculo estrutural. Tente novamente.',
     'Essa opção não passou na revisão da planta baixa.',
     'Palermo já está marcada no memorial descritivo.',
-    'A cúpula de Brunelleschi também parecia impossível.',
+    'O óculo do Panteão atravessa dois milênios sem ceder; este convite também.',
     'Recusa indeferida pela comissão de obras de Março 2027.',
     'Nem a geometria de Da Vinci consegue fechar esse ângulo.',
     'Só há uma alternativa estruturalmente aprovada.',

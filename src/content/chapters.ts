@@ -1,15 +1,19 @@
-export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export type ChapterImageKey =
   | 'romaColosseum'
+  | 'romaPantheon'
+  | 'romaTrevi'
+  | 'romaTrastevere'
   | 'adamLeft'
   | 'adamRight'
-  | 'firenzeDuomo'
-  | 'firenzeDavid'
   | 'napoliPizza'
   | 'napoliStreet'
   | 'napoliGelato'
   | 'veneziaCanal'
+  | 'veneziaSanMarco'
+  | 'veneziaRialto'
+  | 'veneziaCalli'
   | 'amalfi1'
   | 'amalfi2'
   | 'amalfi3'
@@ -24,14 +28,18 @@ export type ChapterImageKey =
 
 export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   romaColosseum: '/images/roma-colosseum.webp',
+  romaPantheon: '/images/roma-pantheon.webp',
+  romaTrevi: '/images/roma-trevi.webp',
+  romaTrastevere: '/images/roma-trastevere.webp',
   adamLeft: '/images/adam-left.webp',
   adamRight: '/images/adam-right.webp',
-  firenzeDuomo: '/images/firenze-duomo.webp',
-  firenzeDavid: '/images/firenze-david.webp',
   napoliPizza: '/images/napoli-pizza.webp',
   napoliStreet: '/images/napoli-street.webp',
   napoliGelato: '/images/napoli-gelato.webp',
   veneziaCanal: '/images/venezia-canal.webp',
+  veneziaSanMarco: '/images/venezia-san-marco.webp',
+  veneziaRialto: '/images/venezia-rialto.webp',
+  veneziaCalli: '/images/venezia-calli.webp',
   amalfi1: '/images/amalfi-1.webp',
   amalfi2: '/images/amalfi-2.webp',
   amalfi3: '/images/amalfi-3.webp',
@@ -49,7 +57,7 @@ export const ALL_PRELOAD_IMAGES: readonly string[] = Object.values(CHAPTER_IMAGE
 
 export interface ChapterMeta {
   readonly id: ChapterId;
-  readonly roman: 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII' | 'IX';
+  readonly roman: 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
   readonly slug: string;
   readonly navLabel: string;
   readonly italianTitle: string;
@@ -68,10 +76,10 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     italianTitle: 'SULLE TRACCE DEL TEMPO',
     portugueseTitle: 'Proporção, Pedra, Água e Luz',
     subtitle: 'um caderno de proporção, pedra, água e luz',
-    coordinates: '43°46′N · 11°15′E — DE DIVINA PROPORTIONE',
+    coordinates: '43°47′N · 10°55′E — VINCI · DE DIVINA PROPORTIONE',
     prose: [
       'Antes que uma cidade exista em mármore ou tijolo, ela nasce como linha seca sobre o papel: um compasso, uma razão áurea e a convicção de que a medida humana conversa com a eternidade.',
-      'Este códice reúne oito pranchas de arquitetura italiana — da gravidade do arco romano às falésias e ao silêncio dourado da Sicília.',
+      'Este códice reúne sete pranchas de arquitetura italiana — da gravidade do arco romano às falésias e ao silêncio dourado da Sicília.',
     ],
   },
   {
@@ -79,34 +87,21 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     roman: 'II',
     slug: 'roma',
     navLabel: 'II · Roma',
-    italianTitle: 'ROMA · IL COLOSSEO',
-    portugueseTitle: 'A Permanência do Arco',
-    subtitle: 'travertino, concreto romano e a gramática das três ordens',
+    italianTitle: 'ROMA · CITTÀ ETERNA',
+    portugueseTitle: 'A Eternidade em Travertino e Água',
+    subtitle: 'do arco flaviano ao óculo do Panteão, das fontes barrocas às ruelas de Trastevere',
     coordinates: '41°53′25″N · 12°29′32″E — ROMA',
     prose: [
-      'Em Roma, a arquitetura não disfarça o peso do mundo; ela o transforma em ritmo. Oitenta arcos repetidos por pavimento conduzem a carga da pedra diretamente ao solo com a elegância de uma partitura.',
-      'Na fachada do Anfiteatro Flaviano, as ordens clássicas sobem em cadência rigorosa — da solidez dórica à esbeltez coríntia — ensinando que estrutura e beleza são o mesmo traço.',
+      'Em Roma, a arquitetura não disfarça o peso do mundo; ela o transforma em ritmo. No Anfiteatro Flaviano, oitenta arcos repetidos por pavimento conduzem a carga da pedra em cadência rigorosa — da solidez dórica à esbeltez coríntia.',
+      'Sob a abóbada do Panteão, uma esfera perfeita de 43,3 metros em concreto aligeirado abre um óculo zenital de quase nove metros para o céu, fazendo a luz do sol desenhar as horas diretamente sobre o mármore antigo.',
+      'Fora dos eixos monumentais, Roma respira na escala do passo lento: água cristalina jorrando sobre o travertino barroco na Fontana di Trevi ao amanhecer e paredes ocre aquecidas pelo fim de tarde nos becos de paralelepípedo de Trastevere.',
     ],
   },
   {
     id: 3,
     roman: 'III',
-    slug: 'firenze',
-    navLabel: 'III · Firenze',
-    italianTitle: 'FIRENZE · LA CUPOLA',
-    portugueseTitle: 'A Cúpula Impossível',
-    subtitle: 'casca dupla, tijolos em spina pesce e a invenção da perspectiva',
-    coordinates: '43°46′23″N · 11°15′22″E — FIRENZE',
-    prose: [
-      'Quando ninguém sabia como fechar um vão octogonal de quarenta e cinco metros sem cimbramento de madeira, Filippo Brunelleschi desenhou duas cascas autoportantes ligadas por nervuras internas.',
-      'Cada fiada de tijolos em espinha de peixe trava a curva seguinte no ar — a prova renascentista de que o desenho preciso resolve o que parecia impossível.',
-    ],
-  },
-  {
-    id: 4,
-    roman: 'IV',
     slug: 'napoli',
-    navLabel: 'IV · Napoli',
+    navLabel: 'III · Napoli',
     italianTitle: 'NAPOLI · LA TAVOLA',
     portugueseTitle: 'A Arquitetura do Tempo',
     subtitle: 'pedra vulcânica, fermentação lenta e o ritual sem pressa',
@@ -117,24 +112,25 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     ],
   },
   {
-    id: 5,
-    roman: 'V',
+    id: 4,
+    roman: 'IV',
     slug: 'venezia',
-    navLabel: 'V · Venezia',
+    navLabel: 'IV · Venezia',
     italianTitle: 'VENEZIA · LA LAGUNA',
-    portugueseTitle: 'Geometria sobre a Água',
-    subtitle: 'palácios palladianos erguidos sobre uma floresta submersa',
+    portugueseTitle: 'Geometria Suspensa sobre a Água',
+    subtitle: 'fundações submersas, o rendilhado de San Marco, o arco de Rialto e o silêncio das calli',
     coordinates: '45°26′15″N · 12°20′09″E — VENEZIA',
     prose: [
-      'Tudo o que parece leveza na superfície do Grande Canal repousa sobre milhões de estacas de lariço e amieiro cravadas na lama da laguna, petrificadas pela ausência de oxigênio.',
-      'Sobre essa floresta invertida e uma base impermeável de pedra da Ístria, Veneza equilibra mármore, água e reflexo como um exercício perpétuo de engenharia poética.',
+      'Tudo o que parece leveza na superfície do Grande Canal repousa sobre milhões de estacas de lariço e amieiro cravadas na lama da laguna, petrificadas pela ausência de oxigênio sob uma base contínua de pedra da Ístria.',
+      'Em San Marco, o Palazzo Ducale inverte a lógica clássica ao apoiar um volume rosado de mármore de Verona sobre duas galerias rendilhadas de arcos ogivais, enquanto a Ponte di Rialto vence o canal em um único arco abatido ancorado sobre doze mil estacas de olmo.',
+      'Bastam dois desvios fora do fluxo principal para a cidade revelar sua intimidade: pequenas pontes de pedra clara sobre rios imóveis, fachadas de tijolo gasto e reflexos dourados nas calli silenciosas de Dorsoduro.',
     ],
   },
   {
-    id: 6,
-    roman: 'VI',
+    id: 5,
+    roman: 'V',
     slug: 'amalfi',
-    navLabel: 'VI · Amalfi',
+    navLabel: 'V · Amalfi',
     italianTitle: 'COSTIERA AMALFITANA',
     portugueseTitle: 'Pedra, Terraço e Luz',
     subtitle: 'arquitetura esculpida na verticalidade do calcário tirreno',
@@ -145,10 +141,10 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     ],
   },
   {
-    id: 7,
-    roman: 'VII',
+    id: 6,
+    roman: 'VI',
     slug: 'sicilia',
-    navLabel: 'VII · Sicilia',
+    navLabel: 'VI · Sicilia',
     italianTitle: "SICILIA · L'ISOLA DI LUCE",
     portugueseTitle: 'Cefalù, Calcário e Mar',
     subtitle: 'praias de água translúcida, falésias esculpidas e a porta dourada do sul',
@@ -159,10 +155,10 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     ],
   },
   {
-    id: 8,
-    roman: 'VIII',
+    id: 7,
+    roman: 'VII',
     slug: 'palermo',
-    navLabel: 'VIII · Palermo',
+    navLabel: 'VII · Palermo',
     italianTitle: 'PALERMO · LA DIMORA',
     portugueseTitle: 'Onde o Tempo Decide Ficar',
     subtitle: 'cúpulas árabe-normandas, praças barrocas, mar turquesa e a calma do sul',
@@ -173,10 +169,10 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     ],
   },
   {
-    id: 9,
-    roman: 'IX',
+    id: 8,
+    roman: 'VIII',
     slug: 'epilogo',
-    navLabel: 'IX · Epílogo',
+    navLabel: 'VIII · Epílogo',
     italianTitle: 'EPILOGO',
     portugueseTitle: 'Prancha Final',
     subtitle: 'a transição do estudo para a vida real',

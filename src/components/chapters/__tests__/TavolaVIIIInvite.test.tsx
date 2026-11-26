@@ -1,7 +1,7 @@
 import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PERSONAL_CONFIG } from '../../../content/personal';
-import { TavolaIXInvite } from '../TavolaIXInvite';
+import { TavolaVIIIInvite } from '../TavolaVIIIInvite';
 
 function stubMatchMedia(reducedMotion: boolean) {
   vi.stubGlobal(
@@ -61,7 +61,7 @@ function mockCanvasEnvironment(rect: { width: number; height: number }, dpr: num
   return ctx;
 }
 
-describe('TavolaIXInvite', () => {
+describe('TavolaVIIIInvite', () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -69,7 +69,7 @@ describe('TavolaIXInvite', () => {
   });
 
   it('renders Act 1 & Act 2 on ceremonial charcoal with reveal copy, itinerary schematic, and Sim/Não buttons', () => {
-    const { container } = render(<TavolaIXInvite onReplay={vi.fn()} />);
+    const { container } = render(<TavolaVIIIInvite onReplay={vi.fn()} />);
 
     const section = container.querySelector('#epilogo');
     expect(section).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe('TavolaIXInvite', () => {
   });
 
   it('dodges on mobile pointerDown/touchStart/click, updates the witty footnote, and never triggers rejection', () => {
-    render(<TavolaIXInvite onReplay={vi.fn()} />);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
 
     const naoButton = screen.getByRole('button', { name: 'Não' });
     const initialLeft = naoButton.style.left;
@@ -124,7 +124,7 @@ describe('TavolaIXInvite', () => {
   });
 
   it('deduplicates combined touch pointerDown -> touchStart -> click(detail=1) to a single dodge and allows keyboard click(detail=0)', () => {
-    render(<TavolaIXInvite onReplay={vi.fn()} />);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
 
     const naoButton = screen.getByRole('button', { name: 'Não' });
     const footnote = screen.getByTestId('dodge-footnote');
@@ -144,7 +144,7 @@ describe('TavolaIXInvite', () => {
   });
 
   it('cycles through all dodge footnotes cleanly across repeated dodges and scales Sim presence', () => {
-    render(<TavolaIXInvite onReplay={vi.fn()} />);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
 
     const naoButton = screen.getByRole('button', { name: 'Não' });
     const simButton = screen.getByRole('button', { name: 'Sim' });
@@ -160,7 +160,7 @@ describe('TavolaIXInvite', () => {
   });
 
   it('dodges on desktop mouseenter and pointer proximity inside the arena without overlapping Sim', () => {
-    render(<TavolaIXInvite onReplay={vi.fn()} />);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
 
     const arena = screen.getByTestId('invite-arena');
     const simButton = screen.getByRole('button', { name: 'Sim' });
@@ -219,7 +219,7 @@ describe('TavolaIXInvite', () => {
     vi.stubGlobal('requestAnimationFrame', rafSpy);
     const onReplay = vi.fn();
 
-    render(<TavolaIXInvite onReplay={onReplay} />);
+    render(<TavolaVIIIInvite onReplay={onReplay} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
 
@@ -261,7 +261,7 @@ describe('TavolaIXInvite', () => {
     vi.stubGlobal('requestAnimationFrame', rafSpy);
     vi.stubGlobal('cancelAnimationFrame', cancelSpy);
 
-    const { unmount } = render(<TavolaIXInvite onReplay={vi.fn()} />);
+    const { unmount } = render(<TavolaVIIIInvite onReplay={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
 
     expect(rafSpy).toHaveBeenCalledTimes(1);
@@ -276,7 +276,7 @@ describe('TavolaIXInvite', () => {
     vi.restoreAllMocks();
     stubMatchMedia(true);
     const zeroCtx = mockCanvasEnvironment({ width: 0, height: 0 }, 2);
-    render(<TavolaIXInvite onReplay={vi.fn()} />);
+    render(<TavolaVIIIInvite onReplay={vi.fn()} />);
     expect(() => fireEvent.click(screen.getByRole('button', { name: 'Sim' }))).not.toThrow();
     expect(zeroCtx.lineTo).not.toHaveBeenCalled();
   });

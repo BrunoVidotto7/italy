@@ -106,11 +106,11 @@ describe('useSmoothScroll', () => {
     expect(mocks.lenisScrollToMock).not.toHaveBeenCalled();
 
     act(() => {
-      result.current.scrollToSection('firenze');
+      result.current.scrollToSection('venezia');
       result.current.scrollToTop();
     });
 
-    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#firenze');
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#venezia');
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);
 
     unmount();

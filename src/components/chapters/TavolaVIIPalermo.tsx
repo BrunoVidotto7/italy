@@ -10,55 +10,55 @@ interface PalermoGalleryPlate {
   readonly detail: string;
 }
 
-const CHAPTER_VIII = CHAPTERS[7];
+const CHAPTER_VII = CHAPTERS[6];
 
 const PALERMO_GALLERY: readonly PalermoGalleryPlate[] = [
   {
     id: 'arab-norman',
     src: CHAPTER_IMAGES.palermoArchitecture,
     alt: 'Fachada histórica árabe-normanda e barroca em Palermo banhada pela luz dourada do sul',
-    title: 'Prancha VIII.B · Calcário & Barroco',
+    title: 'Prancha VII.B · Calcário & Barroco',
     detail: 'Árabe-Normando · Silêncio do Sul',
   },
   {
     id: 'quattro-canti',
     src: CHAPTER_IMAGES.palermoQuattroCanti,
     alt: 'Fachada barroca côncava dos Quattro Canti no centro histórico de Palermo com colunas clássicas',
-    title: 'Prancha VIII.C · Quattro Canti',
+    title: 'Prancha VII.C · Quattro Canti',
     detail: 'Piazza Vigliena · 1608–1620',
   },
   {
     id: 'mondello',
     src: CHAPTER_IMAGES.palermoMondello,
     alt: 'Pavilhão Liberty sobre a água turquesa da Baía de Mondello em Palermo diante do Monte Pellegrino',
-    title: 'Prancha VIII.D · Baía de Mondello',
+    title: 'Prancha VII.D · Baía de Mondello',
     detail: 'Liberty Siciliano · Monte Pellegrino',
   },
 ];
 
 /**
- * Tavola VIII (Palermo): unhurried closing study on travertine (#bfb4a3) featuring
+ * Tavola VII (Palermo): unhurried closing study on travertine (#bfb4a3) featuring
  * a four-photograph architectural & coastal gallery of Palermo and a spoiler-free
  * ruled margin note bridging toward the final epilogue.
  */
-export function TavolaVIIIPalermo(): JSX.Element {
+export function TavolaVIIPalermo(): JSX.Element {
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const [showGeometry, setShowGeometry] = useState(false);
 
   return (
     <section
-      id={CHAPTER_VIII.slug}
-      aria-labelledby="tavola-viii-palermo-heading"
+      id={CHAPTER_VII.slug}
+      aria-labelledby="tavola-vii-palermo-heading"
       className="relative w-full border-t border-[var(--color-rule)] bg-[var(--color-travertine)] px-5 py-24 text-[var(--color-ink)] sm:px-8 sm:py-32 lg:px-12"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_VIII.roman} · PALERMO
+            TAVOLA {CHAPTER_VII.roman} · PALERMO
           </span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_VIII.coordinates}
+            {CHAPTER_VII.coordinates}
           </span>
         </header>
 
@@ -66,20 +66,20 @@ export function TavolaVIIIPalermo(): JSX.Element {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="flex flex-col gap-6 lg:col-span-5">
             <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-              PRANCHA DE PERMANÊNCIA {CHAPTER_VIII.roman}
+              PRANCHA DE PERMANÊNCIA {CHAPTER_VII.roman}
             </p>
             <h2
-              id="tavola-viii-palermo-heading"
+              id="tavola-vii-palermo-heading"
               className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_VIII.italianTitle}
+              {CHAPTER_VII.italianTitle}
             </h2>
             <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_VIII.portugueseTitle} — {CHAPTER_VIII.subtitle}
+              {CHAPTER_VII.portugueseTitle} — {CHAPTER_VII.subtitle}
             </p>
             <hr className="codex-rule" />
             <div className="flex flex-col gap-4 font-sans text-sm leading-[1.75] text-[var(--color-ink)]/85">
-              {CHAPTER_VIII.prose.map((paragraph) => (
+              {CHAPTER_VII.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
@@ -128,7 +128,7 @@ export function TavolaVIIIPalermo(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Prancha VIII.A · Cattedrale di Palermo</span>
+                <span>Prancha VII.A · Cattedrale di Palermo</span>
                 <span>Árabe-Normando · 1185</span>
               </figcaption>
             </figure>

@@ -13,13 +13,13 @@ interface SiciliaPlace {
   readonly note: string;
 }
 
-const CHAPTER_VII = CHAPTERS[6];
+const CHAPTER_VI = CHAPTERS[5];
 
 const SICILIA_PLACES: readonly SiciliaPlace[] = [
   {
     id: 'cefalu',
     buttonLabel: 'I. Cefalù',
-    captionTitle: 'Prancha VII.A · Cefalù',
+    captionTitle: 'Prancha VI.A · Cefalù',
     captionDetail: 'Casario Medieval & La Rocca',
     imageSrc: CHAPTER_IMAGES.siciliaCefalu,
     imageAlt: 'Cefalù na Sicília com casas medievais sobre a praia de água turquesa e catedral normanda',
@@ -29,7 +29,7 @@ const SICILIA_PLACES: readonly SiciliaPlace[] = [
   {
     id: 'zingaro',
     buttonLabel: 'II. Riserva dello Zingaro',
-    captionTitle: 'Prancha VII.B · Riserva dello Zingaro',
+    captionTitle: 'Prancha VI.B · Riserva dello Zingaro',
     captionDetail: 'Enseada de Calcário',
     imageSrc: CHAPTER_IMAGES.siciliaZingaro,
     imageAlt: 'Enseada de água cristalina esmeralda cercada por falésias na Riserva dello Zingaro, Sicília',
@@ -39,7 +39,7 @@ const SICILIA_PLACES: readonly SiciliaPlace[] = [
   {
     id: 'scala',
     buttonLabel: 'III. Scala dei Turchi',
-    captionTitle: 'Prancha VII.C · Scala dei Turchi',
+    captionTitle: 'Prancha VI.C · Scala dei Turchi',
     captionDetail: 'Marga Branca & Tirreno',
     imageSrc: CHAPTER_IMAGES.siciliaScala,
     imageAlt: 'Degraus naturais de calcário branco da Scala dei Turchi descendo até o mar azul da Sicília',
@@ -53,27 +53,27 @@ function findSiciliaPlace(activeId: SiciliaPlaceId): SiciliaPlace {
 }
 
 /**
- * Tavola VII (Sicília): sun-drenched coastal & architectural preface before Palermo,
+ * Tavola VI (Sicília): sun-drenched coastal & architectural preface before Palermo,
  * showcasing Cefalù and two iconic Sicilian beaches with an interactive coastal study selector.
  */
-export function TavolaVIISicilia(): JSX.Element {
+export function TavolaVISicilia(): JSX.Element {
   const [activeId, setActiveId] = useState<SiciliaPlaceId>('cefalu');
   const currentPlace = findSiciliaPlace(activeId);
 
   return (
     <section
-      id={CHAPTER_VII.slug}
-      aria-labelledby="tavola-vii-heading"
+      id={CHAPTER_VI.slug}
+      aria-labelledby="tavola-vi-heading"
       className="relative w-full border-t border-[var(--color-rule)] bg-[var(--color-parchment)] px-5 py-16 text-[var(--color-ink)] sm:px-8 sm:py-24 lg:px-12"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_VII.roman} · SICILIA
+            TAVOLA {CHAPTER_VI.roman} · SICILIA
           </span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_VII.coordinates}
+            {CHAPTER_VI.coordinates}
           </span>
         </header>
 
@@ -81,21 +81,21 @@ export function TavolaVIISicilia(): JSX.Element {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-7">
             <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-              PRANCHA INSULAR {CHAPTER_VII.roman}
+              PRANCHA INSULAR {CHAPTER_VI.roman}
             </p>
             <h2
-              id="tavola-vii-heading"
+              id="tavola-vi-heading"
               className="font-display text-[clamp(2.25rem,5vw,4.15rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_VII.italianTitle}
+              {CHAPTER_VI.italianTitle}
             </h2>
             <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_VII.portugueseTitle} — {CHAPTER_VII.subtitle}
+              {CHAPTER_VI.portugueseTitle} — {CHAPTER_VI.subtitle}
             </p>
           </div>
 
           <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)] lg:col-span-5">
-            {CHAPTER_VII.prose.map((paragraph) => (
+            {CHAPTER_VI.prose.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
@@ -227,7 +227,7 @@ function SiciliaLemonStudy(): JSX.Element {
             />
           </div>
           <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-            <span>Prancha VII.D · Limone di Sicilia</span>
+            <span>Prancha VI.D · Limone di Sicilia</span>
             <span>Conca d&apos;Oro · Agrumi do Sul</span>
           </figcaption>
         </figure>

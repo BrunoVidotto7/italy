@@ -279,25 +279,26 @@ describe('App integration', () => {
     );
   });
 
-  it('renders all 9 chapter sections in sequence and keeps dot IX locked initially', async () => {
+  it('renders all 8 chapter sections in sequence and keeps dot VIII locked initially', async () => {
     const { container } = await renderReadyApp({ withSvgLength: true });
 
     const main = screen.getByRole('main');
     const sections = Array.from(main.querySelectorAll(':scope > section'));
     expect(sections.map((section) => section.id)).toEqual(CHAPTERS.map((chapter) => chapter.slug));
+    expect(container.querySelector('#firenze')).not.toBeInTheDocument();
 
     const creazioneEl = container.querySelector('#creazione');
     expect(creazioneEl).toBeInTheDocument();
     expect(creazioneEl?.previousElementSibling?.id).toBe('roma');
-    expect(creazioneEl?.nextElementSibling?.id).toBe('firenze');
+    expect(creazioneEl?.nextElementSibling?.id).toBe('napoli');
 
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
     expect(header).toHaveTextContent('CODEX · ITALIA');
-    expect(header).toHaveTextContent('TAVOLA I / IX');
+    expect(header).toHaveTextContent('TAVOLA I / VIII');
     expect(header).toHaveAttribute('data-theme', 'light');
 
-    const epilogueDot = screen.getByRole('button', { name: 'IX · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
     expect(epilogueDot).toBeDisabled();
 
     // SVG architectural paths are prepared and animated when getTotalLength is supported
@@ -308,10 +309,13 @@ describe('App integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /Iniciar Caderno/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
 
-    fireEvent.click(screen.getByRole('button', { name: 'III · Firenze' }));
-    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#firenze');
+    fireEvent.click(screen.getByRole('button', { name: 'III · Napoli' }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#napoli');
 
-    fireEvent.click(screen.getByRole('button', { name: 'VII · Sicilia' }));
+    fireEvent.click(screen.getByRole('button', { name: 'IV · Venezia' }));
+    expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#venezia');
+
+    fireEvent.click(screen.getByRole('button', { name: 'VI · Sicilia' }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#sicilia');
 
     expect(container.querySelector('#da-vinci')).toBeInTheDocument();
@@ -320,7 +324,7 @@ describe('App integration', () => {
     expect(container.querySelector('#epilogo')).toBeInTheDocument();
   });
 
-  it('tracks active chapters via ScrollTrigger, unlocks dot IX at Palermo, and switches chrome to dark at Epílogo', async () => {
+  it('tracks active chapters via ScrollTrigger, unlocks dot VIII at Palermo, and switches chrome to dark at Epílogo', async () => {
     const { container } = await renderReadyApp();
 
     const heroEl = container.querySelector('#da-vinci');
@@ -359,25 +363,25 @@ describe('App integration', () => {
 
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
-    expect(header).toHaveTextContent('TAVOLA VIII / IX');
+    expect(header).toHaveTextContent('TAVOLA VII / VIII');
     expect(header).toHaveAttribute('data-theme', 'light');
     expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '72%' });
 
-    const epilogueDot = screen.getByRole('button', { name: 'IX · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
     expect(epilogueDot).toBeEnabled();
 
-    // Scrolling back up to Roma keeps dot IX permanently unlocked
+    // Scrolling back up to Roma keeps dot VIII permanently unlocked
     act(() => {
       (romaTrigger?.onEnterBack as () => void)();
     });
-    expect(header).toHaveTextContent('TAVOLA II / IX');
+    expect(header).toHaveTextContent('TAVOLA II / VIII');
     expect(epilogueDot).toBeEnabled();
 
     act(() => {
       (epilogoTrigger?.onEnter as () => void)();
     });
 
-    expect(header).toHaveTextContent('TAVOLA IX / IX');
+    expect(header).toHaveTextContent('TAVOLA VIII / VIII');
     expect(header).toHaveAttribute('data-theme', 'dark');
 
     fireEvent.click(epilogueDot);

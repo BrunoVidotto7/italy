@@ -5,14 +5,13 @@ import { CodexChrome } from './components/CodexChrome';
 import { CreationOfAdamInterlude } from './components/CreationOfAdamInterlude';
 import { Preloader } from './components/Preloader';
 import { TavolaIDaVinci } from './components/chapters/TavolaIDaVinci';
-import { TavolaIIIFirenze } from './components/chapters/TavolaIIIFirenze';
 import { TavolaIIRoma } from './components/chapters/TavolaIIRoma';
-import { TavolaIVNapoli } from './components/chapters/TavolaIVNapoli';
-import { TavolaIXInvite } from './components/chapters/TavolaIXInvite';
-import { TavolaVIAmalfi } from './components/chapters/TavolaVIAmalfi';
-import { TavolaVIIIPalermo } from './components/chapters/TavolaVIIIPalermo';
-import { TavolaVIISicilia } from './components/chapters/TavolaVIISicilia';
-import { TavolaVVenezia } from './components/chapters/TavolaVVenezia';
+import { TavolaIIINapoli } from './components/chapters/TavolaIIINapoli';
+import { TavolaIVVenezia } from './components/chapters/TavolaIVVenezia';
+import { TavolaVAmalfi } from './components/chapters/TavolaVAmalfi';
+import { TavolaVISicilia } from './components/chapters/TavolaVISicilia';
+import { TavolaVIIPalermo } from './components/chapters/TavolaVIIPalermo';
+import { TavolaVIIIInvite } from './components/chapters/TavolaVIIIInvite';
 import { ALL_PRELOAD_IMAGES, CHAPTERS, type ChapterId } from './content/chapters';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { canJumpToChapter, shouldUnlockEpilogue } from './lib/navigationState';
@@ -222,8 +221,8 @@ function registerCodexChoreography(mainEl: HTMLElement, callbacks: ChoreographyC
 
 /**
  * Root Codex Italiae application orchestrating the Da Vinci preloader curtain,
- * Lenis smooth scrolling, persistent editorial chrome, all eight architectural plates,
- * and GSAP ScrollTrigger choreography.
+ * Lenis smooth scrolling, persistent editorial chrome, all seven architectural plates
+ * plus the epilogue invite, and GSAP ScrollTrigger choreography.
  */
 export function App(): JSX.Element {
   const [isReady, setIsReady] = useState(false);
@@ -294,7 +293,7 @@ export function App(): JSX.Element {
           activeChapter={activeChapter}
           scrollProgress={scrollProgress}
           epilogueUnlocked={epilogueUnlocked}
-          darkTheme={activeChapter === 9}
+          darkTheme={activeChapter === 8}
           onNavigate={handleNavigate}
         />
 
@@ -305,13 +304,12 @@ export function App(): JSX.Element {
           />
           <TavolaIIRoma />
           <CreationOfAdamInterlude />
-          <TavolaIIIFirenze />
-          <TavolaIVNapoli />
-          <TavolaVVenezia />
-          <TavolaVIAmalfi />
-          <TavolaVIISicilia />
-          <TavolaVIIIPalermo />
-          <TavolaIXInvite onReplay={scrollToTop} />
+          <TavolaIIINapoli />
+          <TavolaIVVenezia />
+          <TavolaVAmalfi />
+          <TavolaVISicilia />
+          <TavolaVIIPalermo />
+          <TavolaVIIIInvite onReplay={scrollToTop} />
         </main>
       </div>
     </div>
