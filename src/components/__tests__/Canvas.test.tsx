@@ -2,7 +2,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CelebrationCanvas } from '../CelebrationCanvas';
-import { DaVinciCanvas } from '../DaVinciCanvas';
+import { SanPietroCanvas } from '../SanPietroCanvas';
 
 describe('canvas rendering contracts', () => {
   let commands: unknown[][];
@@ -63,23 +63,14 @@ describe('canvas rendering contracts', () => {
     act(() => pending.forEach((callback) => callback(timestamp)));
   }
 
-  it('preserves the static polyhedron and golden overlay drawing commands', () => {
-    const { container, rerender } = render(
-      <DaVinciCanvas showGoldenMesh={false} scrollProgress={0} />,
-    );
-    const canvas = container.querySelector('canvas')!;
-    expect([canvas.width, canvas.height]).toEqual([800, 600]);
+  it('draws every San Pietro segment in one pass under reduced motion', () => {
+    render(<SanPietroCanvas lit scrollProgress={0} />);
+    const strokes = commands.filter((c) => c[0] === 'stroke').length;
+    expect(strokes).toBeGreaterThan(40);
+    expect(frames.size).toBeLessThanOrEqual(1);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"27af3b23753da914bf753fc4667ef65e9164a851f9fd3810cb38220e49521b5a"`,
+      `"e7ce40e99619acfc10e1ee893c09a07e9f705f69cf616c22921f0b34e6b83dd7"`,
     );
-    commands.length = 0;
-
-    rerender(<DaVinciCanvas showGoldenMesh scrollProgress={0.6} />);
-
-    expect(drawingDigest()).toMatchInlineSnapshot(
-      `"012fa3f722ed137106a02d904a1930869e9d67b3e8d2865fa48e6f6602ee3123"`,
-    );
-    expect(frames.size).toBe(0);
   });
 
   it('preserves the deterministic static celebration', () => {
@@ -96,9 +87,10 @@ describe('canvas rendering contracts', () => {
       vi.fn(() => ({ matches: false })),
     );
     const removeListener = vi.spyOn(window, 'removeEventListener');
+    vi.spyOn(performance, 'now').mockReturnValue(0);
     const { unmount } = render(
       <>
-        <DaVinciCanvas showGoldenMesh scrollProgress={0.4} />
+        <SanPietroCanvas lit={false} scrollProgress={0.4} />
         <CelebrationCanvas />
       </>,
     );
@@ -106,13 +98,24 @@ describe('canvas rendering contracts', () => {
     flushFrame(1000);
     flushFrame(1016);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"dd9342cc6d901d89e33a8f3106d9aa428b5f3356458b963e0d8ba1730dfcfe68"`,
+      `"f728f64327675bf5121093d72ec54cf49ee1c73a79267578c4eaf703e346b41a"`,
     );
 
     unmount();
 
     expect(frames.size).toBe(0);
-    expect(removeListener).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeListener).not.toHaveBeenCalledWith('pointermove', expect.any(Function));
+  });
+
+  it('cancels the pending animation frame on unmount', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: false })),
+    );
+    const { unmount } = render(<SanPietroCanvas lit={false} scrollProgress={0} />);
+    expect(frames.size).toBe(1);
+    unmount();
+    expect(frames.size).toBe(0);
   });
 
   it('does not draw when the canvas has no visible area', () => {

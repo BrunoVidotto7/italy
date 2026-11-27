@@ -107,7 +107,7 @@ function useCurtainExit(phase: CurtainPhase, onPhaseDone: () => void, onReady: (
   }, [phase]);
 }
 
-function DaVinciCompass({ percent }: { percent: number }): JSX.Element {
+function CodexCompass({ percent }: { percent: number }): JSX.Element {
   const strokeDashoffset = COMPASS_CIRCUMFERENCE * (1 - percent / 100);
 
   return (
@@ -227,7 +227,7 @@ export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JS
       <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
         <p className="codex-eyebrow text-[var(--color-ink-muted)]">CODEX · ITALIA</p>
 
-        <DaVinciCompass percent={clampedPercent} />
+        <CodexCompass percent={clampedPercent} />
 
         <div className="flex flex-col items-center gap-2">
           <span

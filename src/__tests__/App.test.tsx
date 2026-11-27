@@ -234,7 +234,7 @@ describe('App integration', () => {
     expect(captureChapterIds()).toEqual(['fede', 'roma', 'creazione', 'venezia', 'epilogo']);
 
     for (const label of [
-      'Ativar Malha Áurea · φ 1.618',
+      'Acender a cúpula',
       'II. Jônico',
       'III. Coríntio',
       'II. Fontana di Trevi',
@@ -361,7 +361,7 @@ describe('App integration', () => {
     expect(mocks.gsapToMock).toHaveBeenCalled();
 
     // Smooth scroll controls wire CTA and unlocked chapter dots
-    fireEvent.click(screen.getByRole('button', { name: /Iniciar Caderno/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Começar a viagem/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
 
     fireEvent.click(screen.getByRole('button', { name: 'III · Vaticano' }));

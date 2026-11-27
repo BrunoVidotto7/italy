@@ -1,9 +1,9 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS } from '../../content/chapters';
-import { DaVinciCanvas } from '../DaVinciCanvas';
-import { LeonardoMargins } from '../leonardo/LeonardoMargins';
+import { SanPietroCanvas } from '../SanPietroCanvas';
+import { PrayerMargins } from '../fede/PrayerMargins';
 
-export interface TavolaIDaVinciProps {
+export interface TavolaIFedeProps {
   scrollProgress: number;
   onStartReading: () => void;
 }
@@ -11,14 +11,11 @@ export interface TavolaIDaVinciProps {
 const CHAPTER_I = CHAPTERS[0];
 
 /**
- * Opening architectural hero (Tavola I) pairing a 3D-projected Leonardo da Vinci
- * ink canvas with editorial Bodoni Moda typography and a toggleable Golden Ratio overlay.
+ * Opening hero (Tavola I): a hand-inked St Peter's study in warm sepia,
+ * prayer annotations in the margins and a dome the family can light.
  */
-export function TavolaIDaVinci({
-  scrollProgress,
-  onStartReading,
-}: TavolaIDaVinciProps): JSX.Element {
-  const [showGoldenMesh, setShowGoldenMesh] = useState(false);
+export function TavolaIFede({ scrollProgress, onStartReading }: TavolaIFedeProps): JSX.Element {
+  const [lit, setLit] = useState(false);
 
   return (
     <section
@@ -29,15 +26,15 @@ export function TavolaIDaVinci({
       <div aria-hidden="true" className="paper-grain absolute inset-0 z-0" />
 
       <div className="pointer-events-none absolute inset-0 z-0">
-        <DaVinciCanvas showGoldenMesh={showGoldenMesh} scrollProgress={scrollProgress} />
+        <SanPietroCanvas lit={lit} scrollProgress={scrollProgress} />
       </div>
 
-      <LeonardoMargins />
+      <PrayerMargins />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            TAVOLA {CHAPTER_I.roman} · PROPORZIONE
+            TAVOLA {CHAPTER_I.roman} · FEDE
           </span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
             {CHAPTER_I.coordinates}
@@ -45,7 +42,7 @@ export function TavolaIDaVinci({
         </header>
 
         <div className="my-auto flex flex-col items-center py-6 text-center">
-          <div className="flex max-w-4xl flex-col items-center rounded-xs bg-[radial-gradient(circle_at_center,rgba(216,203,184,0.74)_0%,rgba(216,203,184,0.28)_60%,transparent_100%)] px-4 py-6">
+          <div className="flex max-w-4xl flex-col items-center rounded-xs bg-[radial-gradient(circle_at_center,rgba(250,246,238,0.8)_0%,rgba(250,246,238,0.32)_60%,transparent_100%)] px-4 py-6">
             <h1
               id="tavola-i-heading"
               className="font-display text-[clamp(2.5rem,7.2vw,6rem)] leading-[0.98] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
@@ -59,31 +56,19 @@ export function TavolaIDaVinci({
 
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <button type="button" onClick={onStartReading} className="btn-framed">
-                <span>Iniciar Caderno</span>
+                <span>Começar a viagem</span>
                 <span aria-hidden="true">↓</span>
               </button>
 
               <button
                 type="button"
-                aria-pressed={showGoldenMesh}
-                onClick={() => setShowGoldenMesh((active) => !active)}
+                aria-pressed={lit}
+                onClick={() => setLit((active) => !active)}
                 className="btn-chip bg-[var(--color-parchment)]/80"
               >
-                Ativar Malha Áurea · φ 1.618
+                Acender a cúpula
               </button>
             </div>
-
-            {showGoldenMesh && (
-              <p
-                role="status"
-                aria-live="polite"
-                className="mt-4 inline-flex items-center gap-2 border border-[var(--color-sienna)]/35 bg-[var(--color-parchment)]/90 px-3.5 py-1.5 font-sans text-[0.75rem] tracking-[0.08em] uppercase text-[var(--color-sienna)]"
-              >
-                <span>Malha Áurea Ativa</span>
-                <span aria-hidden="true">·</span>
-                <span>φ = 1.618 — Sectio Aurea</span>
-              </p>
-            )}
           </div>
         </div>
 
@@ -92,7 +77,7 @@ export function TavolaIDaVinci({
             {CHAPTER_I.prose[0]}
           </p>
           <span className="codex-eyebrow shrink-0 text-[var(--color-sienna)]">
-            CODICE DI LEONARDO · PRANCHA {CHAPTER_I.roman}
+            ÁLBUM DE FAMÍLIA · TAVOLA {CHAPTER_I.roman}
           </span>
         </footer>
       </div>

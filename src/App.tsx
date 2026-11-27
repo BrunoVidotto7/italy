@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { CodexChrome } from './components/CodexChrome';
 import { CreationOfAdamInterlude } from './components/CreationOfAdamInterlude';
 import { Preloader } from './components/Preloader';
-import { TavolaIDaVinci } from './components/chapters/TavolaIDaVinci';
+import { TavolaIFede } from './components/chapters/TavolaIFede';
 import { TavolaIIRoma } from './components/chapters/TavolaIIRoma';
 import { TavolaIVVenezia } from './components/chapters/TavolaIVVenezia';
 import { TavolaVIEpilogo } from './components/chapters/TavolaVIEpilogo';
@@ -101,7 +101,7 @@ export function App(): JSX.Element {
         />
 
         <main ref={mainRef}>
-          <TavolaIDaVinci
+          <TavolaIFede
             scrollProgress={heroProgress}
             onStartReading={() => scrollToSection('roma')}
           />
