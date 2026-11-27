@@ -237,6 +237,7 @@ describe('App integration', () => {
       'creazione',
       'vaticano',
       'venezia',
+      'tavola',
       'epilogo',
     ]);
 
@@ -263,6 +264,7 @@ describe('App integration', () => {
       'creazione',
       'vaticano',
       'venezia',
+      'tavola',
       'epilogo',
     ]);
   });
@@ -358,6 +360,7 @@ describe('App integration', () => {
       'roma',
       'vaticano',
       'venezia',
+      'tavola',
       'epilogo',
     ]);
     expect(container.querySelector('#firenze')).not.toBeInTheDocument();

@@ -6,6 +6,7 @@ import { Preloader } from './components/Preloader';
 import { TavolaIFede } from './components/chapters/TavolaIFede';
 import { TavolaIIRoma } from './components/chapters/TavolaIIRoma';
 import { TavolaIIIVaticano } from './components/chapters/TavolaIIIVaticano';
+import { TavolaVTavola } from './components/chapters/TavolaVTavola';
 import { TavolaIVVenezia } from './components/chapters/TavolaIVVenezia';
 import { TavolaVIEpilogo } from './components/chapters/TavolaVIEpilogo';
 import { ALL_PRELOAD_IMAGES, CHAPTERS, type ChapterId } from './content/chapters';
@@ -21,6 +22,7 @@ const STUDY_PLATES = (
     <CreationOfAdamInterlude />
     <TavolaIIIVaticano />
     <TavolaIVVenezia />
+    <TavolaVTavola />
   </>
 );
 
