@@ -29,9 +29,8 @@ describe('Tavola II (Roma)', () => {
 
     const section = container.querySelector('#roma');
     expect(section).toBeInTheDocument();
-    expect(screen.getByText(/TAVOLA II/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: ROMA.italianTitle })).toBeInTheDocument();
-    expect(screen.getByText(ROMA.coordinates)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: ROMA.title })).toBeInTheDocument();
+    expect(screen.getByText(ROMA.subtitle)).toBeInTheDocument();
     expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
     const photo = screen.getByRole('img', { name: /Coliseu/i });

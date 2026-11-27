@@ -30,9 +30,8 @@ describe('TavolaIVVenezia', () => {
     const section = container.querySelector('#venezia');
     expect(section).toBeInTheDocument();
     expect(section?.className).toContain('--color-parchment');
-    expect(screen.getByText(/TAVOLA IV/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: VENEZIA.italianTitle })).toBeInTheDocument();
-    expect(screen.getByText(VENEZIA.coordinates)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: VENEZIA.title })).toBeInTheDocument();
+    expect(screen.getByText(VENEZIA.subtitle)).toBeInTheDocument();
     expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
     const photo = screen.getByRole('img', { name: /Grande Canal em Veneza/i });

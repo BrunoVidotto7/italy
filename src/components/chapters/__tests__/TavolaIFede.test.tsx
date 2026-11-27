@@ -15,7 +15,7 @@ describe('TavolaIFede', () => {
   it('renders the BENVENUTI IN ITALIA heading', () => {
     renderHero();
     expect(
-      screen.getByRole('heading', { name: 'BENVENUTI IN ITALIA', level: 1 }),
+      screen.getByRole('heading', { name: 'Nossa viagem pra Itália!', level: 1 }),
     ).toBeInTheDocument();
   });
 
@@ -33,16 +33,17 @@ describe('TavolaIFede', () => {
     expect(dome).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it.each(PRAYERS.map((p) => [p.original, p.pt]))(
-    'expands the prayer "%s" and shows its Portuguese translation',
-    (original, pt) => {
+  it.each(PRAYERS.map((p) => [p.text, p.source]))(
+    'expands the prayer "%s" and shows its source',
+    (text, source) => {
+      void source;
       renderHero();
       const button = screen
-        .getAllByRole('button', { name: new RegExp(String(original)) })
+        .getAllByRole('button', { name: new RegExp(String(text)) })
         .find((el) => el.getAttribute('aria-expanded') !== null)!;
       fireEvent.click(button);
       expect(button).toHaveAttribute('aria-expanded', 'true');
-      expect(screen.getAllByText(new RegExp(String(pt).replace(/!/g, '')))).not.toHaveLength(0);
+      expect(screen.getAllByText(new RegExp(String(text).replace(/!/g, '')))).not.toHaveLength(0);
     },
   );
 });

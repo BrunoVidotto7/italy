@@ -38,12 +38,8 @@ export function TavolaIFede({
 
       <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            TAVOLA {CHAPTER_I.roman} · FEDE
-          </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_I.coordinates}
-          </span>
+          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_I.navLabel}</span>
+          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_I.navLabel}</span>
         </header>
 
         <div className="my-auto flex flex-col items-center py-6 text-center">
@@ -52,7 +48,7 @@ export function TavolaIFede({
               id="tavola-i-heading"
               className="font-display text-[clamp(2.5rem,7.2vw,6rem)] leading-[0.98] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_I.italianTitle}
+              {CHAPTER_I.title}
             </h1>
 
             <p className="font-serif-italic mt-4 max-w-xl text-[clamp(1.2rem,2.4vw,1.85rem)] leading-[1.25] text-[var(--color-ink)]/90">
@@ -83,7 +79,7 @@ export function TavolaIFede({
             {CHAPTER_I.prose[0]}
           </p>
           <span className="codex-eyebrow shrink-0 text-[var(--color-sienna)]">
-            ÁLBUM DE FAMÍLIA · TAVOLA {CHAPTER_I.roman}
+            ÁLBUM DE FAMÍLIA
           </span>
         </footer>
       </div>

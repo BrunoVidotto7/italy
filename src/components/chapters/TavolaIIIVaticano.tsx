@@ -198,26 +198,22 @@ export function TavolaIIIVaticano(): JSX.Element {
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_III.roman} · VATICANO
-          </span>
+          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_III.navLabel}</span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_III.coordinates}
+            {CHAPTER_III.navLabel}
           </span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">
-          <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-            ÁLBUM DE FAMÍLIA · TAVOLA {CHAPTER_III.roman}
-          </p>
+          <p className="codex-eyebrow text-[var(--color-ink-muted)]">ÁLBUM DE FAMÍLIA</p>
           <h2
             id="tavola-iii-heading"
             className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
-            {CHAPTER_III.italianTitle}
+            {CHAPTER_III.title}
           </h2>
           <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-            {CHAPTER_III.portugueseTitle} — {CHAPTER_III.subtitle}
+            {CHAPTER_III.subtitle}
           </p>
           <hr className="codex-rule" />
           <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">

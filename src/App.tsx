@@ -100,7 +100,6 @@ export function App(): JSX.Element {
           activeChapter={activeChapter}
           scrollProgress={scrollProgress}
           epilogueUnlocked={epilogueUnlocked}
-          darkTheme={activeChapter === 6}
           onNavigate={handleNavigate}
         />
 

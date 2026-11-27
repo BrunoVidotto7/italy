@@ -90,11 +90,9 @@ export function TavolaVTavola(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-tomato)]">
-            TAVOLA {CHAPTER_V.roman} · LA TAVOLA
+            {CHAPTER_V.navLabel} TAVOLA
           </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_V.coordinates}
-          </span>
+          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_V.navLabel}</span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">
@@ -103,10 +101,10 @@ export function TavolaVTavola(): JSX.Element {
             id="tavola-v-heading"
             className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
-            {CHAPTER_V.italianTitle}
+            {CHAPTER_V.title}
           </h2>
           <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-            {CHAPTER_V.portugueseTitle} — {CHAPTER_V.subtitle}
+            {CHAPTER_V.subtitle}
           </p>
           <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
             {CHAPTER_V.prose.map((paragraph) => (
@@ -154,7 +152,7 @@ export function TavolaVTavola(): JSX.Element {
           className="stamp mx-auto flex w-full max-w-md flex-col gap-3 p-6"
           style={{ transform: 'rotate(-1deg)' }}
         >
-          <span className="codex-eyebrow text-[var(--color-sienna)]">Comanda della famiglia</span>
+          <span className="codex-eyebrow text-[var(--color-sienna)]">O pedido da família</span>
           <ul className="flex flex-col gap-1 font-signature text-xl text-[var(--color-ink-display)]">
             {(['primo', 'secondo', 'dolce'] as const).map((course) => {
               const id = selection[course];

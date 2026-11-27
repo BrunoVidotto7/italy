@@ -75,11 +75,11 @@ describe('TavolaVIEpilogo', () => {
     expect(section).toBeInTheDocument();
     expect(section?.className).toContain('--color-ceremony');
 
-    expect(screen.getByText(PERSONAL_CONFIG.revealEyebrow)).toBeInTheDocument();
+    expect(screen.getByText('A parte que não cabe no álbum')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /Regina, Carmen, Brenda e Mario,/i }),
+      screen.getByRole('heading', { name: /Regina, Carmen, Brenda e Mario/i }),
     ).toBeInTheDocument();
-    for (const paragraph of PERSONAL_CONFIG.revealParagraphs) {
+    for (const paragraph of ['A gente guardou uma surpresa pra vocês no fim do álbum.']) {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
     }
 
@@ -91,16 +91,16 @@ describe('TavolaVIEpilogo', () => {
     expect(schematic).toHaveTextContent(/10 DIAS|10 dias/i);
     expect(schematic).not.toHaveTextContent(/12 dias|8 dias|4 dias/i);
 
-    expect(screen.getByText(PERSONAL_CONFIG.inviteQuestion)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Sim' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Não' })).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.question)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sim!!!' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'não…' })).toBeInTheDocument();
     expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
   });
 
   it('dodges on mobile pointerDown/touchStart/click, updates the witty footnote, and never triggers rejection', () => {
     render(<TavolaVIEpilogo onReplay={vi.fn()} />);
 
-    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const naoButton = screen.getByRole('button', { name: 'não…' });
     const initialLeft = naoButton.style.left;
     const initialTop = naoButton.style.top;
 
@@ -111,7 +111,7 @@ describe('TavolaVIEpilogo', () => {
     expect(naoButton.style.top).toMatch(/px$/);
 
     const footnote = screen.getByTestId('dodge-footnote');
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[0]);
     expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
 
     const afterFirstLeft = naoButton.style.left;
@@ -121,13 +121,13 @@ describe('TavolaVIEpilogo', () => {
     expect(naoButton.style.left !== afterFirstLeft || naoButton.style.top !== afterFirstTop).toBe(
       true,
     );
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[1]);
   });
 
   it('deduplicates combined touch pointerDown -> touchStart -> click(detail=1) to a single dodge and allows keyboard click(detail=0)', () => {
     render(<TavolaVIEpilogo onReplay={vi.fn()} />);
 
-    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const naoButton = screen.getByRole('button', { name: 'não…' });
     const footnote = screen.getByTestId('dodge-footnote');
 
     const pointerDownEvent = createEvent.pointerDown(naoButton, { pointerType: 'touch' });
@@ -136,25 +136,25 @@ describe('TavolaVIEpilogo', () => {
     fireEvent.touchStart(naoButton);
     fireEvent.click(naoButton, { detail: 1 });
 
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[0]);
     expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
 
     // Keyboard activation (Enter / Space) dispatches click with detail: 0
     fireEvent.click(naoButton, { detail: 0 });
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[1]);
   });
 
   it('cycles through all dodge footnotes cleanly across repeated dodges and scales Sim presence', () => {
     render(<TavolaVIEpilogo onReplay={vi.fn()} />);
 
-    const naoButton = screen.getByRole('button', { name: 'Não' });
-    const simButton = screen.getByRole('button', { name: 'Sim' });
+    const naoButton = screen.getByRole('button', { name: 'não…' });
+    const simButton = screen.getByRole('button', { name: 'Sim!!!' });
     const footnote = screen.getByTestId('dodge-footnote');
 
-    const count = PERSONAL_CONFIG.dodgeFootnotes.length;
+    const count = PERSONAL_CONFIG.dodgeQuips.length;
     for (let i = 0; i < count + 2; i += 1) {
       fireEvent.touchStart(naoButton);
-      expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[i % count]);
+      expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[i % count]);
     }
 
     expect(simButton.style.transform).toContain('scale(');
@@ -164,8 +164,8 @@ describe('TavolaVIEpilogo', () => {
     render(<TavolaVIEpilogo onReplay={vi.fn()} />);
 
     const arena = screen.getByTestId('invite-arena');
-    const simButton = screen.getByRole('button', { name: 'Sim' });
-    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const simButton = screen.getByRole('button', { name: 'Sim!!!' });
+    const naoButton = screen.getByRole('button', { name: 'não…' });
 
     vi.spyOn(arena, 'getBoundingClientRect').mockReturnValue({
       x: 0,
@@ -205,12 +205,12 @@ describe('TavolaVIEpilogo', () => {
     fireEvent.mouseMove(arena, { clientX: 320, clientY: 120 });
 
     const footnote = screen.getByTestId('dodge-footnote');
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[0]);
     expect(naoButton.style.left).toMatch(/px$/);
 
     // Mouse enter also dodges again
     fireEvent.mouseEnter(naoButton);
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[1]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[1]);
   });
 
   it('transitions to Act 3 (Projeto Aprovado) on warm parchment when Sim is clicked and invokes onReplay', () => {
@@ -222,22 +222,22 @@ describe('TavolaVIEpilogo', () => {
 
     render(<TavolaVIEpilogo onReplay={onReplay} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sim!!!' }));
 
     const plate = screen.getByTestId('projeto-aprovado-plate');
     expect(plate).toBeInTheDocument();
     expect(plate.className).toContain('--color-parchment');
     expect(plate.className).not.toMatch(/\bshadow-/);
-    expect(screen.getByText(PERSONAL_CONFIG.approvalStampLabel)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.projectTitle)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.stampLabel)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.boardingPass.title)).toBeInTheDocument();
     expect(screen.getByText(/Regina, Carmen, Brenda e Mario/i)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.senderName)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.dateRange)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.phases[0].label)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.phases[1].label)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.approvalStatus)).toBeInTheDocument();
+    expect(screen.getByText('18 de fevereiro')).toBeInTheDocument();
+    expect(screen.getByText('Roma + Vaticano · 19 a 25 de fevereiro')).toBeInTheDocument();
+    expect(screen.getByText('Veneza · 26 a 28 de fevereiro')).toBeInTheDocument();
+    expect(screen.getByText('VIAGEM CONFIRMADA')).toBeInTheDocument();
 
-    const quote = screen.getByText(PERSONAL_CONFIG.closingQuote);
+    const quote = screen.getByText('Da Praça São Pedro ao gelato, o melhor da viagem é ir junto.');
     expect(quote).toBeInTheDocument();
     expect(quote).toHaveClass('font-signature');
     const signature = screen.getByText(`— ${PERSONAL_CONFIG.senderName}`);
@@ -248,7 +248,7 @@ describe('TavolaVIEpilogo', () => {
     expect(ctx.stroke).toHaveBeenCalled();
     expect(rafSpy).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver o álbum de novo/i }));
     expect(onReplay).toHaveBeenCalledTimes(1);
   });
 
@@ -263,7 +263,7 @@ describe('TavolaVIEpilogo', () => {
     vi.stubGlobal('cancelAnimationFrame', cancelSpy);
 
     const { unmount } = render(<TavolaVIEpilogo onReplay={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sim!!!' }));
 
     expect(rafSpy).toHaveBeenCalledTimes(1);
     const tick = rafSpy.mock.calls[0]?.[0];
@@ -278,7 +278,7 @@ describe('TavolaVIEpilogo', () => {
     stubMatchMedia(true);
     const zeroCtx = mockCanvasEnvironment({ width: 0, height: 0 }, 2);
     render(<TavolaVIEpilogo onReplay={vi.fn()} />);
-    expect(() => fireEvent.click(screen.getByRole('button', { name: 'Sim' }))).not.toThrow();
+    expect(() => fireEvent.click(screen.getByRole('button', { name: 'Sim!!!' }))).not.toThrow();
     expect(zeroCtx.lineTo).not.toHaveBeenCalled();
   });
 });

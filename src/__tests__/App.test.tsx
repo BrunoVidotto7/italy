@@ -287,7 +287,7 @@ describe('App integration', () => {
       'III. Ponte di Rialto',
       'IV. Calli & Canais',
       'Linha de Empuxo · Estacas',
-      'Sim',
+      'Sim!!!',
     ]) {
       fireEvent.click(screen.getByRole('button', { name: label }));
     }
@@ -340,8 +340,8 @@ describe('App integration', () => {
 
     render(<App />);
 
-    expect(screen.getByRole('status', { name: /Carregando Codex Italiae/i })).toBeInTheDocument();
-    expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Carregando o álbum' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Carregando o álbum' })).toBeInTheDocument();
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
 
     await act(async () => {
@@ -354,7 +354,7 @@ describe('App integration', () => {
       await vi.advanceTimersByTimeAsync(600);
     });
 
-    expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status', { name: 'Carregando o álbum' })).not.toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(mocks.gsapRegisterPluginMock).toHaveBeenCalled();
     expect(mocks.gsapRegisterPluginMock).toHaveBeenCalledWith(ScrollTrigger);
@@ -404,13 +404,11 @@ describe('App integration', () => {
     expect(creazioneEl?.previousElementSibling?.id).toBe('roma');
     expect(creazioneEl?.nextElementSibling?.id).toBe('vaticano');
 
-    const header = container.querySelector('header[data-theme]') as HTMLElement;
+    const header = container.querySelector('header') as HTMLElement;
     expect(header).toBeInTheDocument();
-    expect(header).toHaveTextContent('CODEX · ITALIA');
-    expect(header).toHaveTextContent('TAVOLA I / VI');
-    expect(header).toHaveAttribute('data-theme', 'light');
+    expect(header).toHaveTextContent('Nossa viagem pra Itália');
 
-    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeDisabled();
 
     // SVG architectural paths are prepared and animated when getTotalLength is supported
@@ -421,13 +419,13 @@ describe('App integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /Começar a viagem/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
 
-    fireEvent.click(screen.getByRole('button', { name: 'III · Vaticano' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vaticano' }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#vaticano');
 
-    fireEvent.click(screen.getByRole('button', { name: 'IV · Venezia' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Veneza' }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#venezia');
 
-    fireEvent.click(screen.getByRole('button', { name: 'V · La Tavola' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hora de comer!' }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#tavola');
 
     expect(container.querySelector('#fede')).toBeInTheDocument();
@@ -468,21 +466,19 @@ describe('App integration', () => {
       (epilogoTrigger?.onEnter as () => void)();
     });
 
-    const header = container.querySelector('header[data-theme]') as HTMLElement;
+    const header = container.querySelector('header') as HTMLElement;
     expect(header).toBeInTheDocument();
-    expect(header).toHaveTextContent('TAVOLA VI / VI');
-    expect(header).toHaveAttribute('data-theme', 'dark');
+    expect(header).toHaveTextContent('Nossa viagem pra Itália');
     expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '72%' });
 
-    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeEnabled();
 
     // Scrolling back up to Roma keeps dot VI permanently unlocked
     act(() => {
       (romaTrigger?.onEnterBack as () => void)();
     });
-    expect(header).toHaveTextContent('TAVOLA II / VI');
-    expect(header).toHaveAttribute('data-theme', 'light');
+    expect(header).toHaveTextContent('Nossa viagem pra Itália');
     expect(epilogueDot).toBeEnabled();
 
     fireEvent.click(epilogueDot);
@@ -492,27 +488,27 @@ describe('App integration', () => {
   it('handles runaway Não dodges and reveals VIAGGIO APPROVATO with Bruno, the Italy dates and the São Paulo flights on Sim', async () => {
     await renderReadyApp();
 
-    const naoButton = screen.getByRole('button', { name: 'Não' });
+    const naoButton = screen.getByRole('button', { name: 'não…' });
     fireEvent.pointerDown(naoButton);
 
     const footnote = screen.getByTestId('dodge-footnote');
-    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeFootnotes[0]);
+    expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[0]);
     expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sim!!!' }));
 
     const plate = screen.getByTestId('projeto-aprovado-plate');
     expect(plate).toBeInTheDocument();
-    expect(screen.getByText('VIAGGIO APPROVATO')).toBeInTheDocument();
+    expect(screen.getByText('APROVADO!')).toBeInTheDocument();
     expect(screen.getByText('Bruno')).toBeInTheDocument();
     expect(screen.getByText('— Bruno')).toBeInTheDocument();
-    expect(screen.getByText('19 a 28 de fevereiro de 2027')).toBeInTheDocument();
+    expect(screen.getByText('18 de fevereiro')).toBeInTheDocument();
     expect(screen.getByText('10 dias')).toBeInTheDocument();
     expect(
       screen.getByText('Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março'),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver o álbum de novo/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);
   });
 
@@ -537,6 +533,16 @@ describe('App integration', () => {
       (el as Element).classList?.contains('js-photo-drop'),
     );
     expect(dropCalls).toHaveLength(0);
+  });
+
+  it('has no chic codex vocabulary in text or aria-labels', async () => {
+    await renderReadyApp();
+    const CHIC_RE =
+      /prancha|codex|códice|tavola\s+[ivx]+\b|viaggio approvato|comanda della famiglia/i;
+    expect(document.body.textContent ?? '').not.toMatch(CHIC_RE);
+    for (const el of document.querySelectorAll('[aria-label]')) {
+      expect(el.getAttribute('aria-label') ?? '').not.toMatch(CHIC_RE);
+    }
   });
 
   it('skips GSAP motion tweens under prefers-reduced-motion while keeping tracking active and reverting on unmount', async () => {

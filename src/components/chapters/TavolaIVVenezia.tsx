@@ -291,28 +291,22 @@ export function TavolaIVVenezia(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_IV.roman} · VENEZIA
-          </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_IV.coordinates}
-          </span>
+          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_IV.navLabel}</span>
+          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_IV.navLabel}</span>
         </header>
 
         {/* Editorial Title + Split Waterline Horizon */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-5 lg:col-span-4">
-            <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-              PRANCHA HIDRÁULICA {CHAPTER_IV.roman}
-            </p>
+            <p className="codex-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
             <h2
               id="tavola-iv-heading"
               className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_IV.italianTitle}
+              {CHAPTER_IV.title}
             </h2>
             <p className="font-serif-italic text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_IV.portugueseTitle} — {CHAPTER_IV.subtitle}
+              {CHAPTER_IV.subtitle}
             </p>
             <hr className="codex-rule" />
             <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
@@ -347,7 +341,7 @@ export function TavolaIVVenezia(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Prancha IV.A · Superfície · Grande Canal</span>
+                <span>Postal IV.A · Superfície · Grande Canal</span>
                 <span>Mármore · Reflexo · Leveza Aparente</span>
               </figcaption>
             </figure>

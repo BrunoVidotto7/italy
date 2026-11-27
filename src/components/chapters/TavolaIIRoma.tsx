@@ -64,7 +64,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'pantheon',
     buttonLabel: 'I. Panteão',
-    captionTitle: 'Prancha II.B · Panteão',
+    captionTitle: 'Postal II.B · Panteão',
     captionDetail: 'Rotunda & Óculo Zenital',
     image: CHAPTER_IMAGES.romaPantheon,
     imageAlt:
@@ -75,7 +75,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'trevi',
     buttonLabel: 'II. Fontana di Trevi',
-    captionTitle: 'Prancha II.C · Fontana di Trevi',
+    captionTitle: 'Postal II.C · Fontana di Trevi',
     captionDetail: 'Travertino Barroco & Água',
     image: CHAPTER_IMAGES.romaTrevi,
     imageAlt:
@@ -86,7 +86,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'trastevere',
     buttonLabel: 'III. Trastevere',
-    captionTitle: 'Prancha II.D · Trastevere',
+    captionTitle: 'Postal II.D · Trastevere',
     captionDetail: 'Sampietrini & Luz Ocre',
     image: CHAPTER_IMAGES.romaTrastevere,
     imageAlt:
@@ -97,7 +97,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'maggiore',
     buttonLabel: 'IV. Santa Maria Maggiore',
-    captionTitle: 'Prancha II.E · Santa Maria Maggiore',
+    captionTitle: 'Postal II.E · Santa Maria Maggiore',
     captionDetail: 'Mosaicos Dourados',
     image: CHAPTER_IMAGES.romaMaggiore,
     imageAlt: 'Fachada e campanário da Basílica de Santa Maria Maggiore em Roma ao entardecer',
@@ -107,7 +107,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'laterano',
     buttonLabel: 'V. São João de Latrão',
-    captionTitle: 'Prancha II.F · São João de Latrão',
+    captionTitle: 'Postal II.F · São João de Latrão',
     captionDetail: 'A Mãe das Igrejas',
     image: CHAPTER_IMAGES.romaLaterano,
     imageAlt: 'Fachada branca da Basílica de São João de Latrão com estátuas no topo',
@@ -117,7 +117,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'santaMariaTrastevere',
     buttonLabel: 'VI. Santa Maria in Trastevere',
-    captionTitle: 'Prancha II.G · Sta. Maria in Trastevere',
+    captionTitle: 'Postal II.G · Sta. Maria in Trastevere',
     captionDetail: 'Mosaico da Fachada',
     image: CHAPTER_IMAGES.romaSantaMariaTrastevere,
     imageAlt: 'Fachada da igreja de Santa Maria in Trastevere com mosaicos dourados ao entardecer',
@@ -359,12 +359,8 @@ export function TavolaIIRoma(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">
-            TAVOLA {CHAPTER_II.roman} · ROMA
-          </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_II.coordinates}
-          </span>
+          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_II.navLabel}</span>
+          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_II.navLabel}</span>
         </header>
 
         {/* Full-bleed monumental photography + editorial title strip */}
@@ -389,17 +385,15 @@ export function TavolaIIRoma(): JSX.Element {
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <p className="codex-eyebrow text-[var(--color-ink-muted)]">
-              PRANCHA ARQUITETÔNICA {CHAPTER_II.roman}
-            </p>
+            <p className="codex-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
             <h2
               id="tavola-ii-heading"
               className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
-              {CHAPTER_II.italianTitle}
+              {CHAPTER_II.title}
             </h2>
             <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_II.portugueseTitle} — {CHAPTER_II.subtitle}
+              {CHAPTER_II.subtitle}
             </p>
             <hr className="codex-rule" />
             <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">

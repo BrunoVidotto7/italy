@@ -43,7 +43,7 @@ describe('Preloader', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders the Da Vinci compass SVG, tabular 00-100 readout, and status labels', async () => {
+  it('renders the album paper preloader with its label and progress', async () => {
     vi.useFakeTimers();
     stubMatchMedia(false);
 
@@ -77,13 +77,10 @@ describe('Preloader', () => {
       />,
     );
 
-    expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
+    expect(screen.getByText('Arrumando as malas…')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
     expect(screen.getByTestId('preloader-percent')).toHaveTextContent('00');
     expect(screen.getByText('PREPARANDO AS MALAS')).toBeInTheDocument();
-
-    const progressArc = screen.getByTestId('preloader-compass-arc');
-    const initialOffset = Number(progressArc.getAttribute('stroke-dashoffset'));
-    expect(initialOffset).toBeGreaterThan(0);
 
     // Flush microtasks for the first image and document.fonts.ready
     await act(async () => {
@@ -92,8 +89,6 @@ describe('Preloader', () => {
     });
 
     expect(screen.getByText('ESQUENTANDO O FORNO')).toBeInTheDocument();
-    const midOffset = Number(progressArc.getAttribute('stroke-dashoffset'));
-    expect(midOffset).toBeLessThan(initialOffset);
 
     await act(async () => {
       resolveSecond();
@@ -103,7 +98,6 @@ describe('Preloader', () => {
 
     expect(screen.getByTestId('preloader-percent')).toHaveTextContent('100');
     expect(screen.getByText('ANDIAMO!')).toBeInTheDocument();
-    expect(Number(progressArc.getAttribute('stroke-dashoffset'))).toBeCloseTo(0, 2);
     expect(onReady).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -119,7 +113,7 @@ describe('Preloader', () => {
       failed: 0,
       timedOut: false,
     });
-    expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('exits immediately without waiting for curtain transition when prefers-reduced-motion is reduce', async () => {
@@ -141,7 +135,7 @@ describe('Preloader', () => {
     });
 
     expect(onReady).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('preloader-compass')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('completes via safety timeout, logs a single warning, and calls onReady if an asset stalls', async () => {

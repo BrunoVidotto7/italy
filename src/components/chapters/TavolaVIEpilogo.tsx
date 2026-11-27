@@ -31,6 +31,12 @@ interface ArenaGeometry {
   currentPos: Point;
 }
 
+const PASS_ROWS = PERSONAL_CONFIG.boardingPass.rows;
+const PASS_FLIGHTS = 'Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março';
+const PASS_STATUS = 'VIAGEM CONFIRMADA';
+const PASS_QUOTE = 'Da Praça São Pedro ao gelato, o melhor da viagem é ir junto.';
+const PASS_EYEBROW = 'A parte que não cabe no álbum';
+const PASS_PARAGRAPHS = ['A gente guardou uma surpresa pra vocês no fim do álbum.'];
 const CHAPTER_VI = CHAPTERS[5];
 const DEFAULT_ARENA_WIDTH = 360;
 const DEFAULT_ARENA_HEIGHT = 240;
@@ -152,24 +158,24 @@ function getDodgeFootnote(dodgeCount: number): string | null {
   if (dodgeCount <= 0) {
     return null;
   }
-  const index = (dodgeCount - 1) % PERSONAL_CONFIG.dodgeFootnotes.length;
-  return PERSONAL_CONFIG.dodgeFootnotes[index];
+  const index = (dodgeCount - 1) % PERSONAL_CONFIG.dodgeQuips.length;
+  return PERSONAL_CONFIG.dodgeQuips[index];
 }
 
 function ActRevealIntro(): JSX.Element {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-      <p className="codex-eyebrow text-[var(--color-ochre)]">{PERSONAL_CONFIG.revealEyebrow}</p>
+      <p className="codex-eyebrow text-[var(--color-ochre)]">{PASS_EYEBROW}</p>
 
       <h2
         id="tavola-viii-heading"
         className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.98] tracking-[-0.01em] text-[var(--color-ceremony-text)]"
       >
-        {PERSONAL_CONFIG.greeting}
+        {PERSONAL_CONFIG.namesLine}
       </h2>
 
       <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.25rem,2.15vw,1.6rem)] leading-[1.58] text-[var(--color-ceremony-text)]">
-        {PERSONAL_CONFIG.revealParagraphs.map((paragraph) => (
+        {PASS_PARAGRAPHS.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
@@ -280,7 +286,7 @@ function ActInviteArena({
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
       <p className="font-serif-italic text-[clamp(1.6rem,3.4vw,2.45rem)] leading-[1.2] text-[var(--color-ceremony-text)]">
-        {PERSONAL_CONFIG.inviteQuestion}
+        {PERSONAL_CONFIG.question}
       </p>
 
       <div
@@ -320,7 +326,7 @@ function ActInviteArena({
           }}
           className="btn-framed-ochre absolute z-10 min-w-[106px]"
         >
-          Sim
+          {PERSONAL_CONFIG.simLabel}
         </button>
 
         <button
@@ -334,7 +340,7 @@ function ActInviteArena({
           style={naoStyle}
           className="absolute z-10 inline-flex min-w-[106px] touch-none items-center justify-center rounded-[2px] border border-[var(--color-parchment)]/80 bg-transparent px-7 py-3.5 font-sans text-[0.8125rem] leading-none font-medium tracking-[0.08em] uppercase text-[var(--color-ceremony-text)] transition-[left,top,border-color,color] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--color-ochre)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ochre)] cursor-pointer"
         >
-          Não
+          {PERSONAL_CONFIG.naoLabel}
         </button>
       </div>
 
@@ -356,16 +362,16 @@ interface PlateField {
 
 function buildApprovalFields(): readonly PlateField[] {
   return [
-    { label: 'Datas', value: PERSONAL_CONFIG.dateRange },
+    { label: 'Datas', value: PASS_ROWS[1].value },
     { label: 'Duração', value: `${PERSONAL_CONFIG.totalDays} dias` },
-    { label: 'Voos', value: PERSONAL_CONFIG.flights },
+    { label: 'Voos', value: PASS_FLIGHTS },
     {
       label: 'Viajantes',
       value: `${PERSONAL_CONFIG.travellers.slice(0, -1).join(', ')} e ${PERSONAL_CONFIG.travellers[PERSONAL_CONFIG.travellers.length - 1]}`,
     },
     { label: 'Assinatura', value: PERSONAL_CONFIG.senderName },
-    { label: 'Fase I', value: PERSONAL_CONFIG.phases[0].label },
-    { label: 'Fase II', value: PERSONAL_CONFIG.phases[1].label },
+    { label: 'Fase I', value: PASS_ROWS[2].label + ' · ' + PASS_ROWS[2].value },
+    { label: 'Fase II', value: PASS_ROWS[3].label + ' · ' + PASS_ROWS[3].value },
   ];
 }
 
@@ -380,7 +386,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
 
       <article
         data-testid="projeto-aprovado-plate"
-        aria-label="Prancha final Projeto Aprovado"
+        aria-label="Postal final Projeto Aprovado"
         className="relative z-10 w-full max-w-3xl border border-[var(--color-ink)] bg-[var(--color-parchment)] p-2.5 text-[var(--color-ink)] sm:p-3.5"
       >
         <div className="flex flex-col gap-7 border border-[var(--color-ink)]/75 px-5 py-8 sm:px-10 sm:py-11">
@@ -388,18 +394,18 @@ function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
             <div className="flex flex-col gap-1.5">
               <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                PRANCHA FINAL · QUADRO TÉCNICO
+                POSTAL FINAL · QUADRO TÉCNICO
               </span>
               <h2
                 id="tavola-viii-heading"
                 className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
               >
-                {PERSONAL_CONFIG.projectTitle}
+                {PERSONAL_CONFIG.boardingPass.title}
               </h2>
             </div>
 
             <div className="inline-flex items-center border-2 border-[var(--color-sienna)] px-3.5 py-2 font-sans text-xs font-medium tracking-[0.14em] uppercase text-[var(--color-sienna)]">
-              {PERSONAL_CONFIG.approvalStampLabel}
+              {PERSONAL_CONFIG.stampLabel}
             </div>
           </div>
 
@@ -419,7 +425,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
             <div className="flex flex-col gap-1 border-b border-[var(--color-rule-soft)] pb-2.5 sm:col-span-2">
               <dt className="codex-eyebrow text-[var(--color-ink-muted)]">Status</dt>
               <dd className="font-sans text-sm font-medium text-[var(--color-sienna)]">
-                {PERSONAL_CONFIG.approvalStatus}
+                {PASS_STATUS}
               </dd>
             </div>
           </dl>
@@ -427,7 +433,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
           {/* Personal handwritten closing note & signature */}
           <blockquote className="flex flex-col gap-3 text-center sm:px-4">
             <p className="font-signature text-[clamp(1.15rem,2.1vw,1.45rem)] leading-[1.6] text-[var(--color-ink)]">
-              {PERSONAL_CONFIG.closingQuote}
+              {PASS_QUOTE}
             </p>
             <footer className="font-signature text-lg text-[var(--color-sienna)]">
               — {PERSONAL_CONFIG.senderName}
@@ -436,7 +442,7 @@ function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
 
           <div className="flex justify-center pt-2">
             <button type="button" onClick={onReplay} className="btn-framed">
-              Rever o Caderno
+              {PERSONAL_CONFIG.replayLabel}
             </button>
           </div>
         </div>
@@ -491,11 +497,9 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-ochre)]">
-            TAVOLA {CHAPTER_VI.roman} · {CHAPTER_VI.italianTitle}
-          </span>
+          <span className="codex-eyebrow text-[var(--color-ochre)]">{CHAPTER_VI.navLabel}</span>
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
-            {CHAPTER_VI.coordinates}
+            {CHAPTER_VI.navLabel}
           </span>
         </header>
 
@@ -518,10 +522,10 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule-reverse)] pt-4">
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
-            CODEX · ITALIA — PRANCHA {CHAPTER_VI.roman}
+            Nossa viagem pra Itália
           </span>
           <span className="codex-eyebrow text-[var(--color-ochre)]">
-            {PERSONAL_CONFIG.dateRange} · {PERSONAL_CONFIG.totalDays} DIAS
+            {PASS_ROWS[1].value} · {PERSONAL_CONFIG.totalDays} DIAS
           </span>
         </footer>
       </div>

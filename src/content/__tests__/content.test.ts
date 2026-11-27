@@ -4,9 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { ALL_PRELOAD_IMAGES, CHAPTERS } from '../chapters';
 
 describe('content configuration and local image manifest', () => {
-  it('defines all 6 chapters in Roman order with a spoiler-safe VI label', () => {
+  it('defines the 6 chapters with album titles and nav labels', () => {
     expect(CHAPTERS).toHaveLength(6);
-    expect(CHAPTERS.map((c) => c.roman)).toEqual(['I', 'II', 'III', 'IV', 'V', 'VI']);
     expect(CHAPTERS.map((c) => c.slug)).toEqual([
       'fede',
       'roma',
@@ -15,14 +14,13 @@ describe('content configuration and local image manifest', () => {
       'tavola',
       'epilogo',
     ]);
-    expect(CHAPTERS[5].navLabel).toBe('VI · Epílogo');
-    expect(CHAPTERS.map((c) => c.navLabel)).toEqual([
-      'I · Benvenuti',
-      'II · Roma',
-      'III · Vaticano',
-      'IV · Venezia',
-      'V · La Tavola',
-      'VI · Epílogo',
+    expect(CHAPTERS.map((c) => [c.title, c.navLabel])).toEqual([
+      ['Nossa viagem pra Itália!', 'Início'],
+      ['Roma', 'Roma'],
+      ['Vaticano', 'Vaticano'],
+      ['Veneza', 'Veneza'],
+      ['Hora de comer!', 'Hora de comer!'],
+      ['A surpresa', 'A surpresa'],
     ]);
   });
 
@@ -99,21 +97,49 @@ describe('personal reveal config (family edition)', () => {
   it('carries the verbatim family trip data and no forbidden words', async () => {
     const { PERSONAL_CONFIG } = await import('../personal');
     expect(PERSONAL_CONFIG.travellers).toEqual(['Regina', 'Carmen', 'Brenda', 'Mario']);
-    expect(PERSONAL_CONFIG.greeting).toBe('Regina, Carmen, Brenda e Mario,');
+    expect(PERSONAL_CONFIG.namesLine).toBe('Regina, Carmen, Brenda e Mario…');
+    expect(PERSONAL_CONFIG.question).toBe('vocês topam conhecer a Itália com a gente?');
+    expect(PERSONAL_CONFIG.questionHighlight).toBe('Itália');
+    expect(PERSONAL_CONFIG.simLabel).toBe('Sim!!!');
+    expect(PERSONAL_CONFIG.naoLabel).toBe('não…');
+    expect(PERSONAL_CONFIG.simHint).toBe('↑ toca aqui, vai!');
+    expect(PERSONAL_CONFIG.dodgeQuips).toEqual([
+      'Ei, volta aqui!',
+      'Tem carbonara, hein…',
+      'A Nonna vai ficar triste',
+      'Não vale fugir!',
+      'Pensa no gelato…',
+      'Esse botão tá quebrado',
+    ]);
+    expect(PERSONAL_CONFIG.stampLabel).toBe('APROVADO!');
     expect(PERSONAL_CONFIG.senderName).toBe('Bruno');
-    expect(PERSONAL_CONFIG.dateRange).toBe('19 a 28 de fevereiro de 2027');
-    expect(PERSONAL_CONFIG.flights).toBe(
-      'Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março',
-    );
     expect(PERSONAL_CONFIG.totalDays).toBe(10);
-    expect(PERSONAL_CONFIG.phases[0].label).toBe('Roma & Vaticano · 7 dias (19–25 fev)');
-    expect(PERSONAL_CONFIG.phases[1].label).toBe('Veneza · 3 dias (26–28 fev)');
-    expect(PERSONAL_CONFIG.inviteQuestion).toBe('Vocês topam conhecer a Itália com a gente?');
-    expect(PERSONAL_CONFIG.dodgeFootnotes.length).toBeGreaterThanOrEqual(6);
-    expect(PERSONAL_CONFIG.approvalStampLabel).toBe('VIAGGIO APPROVATO');
-    expect(PERSONAL_CONFIG.projectTitle).toBe('ITALIA IN FAMIGLIA · 10 GIORNI');
+    expect(PERSONAL_CONFIG.boardingPass.route).toBe('GRU → FCO');
+    expect(PERSONAL_CONFIG.boardingPass.tagline).toBe('10 dias de Itália!');
+    expect(PERSONAL_CONFIG.boardingPass.title).toBe('Cartão de embarque da família');
+    expect(PERSONAL_CONFIG.boardingPass.rows).toEqual([
+      { label: 'Quem vai', value: 'Regina, Carmen, Brenda e Mario' },
+      { label: 'Ida', value: '18 de fevereiro' },
+      { label: 'Roma + Vaticano', value: '19 a 25 de fevereiro' },
+      { label: 'Veneza', value: '26 a 28 de fevereiro' },
+      { label: 'Volta', value: '1º de março, em casa' },
+    ]);
+    expect(PERSONAL_CONFIG.boardingPass.footer).toBe('Arrumem as malas!');
+    expect(PERSONAL_CONFIG.replayLabel).toBe('Ver o álbum de novo');
     expect(JSON.stringify(PERSONAL_CONFIG)).not.toMatch(
       /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sicília|sicilia|leonardo|da vinci|vitruv/i,
     );
+  });
+});
+
+describe('prayers', () => {
+  it('are Portuguese-only with the four family lines', async () => {
+    const { PRAYERS } = await import('../prayers');
+    expect(PRAYERS).toEqual([
+      { id: 'pater', text: 'Pai nosso, que estais nos céus…', source: 'Oração do Senhor' },
+      { id: 'ave', text: 'Ave Maria, cheia de graça…', source: 'Ave-Maria' },
+      { id: 'pace', text: 'Paz e bem!', source: 'São Francisco de Assis' },
+      { id: 'paura', text: 'Não tenham medo!', source: 'São João Paulo II' },
+    ]);
   });
 });

@@ -10,7 +10,7 @@ describe('Tavola III (Vaticano)', () => {
     const { container } = render(<TavolaIIIVaticano />);
     const section = container.querySelector('#vaticano');
     expect(section).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: CHAPTERS[2].italianTitle })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: CHAPTERS[2].title })).toBeInTheDocument();
     expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento|napoli/i);
     expect(screen.getByTestId('vaticano-ledger')).toBeInTheDocument();
 

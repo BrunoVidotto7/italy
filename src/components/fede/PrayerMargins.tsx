@@ -23,7 +23,7 @@ export function PrayerMargins(): JSX.Element {
             onClick={() => setOpen((cur) => (cur === prayer.id ? null : prayer.id))}
             className="group pointer-events-auto relative z-20 min-h-[44px] w-full text-left font-signature text-[clamp(1.05rem,1.6vw,1.5rem)] leading-[1.2] text-[var(--color-ink-muted)]"
           >
-            <span lang={prayer.language}>{prayer.original}</span>
+            <span>{prayer.text}</span>
           </button>
           <span
             id={`prayer-pt-${prayer.id}`}
@@ -35,7 +35,7 @@ export function PrayerMargins(): JSX.Element {
                 : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
             }`}
           >
-            {prayer.pt} — {prayer.source}
+            {prayer.source}
           </span>
         </div>
       ))}
@@ -57,7 +57,7 @@ export function PrayerMarginsMobile(): JSX.Element {
             onClick={() => setOpen((cur) => (cur === prayer.id ? null : prayer.id))}
             className="min-h-[44px] font-signature text-lg text-[var(--color-ink-muted)]"
           >
-            <span lang={prayer.language}>{prayer.original}</span>
+            <span>{prayer.text}</span>
           </button>
           <span
             id={`prayer-pt-m-${prayer.id}`}
@@ -66,7 +66,7 @@ export function PrayerMarginsMobile(): JSX.Element {
               open === prayer.id ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {open === prayer.id ? `${prayer.pt} — ${prayer.source}` : ''}
+            {open === prayer.id ? prayer.source : ''}
           </span>
         </div>
       ))}

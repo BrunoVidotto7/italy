@@ -7,7 +7,7 @@ describe('CodexChrome', () => {
     cleanup();
   });
 
-  it('renders CODEX · ITALIA, passive TAVOLA II / VI, and no skip button', () => {
+  it('renders the album title, navigation and progress labels', () => {
     const onNavigate = vi.fn();
 
     render(
@@ -15,14 +15,12 @@ describe('CodexChrome', () => {
         activeChapter={2}
         scrollProgress={0.25}
         epilogueUnlocked={false}
-        darkTheme={false}
         onNavigate={onNavigate}
       />,
     );
 
     const header = screen.getByRole('banner');
-    expect(header).toHaveTextContent('CODEX · ITALIA');
-    expect(header).toHaveTextContent('TAVOLA II / VI');
+    expect(header).toHaveTextContent('Nossa viagem pra Itália');
 
     expect(screen.queryByRole('button', { name: /pular|skip/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /pular|skip/i })).not.toBeInTheDocument();
@@ -31,7 +29,7 @@ describe('CodexChrome', () => {
     expect(progressBar).toHaveStyle({ width: '25%' });
   });
 
-  it('disables dot VI with a La Tavola hint when epilogueUnlocked is false and navigates for I-V', () => {
+  it('disables the surprise dot with a hint when epilogueUnlocked is false and navigates the rest', () => {
     const onNavigate = vi.fn();
 
     render(
@@ -39,25 +37,24 @@ describe('CodexChrome', () => {
         activeChapter={2}
         scrollProgress={0.3}
         epilogueUnlocked={false}
-        darkTheme={false}
         onNavigate={onNavigate}
       />,
     );
 
-    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeDisabled();
-    expect(epilogueDot).toHaveAttribute('title', 'Continue até La Tavola para revelar o Epílogo');
+    expect(epilogueDot).toHaveAttribute('title', 'Continue até Hora de comer! para ver a surpresa');
     fireEvent.click(epilogueDot);
     expect(onNavigate).not.toHaveBeenCalled();
 
-    const vaticanoDot = screen.getByRole('button', { name: 'III · Vaticano' });
+    const vaticanoDot = screen.getByRole('button', { name: 'Vaticano' });
     expect(vaticanoDot).toBeEnabled();
     fireEvent.click(vaticanoDot);
     expect(onNavigate).toHaveBeenCalledTimes(1);
     expect(onNavigate).toHaveBeenCalledWith(3);
   });
 
-  it('enables dot VI and calls onNavigate(6) when epilogueUnlocked is true', () => {
+  it('enables the surprise dot and calls onNavigate(6) when epilogueUnlocked is true', () => {
     const onNavigate = vi.fn();
 
     render(
@@ -65,16 +62,14 @@ describe('CodexChrome', () => {
         activeChapter={6}
         scrollProgress={1}
         epilogueUnlocked={true}
-        darkTheme={true}
         onNavigate={onNavigate}
       />,
     );
 
     const header = screen.getByRole('banner');
-    expect(header).toHaveTextContent('TAVOLA VI / VI');
-    expect(header).toHaveAttribute('data-theme', 'dark');
+    expect(header).toHaveTextContent('Nossa viagem pra Itália');
 
-    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeEnabled();
     expect(epilogueDot).toHaveAttribute('aria-current', 'step');
 
