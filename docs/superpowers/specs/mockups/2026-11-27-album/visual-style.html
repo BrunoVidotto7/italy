@@ -1,0 +1,94 @@
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  .v { border-radius: 14px; overflow: hidden; height: 520px; position: relative; }
+  .v img { display:block; object-fit: cover; }
+  /* A — álbum de fotos */
+  .a { background: #f4ecdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5H40M39.5 0V40' stroke='%23e3d6bd' /%3E%3C/svg%3E"); padding: 26px; font-family: 'Nunito', sans-serif; color:#3b2f22; }
+  .a h1 { font-family: 'Caveat', cursive; font-size: 54px; margin: 0; line-height: 1; color:#b23a26; }
+  .a p { font-size: 17px; margin: 6px 0 16px; }
+  .a .pol { background:#fff; padding:10px 10px 34px; box-shadow: 0 6px 16px rgba(0,0,0,.18); position:absolute; }
+  .a .pol span { font-family:'Caveat',cursive; font-size:24px; position:absolute; bottom:4px; left:0; right:0; text-align:center; }
+  .a .tape { position:absolute; top:-12px; left:50%; width:80px; height:24px; margin-left:-40px; background:rgba(255,230,140,.75); transform:rotate(-4deg); }
+  .a .btn { font-family:'Caveat',cursive; font-size:28px; background:#b23a26; color:#fff; border-radius:30px; padding:4px 22px; display:inline-block; }
+  /* B — colorido de cantina */
+  .b { background:#fff7e6; font-family:'Nunito',sans-serif; color:#2b2b2b; }
+  .b .top { background: repeating-conic-gradient(#d93a2b 0 25%, #fff 0 50%) 0 0/36px 36px; height: 22px; }
+  .b .in { padding: 22px 26px; }
+  .b h1 { font-family:'Baloo 2', sans-serif; font-weight:800; font-size:52px; line-height:1; margin:0; color:#d93a2b; }
+  .b h1 em { font-style:normal; color:#1f8a4c; }
+  .b p { font-size:18px; margin:8px 0 14px; }
+  .b .row { display:flex; gap:12px; }
+  .b .card { background:#fff; border-radius:18px; box-shadow:0 4px 0 #f2c94c; overflow:hidden; flex:1; border:3px solid #f2c94c; }
+  .b .card b { display:block; font-family:'Baloo 2'; font-size:22px; padding:6px 10px 0; }
+  .b .card small { display:block; padding:0 10px 10px; font-size:14px; }
+  .b .btn { font-family:'Baloo 2'; font-weight:800; font-size:22px; background:#1f8a4c; color:#fff; border-radius:999px; padding:10px 26px; display:inline-block; margin-top:14px; box-shadow:0 4px 0 #136034; }
+  /* C — grupo da família */
+  .c { background:#efe7dd; font-family:'Nunito',sans-serif; color:#222; padding: 0; }
+  .c .bar { background:#1f7a62; color:#fff; padding:12px 18px; font-weight:800; font-size:17px; }
+  .c .bar small { display:block; font-weight:400; font-size:12px; opacity:.85; }
+  .c .chat { padding: 16px; display:flex; flex-direction:column; gap:10px; }
+  .c .msg { background:#fff; border-radius:12px; padding:8px 12px; max-width:78%; font-size:16px; box-shadow:0 1px 1px rgba(0,0,0,.12); }
+  .c .me { background:#d9fdd3; align-self:flex-end; }
+  .c .who { font-weight:800; font-size:13px; color:#c0392b; }
+  .c .msg img { border-radius:8px; width:100%; height:130px; margin:4px 0; }
+</style>
+
+<h2>Qual desses jeitos combina mais com a sua família?</h2>
+<p class="subtitle">Os três são simples e alegres, cada um de um jeito. O conteúdo continua o mesmo: Roma, Vaticano, Veneza, comida e a surpresa no fim. Clique no que mais gostar; se quiser misturar dois, me diga no terminal.</p>
+
+<div class="cards">
+  <div class="card" data-choice="album" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="v a">
+        <h1>Nossa viagem pra Itália!</h1>
+        <p>Igreja, macarrão e muita foto. Bora?</p>
+        <div class="pol" style="left:26px; top:150px; transform:rotate(-5deg)"><div class="tape"></div><img src="/files/roma-trevi.webp" width="190" height="150"><span>Fontana di Trevi</span></div>
+        <div class="pol" style="left:200px; top:210px; transform:rotate(4deg)"><div class="tape"></div><img src="/files/tavola-carbonara.webp" width="170" height="140"><span>carbonara 😋</span></div>
+        <div class="pol" style="left:60px; top:340px; transform:rotate(2deg)"><div class="tape"></div><img src="/files/vaticano-piazza.webp" width="170" height="110"><span>Vaticano</span></div>
+        <div style="position:absolute; right:26px; bottom:24px"><span class="btn">Ver a viagem →</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Álbum de fotos</h3>
+      <p>Parece um álbum montado em casa: fotos com fita adesiva, letra de caneta, papel quadriculado. Bem carinhoso.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="cantina" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="v b">
+        <div class="top"></div>
+        <div class="in">
+          <h1>Partiu <em>Itália!</em></h1>
+          <p>10 dias de passeio, missa no Vaticano e muita comida boa.</p>
+          <div class="row">
+            <div class="card"><img src="/files/tavola-pizza.webp" width="100%" height="120" style="width:100%"><b>Pizza</b><small>Lá é fininha e assa em 90 segundos!</small></div>
+            <div class="card"><img src="/files/tavola-gelato.webp" width="100%" height="120" style="width:100%"><b>Gelato</b><small>Um por dia, no mínimo.</small></div>
+          </div>
+          <span class="btn">Começar o passeio</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Colorido de cantina</h3>
+      <p>Cores fortes, toalha xadrez, letras grandes e redondas, botões grandões. Divertido e fácil de ler no celular.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="grupo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="v c">
+        <div class="bar">Família na Itália 🇮🇹<small>Regina, Carmen, Brenda, Mario, Bruno</small></div>
+        <div class="chat">
+          <div class="msg"><div class="who">Bruno</div>Gente, olha onde a gente vai jogar a moedinha 👇<img src="/files/roma-trevi.webp"></div>
+          <div class="msg me">Que lindo!!! É em Roma?</div>
+          <div class="msg"><div class="who">Bruno</div>É sim! E depois tem isso aqui de almoço 😍<img src="/files/tavola-carbonara.webp"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Conversa no grupo da família</h3>
+      <p>A viagem contada como mensagens no grupo, com fotos e comentários. Muito familiar, mas foge mais do site atual.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+ .pg{background:#f4ecdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5H40M39.5 0V40' stroke='%23e3d6bd' /%3E%3C/svg%3E");font-family:Nunito,sans-serif;color:#3b2f22;border-radius:14px;max-width:760px;margin:0 auto;padding:10px 0}
+ .sec{padding:34px 34px 40px;position:relative;border-bottom:2px dashed #d6c6a6}
+ .sec:last-child{border:0}
+ .hand{font-family:Caveat,cursive}
+ h1.hand{font-size:64px;color:#b23a26;margin:0;line-height:1}
+ h2.hand{font-size:46px;color:#b23a26;margin:0 0 4px;line-height:1}
+ .lead{font-size:18px;max-width:520px;margin:8px 0 18px}
+ .pol{background:#fff;padding:10px 10px 38px;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative;display:inline-block}
+ .pol img{display:block;object-fit:cover}
+ .pol span{font-family:Caveat,cursive;font-size:24px;position:absolute;bottom:5px;left:0;right:0;text-align:center}
+ .tape{position:absolute;top:-12px;left:50%;width:80px;height:24px;margin-left:-40px;background:rgba(255,230,140,.8);transform:rotate(-4deg)}
+ .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+ .note{background:#fff8b8;padding:12px 16px;font-family:Caveat,cursive;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.12);transform:rotate(2deg);max-width:230px}
+ .btn{font-family:Caveat,cursive;font-size:30px;background:#b23a26;color:#fff;border-radius:30px;padding:4px 24px;display:inline-block}
+ .btn.no{background:#fff;color:#3b2f22;border:2px solid #3b2f22}
+ .tag{font-size:13px;font-weight:800;letter-spacing:.5px;color:#6b8f3a;text-transform:uppercase}
+ .stamp{position:absolute;right:40px;top:40px;border:4px solid #b23a26;color:#b23a26;font-family:Caveat,cursive;font-size:30px;padding:2px 14px;transform:rotate(10deg);border-radius:8px}
+ .list{font-family:Caveat,cursive;font-size:26px;line-height:1.35;margin:0;padding-left:22px}
+</style>
+<h2>Como o site inteiro ficaria no estilo Álbum</h2>
+<p class="subtitle">São quatro pedaços do site, de cima para baixo: a abertura, Roma, a comida e o final. Os textos estão em português simples, do jeito que a gente fala.</p>
+<div class="pg">
+ <div class="sec">
+  <div class="tag">Fevereiro de 2027</div>
+  <h1 class="hand">Nossa viagem pra Itália!</h1>
+  <p class="lead">A primeira vez da família na Europa. Vamos ver o Papa de pertinho, comer muito macarrão e tirar foto de tudo.</p>
+  <div class="row">
+   <div class="pol" style="transform:rotate(-4deg)"><div class="tape"></div><img src="/files/vaticano-piazza.webp" width="300" height="200"><span>Praça São Pedro</span></div>
+   <div class="note">"Não tenham medo!"<br><small style="font-size:18px">São João Paulo II</small></div>
+  </div>
+ </div>
+ <div class="sec">
+  <h2 class="hand">Roma</h2>
+  <p class="lead">A cidade das igrejas, das fontes e das ruinhas de pedra. Tem igreja em cada esquina!</p>
+  <div class="row">
+   <div class="pol" style="transform:rotate(3deg)"><div class="tape"></div><img src="/files/roma-colosseum.webp" width="200" height="150"><span>Coliseu</span></div>
+   <div class="pol" style="transform:rotate(-3deg)"><div class="tape"></div><img src="/files/roma-trevi.webp" width="200" height="150"><span>Fonte de Trevi</span></div>
+   <div class="pol" style="transform:rotate(2deg)"><div class="tape"></div><img src="/files/roma-pantheon.webp" width="170" height="150"><span>Panteão</span></div>
+  </div>
+  <p style="margin-top:18px"><span class="btn">Jogar a moedinha</span></p>
+ </div>
+ <div class="sec">
+  <h2 class="hand">Hora de comer!</h2>
+  <p class="lead">Lá, macarrão é coisa séria. Esses aqui a gente não pode deixar de provar:</p>
+  <div class="row">
+   <div class="pol" style="transform:rotate(-2deg)"><div class="tape"></div><img src="/files/tavola-carbonara.webp" width="160" height="130"><span>Carbonara</span></div>
+   <div class="pol" style="transform:rotate(3deg)"><div class="tape"></div><img src="/files/tavola-lasagna.webp" width="160" height="130"><span>Lasanha</span></div>
+   <div class="pol" style="transform:rotate(-3deg)"><div class="tape"></div><img src="/files/tavola-tiramisu.webp" width="160" height="130"><span>Tiramisù</span></div>
+  </div>
+ </div>
+ <div class="sec">
+  <div class="stamp">APROVADO!</div>
+  <h2 class="hand">Regina, Carmen, Brenda e Mario…</h2>
+  <p class="lead">Vocês topam conhecer a Itália com a gente?</p>
+  <ul class="list"><li>Sai de São Paulo: 18 de fevereiro</li><li>Roma e Vaticano: 19 a 25</li><li>Veneza: 26 a 28</li><li>Volta pra casa: 1º de março</li></ul>
+  <p style="margin-top:18px"><span class="btn">Sim!!!</span> &nbsp; <span class="btn no">Não</span></p>
+ </div>
+</div>
