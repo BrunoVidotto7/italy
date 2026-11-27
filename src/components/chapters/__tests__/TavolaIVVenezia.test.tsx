@@ -1,7 +1,21 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TavolaIVVenezia } from '../TavolaIVVenezia';
+
+function stubReducedMotion(reduced: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)' ? reduced : false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  );
+}
 
 const VENEZIA = CHAPTERS[3];
 
@@ -28,12 +42,14 @@ describe('TavolaIVVenezia', () => {
     const sanMarcoImg = screen.getByRole('img', { name: /Palazzo Ducale/i });
     const rialtoImg = screen.getByRole('img', { name: /Ponte di Rialto/i });
     const calliImg = screen.getByRole('img', { name: /Canal silencioso/i });
+    const mosaiciImg = screen.getByRole('img', { name: /mosaicos bizantinos/i });
 
     expect(sanMarcoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaSanMarco);
     expect(rialtoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaRialto);
     expect(calliImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCalli);
+    expect(mosaiciImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaMosaici);
 
-    for (const img of [sanMarcoImg, rialtoImg, calliImg]) {
+    for (const img of [sanMarcoImg, rialtoImg, calliImg, mosaiciImg]) {
       expect(img).toHaveClass('codex-photo');
     }
 
@@ -73,15 +89,15 @@ describe('TavolaIVVenezia', () => {
     const placeNote = screen.getByTestId('venezia-place-note');
     expect(placeNote).toHaveTextContent(/San Marco/i);
 
-    const rialtoPlaceBtn = screen.getByRole('button', { name: /II\. Ponte di Rialto/i });
+    const rialtoPlaceBtn = screen.getByRole('button', { name: /III\. Ponte di Rialto/i });
     fireEvent.click(rialtoPlaceBtn);
     expect(rialtoPlaceBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(placeNote).toHaveTextContent(/Antonio da Ponte|28,8 metros/i);
+    expect(placeNote).toHaveTextContent(/1591|29 metros/i);
 
-    const calliPlaceBtn = screen.getByRole('button', { name: /III\. Calli & Canais/i });
+    const calliPlaceBtn = screen.getByRole('button', { name: /IV\. Calli & Canais/i });
     fireEvent.click(calliPlaceBtn);
     expect(calliPlaceBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(placeNote).toHaveTextContent(/Dorsoduro/i);
+    expect(placeNote).toHaveTextContent(/labirinto|beco/i);
 
     const rialtoSvg = screen.getByTestId('rialto-svg');
     const thrustBtn = screen.getByRole('button', { name: /Linha de Empuxo · Estacas/i });
@@ -96,5 +112,29 @@ describe('TavolaIVVenezia', () => {
       'true',
     );
     expect(screen.getByTestId('rialto-thrust-note')).toHaveTextContent(/6\.000 estacas/i);
+  });
+
+  it('lets the mosaics place be selected and renders the gondola', () => {
+    render(<TavolaIVVenezia />);
+    const mosaiciBtn = screen.getByRole('button', { name: /II\. Mosaicos de Ouro/i });
+    fireEvent.click(mosaiciBtn);
+    expect(mosaiciBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('venezia-place-note')).toHaveTextContent(/dourado|tesouro/i);
+    expect(screen.getByTestId('gondola')).toBeInTheDocument();
+  });
+
+  it('creates no ScrollTrigger under reduced motion and reverts context on unmount', () => {
+    stubReducedMotion(true);
+    const createSpy = vi.spyOn(ScrollTrigger, 'create');
+    const revertSpy = vi.fn();
+    const contextSpy = vi.spyOn(gsap, 'context').mockReturnValue({
+      revert: revertSpy,
+    } as unknown as gsap.Context);
+    const { unmount } = render(<TavolaIVVenezia />);
+    expect(createSpy).not.toHaveBeenCalled();
+    unmount();
+    expect(revertSpy).toHaveBeenCalled();
+    contextSpy.mockRestore();
+    vi.unstubAllGlobals();
   });
 });

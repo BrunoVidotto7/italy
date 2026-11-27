@@ -1,11 +1,14 @@
-import { type JSX, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { RialtoBridgeElevation } from '../svg/RialtoBridgeElevation';
 import { VeniceFoundation } from '../svg/VeniceFoundation';
+import { prefersReducedMotion } from '../../lib/reducedMotion';
 
-type VeneziaPlaceId = 'san-marco' | 'rialto' | 'calli';
+type VeneziaPlaceId = 'san-marco' | 'rialto' | 'calli' | 'mosaici';
 
 interface VeneziaGalleryPlace {
   readonly id: VeneziaPlaceId;
@@ -30,31 +33,43 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     imageAlt:
       'Fachada do Palazzo Ducale em San Marco com arcadas rendilhadas em pedra da Ístria e mármore rosado',
     coordinates: '45°26′02″N · 12°20′25″E',
-    note: 'San Marco & Palazzo Ducale: desafiando a gravidade clássica, duas loggias abertas e esguias em pedra da Ístria sustentam o grande volume cego de mármore rosado de Verona, como se o edifício flutuasse diante da laguna.',
+    note: 'San Marco & Palazzo Ducale: o palácio que parece flutuar sobre a praça — duas varandas rendilhadas segurando o mármore rosado. A família vai querer a foto na praça com os pombos.',
+  },
+  {
+    id: 'mosaici',
+    buttonLabel: 'II. Mosaicos de Ouro',
+    captionTitle: 'Postal IV.C · Mosaicos de San Marco',
+    captionDetail: '8.000 m² de Ouro',
+    imageSrc: CHAPTER_IMAGES.veneziaMosaici,
+    imageAlt: 'Interior dourado da Basílica de San Marco coberto de mosaicos bizantinos',
+    coordinates: '45°26′04″N · 12°20′23″E',
+    note: 'Mosaicos de San Marco: oito mil metros quadrados de dourado — quando a luz entra, o teto inteiro acende como uma caixa de jóias. A igreja que mais parece um tesouro por dentro.',
   },
   {
     id: 'rialto',
-    buttonLabel: 'II. Ponte di Rialto',
+    buttonLabel: 'III. Ponte di Rialto',
     captionTitle: 'Prancha IV.C · Ponte di Rialto',
     captionDetail: 'Arco Único · 28,8 m',
     imageSrc: CHAPTER_IMAGES.veneziaRialto,
     imageAlt:
       'Arco único em pedra branca da Ponte di Rialto iluminado ao crepúsculo sobre as águas da laguna veneziana',
     coordinates: '45°26′17″N · 12°20′09″E',
-    note: 'Ponte di Rialto: projetada por Antonio da Ponte em 1591 onde todos temiam o colapso, cruza o ponto mais estreito do Grande Canal num único arco abatido de 28,8 metros para permitir a passagem livre das embarcações.',
+    note: 'Ponte di Rialto: um único arco de quase 29 metros que todo mundo jurava que ia cair — desde 1591 só caíram os que apressam o passo para a foto.',
   },
   {
     id: 'calli',
-    buttonLabel: 'III. Calli & Canais',
+    buttonLabel: 'IV. Calli & Canais',
     captionTitle: 'Prancha IV.D · Calli & Canais',
     captionDetail: 'Dorsoduro · Reflexos Calmos',
     imageSrc: CHAPTER_IMAGES.veneziaCalli,
     imageAlt:
       'Canal silencioso em Dorsoduro em Veneza com pequena ponte de pedra branca e fachadas antigas ao entardecer',
     coordinates: '45°25′49″N · 12°19′42″E',
-    note: 'Calli & Canais: quando o mapa se fecha em Dorsoduro, restam apenas pequenas pontes sem balaustrada sobre rios silenciosos, tijolo exposto tocando a maré e o eco abafado dos passos sobre a pedra gasta.',
+    note: 'Calli & Canais: o labirinto gostoso de se perder — pontes sem corrimão, roupa estendida, gato na janela e sempre um beco novo esperando na esquina.',
   },
 ];
+
+const TILTS = ['-1.8deg', '1.3deg', '-1.1deg', '2deg'] as const;
 
 const RIALTO_LEDGER: readonly StudyLedgerRow[] = [
   { label: 'Vão do Arco Único', value: '28,8 m de vão livre · 7,5 m de flecha sobre a água' },
@@ -83,7 +98,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
         </span>
       </div>
 
-      <StudyGallery places={VENEZIA_GALLERY_PLACES} activePlaceId={activePlaceId} />
+      <StudyGallery places={VENEZIA_GALLERY_PLACES} activePlaceId={activePlaceId} tilts={TILTS} />
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
@@ -209,6 +224,60 @@ function VeneziaRialtoStudy(): JSX.Element {
  * pairing the Grand Canal split waterline diagram with San Marco, Rialto Bridge,
  * quiet Dorsoduro canals, and an interactive Rialto thrust-line SVG study.
  */
+
+/** Small gondola crossing the section, scrubbed by scroll. Static under reduced motion. */
+function GondolaDrift(): JSX.Element {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const boatRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const reduced = prefersReducedMotion();
+    const ctx = gsap.context(() => {
+      if (reduced || typeof window.matchMedia !== 'function') {
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo(
+        boatRef.current,
+        { xPercent: -10 },
+        {
+          xPercent: 10,
+          ease: 'none',
+          scrollTrigger: ScrollTrigger.create({
+            trigger: rootRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          }),
+        },
+      );
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={rootRef} aria-hidden="true" className="flex justify-center">
+      <svg
+        ref={boatRef}
+        data-testid="gondola"
+        viewBox="0 0 220 40"
+        className="h-8 w-56 text-[var(--color-ink)]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      >
+        <path d="M10 26 C 40 34, 180 34, 210 20" />
+        <path d="M210 20 C 214 14, 216 8, 214 4" />
+        <path d="M10 26 C 6 22, 5 18, 7 14" />
+        <path d="M60 22 h96" />
+        <path d="M150 10 l6 14" />
+        <path d="M156 10 l26 -8" />
+      </svg>
+    </div>
+  );
+}
+
 export function TavolaIVVenezia(): JSX.Element {
   const [submerged, setSubmerged] = useState(false);
 
@@ -315,6 +384,7 @@ export function TavolaIVVenezia(): JSX.Element {
         </div>
 
         <VeneziaLandmarksGallery />
+        <GondolaDrift />
         <VeneziaRialtoStudy />
       </div>
     </section>
