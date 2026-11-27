@@ -1,4 +1,4 @@
-import type { CSSProperties, JSX } from 'react';
+import type { CSSProperties, JSX, ReactNode } from 'react';
 import type { ResponsiveImage } from '../../content/chapters';
 
 interface PolaroidProps {
@@ -12,6 +12,7 @@ interface PolaroidProps {
   readonly selected?: boolean;
   readonly className?: string;
   readonly dropGroup?: string;
+  readonly children?: ReactNode;
 }
 
 export function Polaroid({
@@ -25,6 +26,7 @@ export function Polaroid({
   selected,
   className = '',
   dropGroup,
+  children,
 }: PolaroidProps): JSX.Element {
   return (
     <figure
@@ -39,6 +41,7 @@ export function Polaroid({
         <span className="font-hand polaroid__caption">{caption}</span>
         {detail ? <span className="polaroid__detail">{detail}</span> : null}
       </figcaption>
+      {children}
     </figure>
   );
 }

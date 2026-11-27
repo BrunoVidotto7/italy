@@ -1,6 +1,7 @@
-import { type CSSProperties, type JSX, useMemo, useState } from 'react';
+import { type JSX, useMemo, useState } from 'react';
 import { CHAPTERS } from '../../content/chapters';
 import { DISHES, type DishCourse } from '../../content/tavola';
+import { Polaroid } from '../album/Polaroid';
 import {
   comandaVerdict,
   isComandaComplete,
@@ -41,39 +42,31 @@ function DishCard({
   onToggle: () => void;
 }): JSX.Element {
   return (
-    <figure
-      data-dish={dish.id}
-      data-selected={selected}
-      className="postcard flex flex-col gap-2 p-3"
-      style={{ '--tilt': tilt } as CSSProperties}
+    <Polaroid
+      image={dish.image}
+      alt={dish.imageAlt}
+      caption={dish.italianName}
+      detail={dish.origin}
+      tilt={Number(tilt.replace('deg', ''))}
+      selected={selected}
+      dropGroup={`tavola-${dish.course}`}
+      className="flex flex-col"
     >
-      <img
-        src={dish.image.src}
-        srcSet={dish.image.srcSet}
-        sizes={dish.image.sizes}
-        alt={dish.imageAlt}
-        className="codex-photo aspect-[4/3] w-full object-cover"
-        loading="lazy"
-      />
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="font-display text-lg text-[var(--color-ink-display)]">{dish.italianName}</h3>
-        <span className="stamp">{dish.origin}</span>
-      </div>
+      <span className="sticker sticker--tomato absolute -top-3 -right-3 max-w-[10rem] rotate-6 font-hand text-xs leading-tight">
+        {dish.fact}
+      </span>
       {selectable && (
         <button
           type="button"
           aria-pressed={selected}
           aria-label={`Quero ${dish.italianName}`}
           onClick={onToggle}
-          className="btn-chip mt-1 min-h-[44px] self-start"
+          className="btn-blob mt-2 self-start"
         >
           Quero este
         </button>
       )}
-      <figcaption className="font-sans text-sm leading-[1.5] text-[var(--color-ink-muted)]">
-        {dish.fact}
-      </figcaption>
-    </figure>
+    </Polaroid>
   );
 }
 
@@ -132,7 +125,7 @@ export function TavolaVTavola(): JSX.Element {
             >
               {COURSE_TITLES[course]}
             </span>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
               {DISHES.filter((d) => d.course === course).map((dish, i) => (
                 <DishCard
                   key={dish.id}
@@ -149,11 +142,11 @@ export function TavolaVTavola(): JSX.Element {
 
         <aside
           data-testid="comanda"
-          className="stamp mx-auto flex w-full max-w-md flex-col gap-3 p-6"
+          className="ruled-paper mx-auto flex w-full max-w-md flex-col gap-3 p-6"
           style={{ transform: 'rotate(-1deg)' }}
         >
           <span className="codex-eyebrow text-[var(--color-sienna)]">O pedido da família</span>
-          <ul className="flex flex-col gap-1 font-signature text-xl text-[var(--color-ink-display)]">
+          <ul className="flex flex-col gap-1 font-hand text-xl text-[var(--color-ink-display)]">
             {(['primo', 'secondo', 'dolce'] as const).map((course) => {
               const id = selection[course];
               const dish = id ? DISHES.find((d) => d.id === id) : undefined;

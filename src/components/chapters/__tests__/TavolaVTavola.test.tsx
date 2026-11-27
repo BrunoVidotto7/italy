@@ -11,10 +11,13 @@ describe('Tavola V (La Tavola)', () => {
     const section = container.querySelector('#tavola');
     expect(section).toBeInTheDocument();
     expect(section?.textContent).not.toMatch(/zamel|isabela|casamento|napoli|palermo|amalfi/i);
+    expect(screen.getByRole('heading', { name: 'Hora de comer!' })).toBeInTheDocument();
+    expect(container.querySelectorAll('figure.polaroid')).toHaveLength(13);
     for (const dish of DISHES) {
       expect(screen.getByText(dish.italianName)).toBeInTheDocument();
       const img = screen.getByAltText(dish.imageAlt);
       expect(img).toBeInTheDocument();
+      expect(img.closest('figure')).toHaveClass('polaroid');
     }
   });
 
@@ -30,5 +33,7 @@ describe('Tavola V (La Tavola)', () => {
     expect(comanda).toHaveTextContent(/Pizza Margherita/);
     expect(comanda).toHaveTextContent(/Tiramisù/);
     expect(comanda).toHaveTextContent('Ottima scelta! A nonna aprova.');
+    expect(comanda).toHaveTextContent('O pedido da família');
+    expect(comanda).not.toHaveTextContent('Comanda della famiglia');
   });
 });
