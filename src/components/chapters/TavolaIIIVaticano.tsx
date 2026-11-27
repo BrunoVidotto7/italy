@@ -28,7 +28,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     imageSrc: CHAPTER_IMAGES.vaticanoPiazza,
     imageAlt: 'Colunata de Bernini abraçando a Praça São Pedro ao entardecer',
     coordinates: '41°54′08″N · 12°27′26″E',
-    note: 'Praça São Pedro: as colunas de Bernini abrem os braços para receber peregrinos do mundo inteiro — daqui a família entra junta, pela porta mais pequena do menor país do mundo.',
+    note: 'Praça São Pedro: as colunas de Bernini abrem os braços para receber peregrinos do mundo inteiro — daqui a família entra junta, pela menor porta do menor país do mundo.',
   },
   {
     id: 'basilica',

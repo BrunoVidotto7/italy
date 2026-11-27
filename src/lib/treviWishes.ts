@@ -4,7 +4,7 @@ export const TREVI_WISHES: readonly string[] = [
   'Que ninguém se perca do grupo na Via del Corso',
   'Fila curta no Vaticano amanhã de manhã',
   'Uma carbonara perfeita para cada um',
-  'Que o avô aguente as escadas da cúpula',
+  'Que todo mundo aguente as escadas da cúpula',
   'Pôr do sol laranja sobre o Tibre',
   'Sobremesa repetida sem julgamentos',
   'Que a gôndola não balance demais',
