@@ -538,6 +538,18 @@ describe('App integration', () => {
     expect(tokens).not.toMatch(/Bodoni|Cormorant|--color-gold|--color-ceremony/);
   });
 
+  it('ships the album animation css from the mockups', () => {
+    const tokens = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8');
+    expect(tokens).toMatch(/\.write-on/);
+    expect(tokens).toMatch(/@keyframes write-on-draw/);
+    expect(tokens).toMatch(/@keyframes bob/);
+    expect(tokens).toMatch(/@keyframes stamp-slam/);
+    expect(tokens).toMatch(/@keyframes fly2/);
+    expect(tokens).toMatch(/@keyframes ring-draw/);
+    expect(tokens).toMatch(/prefers-reduced-motion[^{]*\{[^}]*write-on/);
+    expect(tokens).toMatch(/html, body \{[^}]*font-family: var\(--font-body\)/);
+  });
+
   it('has no chic codex vocabulary in text or aria-labels', async () => {
     await renderReadyApp();
     const CHIC_RE =

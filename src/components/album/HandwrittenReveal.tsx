@@ -1,9 +1,9 @@
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { prefersReducedMotion } from '../../lib/reducedMotion';
 
 export interface HandwrittenRevealProps {
   readonly as: 'h1' | 'h2' | 'p' | 'div';
-  readonly text: string;
+  readonly text: ReactNode;
   readonly play: boolean;
   readonly delayMs?: number;
   readonly durationMs?: number;

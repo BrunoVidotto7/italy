@@ -21,7 +21,7 @@ interface SparkParticle {
   kind: 'diamond' | 'compass';
 }
 
-const PARTICLE_COUNT = 32;
+const PARTICLE_COUNT = 120;
 const MAX_DT_SECONDS = 0.05;
 const SPARK_COLORS = ['#1f8a4c', '#ffffff', '#d93a2b', '#f2c94c'] as const;
 
@@ -43,13 +43,13 @@ function createParticles(width: number, height: number): SparkParticle[] {
       x: u1 * width,
       y: u2 * height,
       size: 4 + u3 * 7,
-      speedY: 16 + u4 * 26,
+      speedY: 220 + u4 * 260,
       driftAmp: 6 + u2 * 14,
       driftFreq: 0.7 + u3 * 0.9,
       phase: u1 * Math.PI * 2,
       rotation: u4 * Math.PI,
       spin: (u3 - 0.5) * 0.8,
-      alpha: 0.28 + u4 * 0.45,
+      alpha: 0.85 + u4 * 0.15,
       color: SPARK_COLORS[i % SPARK_COLORS.length],
       kind: i % 3 === 0 ? 'compass' : 'diamond',
     });
@@ -61,29 +61,15 @@ function createParticles(width: number, height: number): SparkParticle[] {
 function drawDiamondSpark(ctx: CanvasRenderingContext2D, particle: SparkParticle): void {
   const s = particle.size;
   ctx.beginPath();
-  ctx.moveTo(0, -s);
-  ctx.lineTo(s * 0.68, 0);
-  ctx.lineTo(0, s);
-  ctx.lineTo(-s * 0.68, 0);
-  ctx.closePath();
-  ctx.stroke();
-
-  ctx.globalAlpha = particle.alpha * 0.35;
+  ctx.rect(-s / 2, -s * 0.75, s, s * 1.5);
   ctx.fill();
 }
 
 function drawCompassSpark(ctx: CanvasRenderingContext2D, particle: SparkParticle): void {
-  const s = particle.size * 1.15;
+  const s = particle.size * 0.7;
   ctx.beginPath();
-  ctx.moveTo(0, -s);
-  ctx.lineTo(0, s);
-  ctx.moveTo(-s, 0);
-  ctx.lineTo(s, 0);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(0, 0, s * 0.28, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.arc(0, 0, s, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawConstellation(

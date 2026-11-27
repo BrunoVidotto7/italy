@@ -15,7 +15,6 @@ import { CelebrationCanvas } from '../CelebrationCanvas';
 import { BoardingPass } from '../epilogo/BoardingPass';
 import { HandwrittenReveal } from '../album/HandwrittenReveal';
 import { Polaroid } from '../album/Polaroid';
-import { StickyNote } from '../album/StickyNote';
 
 export interface TavolaVIEpilogoProps {
   onReplay: () => void;
@@ -35,51 +34,11 @@ interface ArenaGeometry {
   currentPos: Point;
 }
 
-const PASS_PARAGRAPHS = ['A gente guardou uma surpresa pra vocês no fim do álbum.'];
 const CHAPTER_VI = CHAPTERS[5];
 const DEFAULT_ARENA_WIDTH = 360;
 const DEFAULT_ARENA_HEIGHT = 240;
 const DEFAULT_BUTTON_WIDTH = 110;
 const DEFAULT_BUTTON_HEIGHT = 46;
-const PROXIMITY_THRESHOLD_PX = 24;
-
-function isPointerNearButton(
-  clientX: number,
-  clientY: number,
-  buttonRect: Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom' | 'width' | 'height'>,
-  thresholdPx: number,
-): boolean {
-  if (buttonRect.width <= 0 || buttonRect.height <= 0) {
-    return false;
-  }
-  const dx = Math.max(buttonRect.left - clientX, 0, clientX - buttonRect.right);
-  const dy = Math.max(buttonRect.top - clientY, 0, clientY - buttonRect.bottom);
-  return Math.hypot(dx, dy) <= thresholdPx;
-}
-
-function getLogicalButtonRect(
-  arenaEl: HTMLDivElement,
-  naoEl: HTMLButtonElement,
-  naoPos: Point | null,
-): Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom' | 'width' | 'height'> {
-  const arenaRect = arenaEl.getBoundingClientRect();
-  const naoRect = naoEl.getBoundingClientRect();
-
-  if (naoPos === null || arenaRect.width <= 0 || naoRect.width <= 0) {
-    return naoRect;
-  }
-
-  const left = arenaRect.left + naoPos.x;
-  const top = arenaRect.top + naoPos.y;
-  return {
-    left,
-    top,
-    right: left + naoRect.width,
-    bottom: top + naoRect.height,
-    width: naoRect.width,
-    height: naoRect.height,
-  };
-}
 
 function measurePositiveRect(el: HTMLElement | null): DOMRect | null {
   if (!el) {
@@ -161,16 +120,6 @@ function getDodgeFootnote(dodgeCount: number): string | null {
   return PERSONAL_CONFIG.dodgeQuips[index];
 }
 
-interface ActInviteArenaProps {
-  dodgeCount: number;
-  naoPos: Point | null;
-  onAccept: () => void;
-  onDodge: () => void;
-  arenaRef: React.RefObject<HTMLDivElement | null>;
-  simButtonRef: React.RefObject<HTMLButtonElement | null>;
-  naoButtonRef: React.RefObject<HTMLButtonElement | null>;
-}
-
 function buildNaoButtonStyle(
   naoPos: Point | null,
   reducedMotion: boolean,
@@ -232,139 +181,20 @@ function useNaoPressHandlers(onDodge: () => void) {
   return { onPointerDown, onPointerCancel, onTouchStart, onClick };
 }
 
-function ActInviteArena({
-  dodgeCount,
-  naoPos,
-  onAccept,
-  onDodge,
-  arenaRef,
-  simButtonRef,
-  naoButtonRef,
-}: ActInviteArenaProps): JSX.Element {
-  const pressHandlers = useNaoPressHandlers(onDodge);
-  const simScale = Math.min(1.24, 1 + dodgeCount * 0.04);
-  const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion(), dodgeCount);
-  const footnote = getDodgeFootnote(dodgeCount);
-
-  const handleArenaMouseMove = (event: ReactMouseEvent<HTMLDivElement>): void => {
-    const arenaEl = arenaRef.current;
-    const naoEl = naoButtonRef.current;
-    if (!arenaEl || !naoEl) {
-      return;
-    }
-    const targetRect = getLogicalButtonRect(arenaEl, naoEl, naoPos);
-    if (isPointerNearButton(event.clientX, event.clientY, targetRect, PROXIMITY_THRESHOLD_PX)) {
-      onDodge();
-    }
-  };
-
-  return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
-      <p className="font-hand text-[clamp(1.6rem,3.4vw,2.45rem)] leading-[1.2] text-[var(--color-ink)]">
-        {PERSONAL_CONFIG.question}
-      </p>
-
-      <div
-        ref={arenaRef}
-        data-testid="epilogo-arena"
-        role="group"
-        aria-label="Resposta ao convite para a Itália"
-        onMouseMove={handleArenaMouseMove}
-        className="relative h-[190px] w-full overflow-hidden"
-      >
-        {/* Subtle drafting corner ticks */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-[var(--color-ochre)]/45"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-2 right-2 h-2.5 w-2.5 border-t border-r border-[var(--color-ochre)]/45"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 left-2 h-2.5 w-2.5 border-b border-l border-[var(--color-ochre)]/45"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r border-b border-[var(--color-ochre)]/45"
-        />
-
-        <button
-          ref={simButtonRef}
-          data-testid="sim-blob"
-          type="button"
-          onClick={onAccept}
-          style={{
-            left: 'calc(50% - 80px)',
-            top: '50%',
-            transform: `translate(-50%, -50%) scale(${simScale})`,
-          }}
-          className="btn-blob absolute z-10 min-w-[140px] animate-bob"
-        >
-          {PERSONAL_CONFIG.simLabel}
-        </button>
-
-        <button
-          ref={naoButtonRef}
-          data-testid="nao-button"
-          type="button"
-          onMouseEnter={onDodge}
-          onPointerDown={pressHandlers.onPointerDown}
-          onPointerCancel={pressHandlers.onPointerCancel}
-          onTouchStart={(event) => pressHandlers.onTouchStart(event.timeStamp)}
-          onClick={pressHandlers.onClick}
-          style={naoStyle}
-          className="absolute z-10 inline-flex min-w-[90px] touch-none items-center justify-center rounded-lg border-2 border-dashed border-[var(--color-ink-muted)] bg-transparent px-5 py-2.5 font-hand text-base text-[var(--color-ink-muted)] transition-[left,top,transform] ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
-        >
-          {PERSONAL_CONFIG.naoLabel}
-        </button>
-      </div>
-
-      <p
-        data-testid="dodge-footnote"
-        aria-live="polite"
-        className="min-h-[1.5rem] font-hand text-base text-[var(--color-sienna)]"
-      >
-        {footnote ?? 'Escolha com o coração.'}
-      </p>
-    </div>
-  );
-}
-
-function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
-  const reduced = prefersReducedMotion();
-  return (
-    <div className="relative flex w-full flex-col items-center gap-8 py-6">
-      {!reduced && (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <CelebrationCanvas />
-        </div>
-      )}
-      <span className="stamp stamp--approved relative z-10 -rotate-6 border-4 border-[var(--color-basil)] px-6 py-3 font-brush text-4xl text-[var(--color-basil)]">
-        {PERSONAL_CONFIG.stampLabel}
-      </span>
-      <svg aria-hidden="true" viewBox="0 0 110 60" className="plane-fly relative z-10 h-10 w-20">
-        <path
-          d="M5 30 L100 22 L105 30 L100 38Z M45 28 L70 2 L80 2 L65 28Z M45 32 L70 58 L80 58 L65 32Z M10 30 L4 14 L14 14 L24 28Z"
-          fill="#fff"
-          stroke="#3b2f22"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <BoardingPass pass={PERSONAL_CONFIG.boardingPass} />
-      <button type="button" onClick={onReplay} className="btn-sketch relative z-10">
-        {PERSONAL_CONFIG.replayLabel}
-      </button>
-    </div>
-  );
-}
-
 /**
  * Tavola VI (Epílogo): the album's surprise ending — the runaway "não…" arena,
  * the Sim!!! acceptance with confetti, and the family boarding pass.
  */
+const QUESTION_PARTS = (
+  <>
+    vocês topam conhecer a{' '}
+    <u className="text-[var(--color-green-album)] no-underline">
+      {PERSONAL_CONFIG.questionHighlight}
+    </u>{' '}
+    com a gente?
+  </>
+);
+
 export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
   const [accepted, setAccepted] = useState(false);
   const [dodgeCount, setDodgeCount] = useState(0);
@@ -397,87 +227,209 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
     setDodgeCount((count) => count + 1);
   };
 
+  const footnote = getDodgeFootnote(dodgeCount);
+  const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion(), dodgeCount);
+  const pressHandlers = useNaoPressHandlers(handleDodge);
+  const hoverDodge = (): void => {
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover)').matches) {
+      handleDodge();
+    }
+  };
+  const onDodgeHover = hoverDodge;
+  const hoverAllowed = () =>
+    typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover)').matches;
+
   return (
     <section
       id={CHAPTER_VI.slug}
-      aria-labelledby="tavola-viii-heading"
+      aria-labelledby="epilogo-heading"
       data-state={accepted ? 'approved' : 'invite'}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule)] bg-[var(--color-parchment)] px-5 py-24 text-[var(--color-ink)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
+      className="album-paper relative flex min-h-[100svh] w-full flex-col px-4 py-10 text-[var(--color-ink-album)] sm:px-8 sm:py-16"
     >
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_VI.navLabel}</span>
-          <span className="album-eyebrow text-[var(--color-ink)]/70">{CHAPTER_VI.navLabel}</span>
-        </header>
+      <div className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col items-center">
+        <div className="grid w-full grid-cols-2 gap-4">
+          <Polaroid
+            image={CHAPTER_IMAGES.epilogoTrevi}
+            alt="Fonte de Trevi"
+            size="sm"
+            tilt={-8}
+            caption="a moedinha"
+            dropGroup="epilogo"
+          />
+          <Polaroid
+            image={CHAPTER_IMAGES.epilogoGelato}
+            alt="Gelato na rua de Veneza"
+            size="sm"
+            tilt={6}
+            tape="pink"
+            caption="gelato todo dia"
+            dropGroup="epilogo"
+          />
+        </div>
+        <svg
+          aria-hidden="true"
+          width="54"
+          height="54"
+          viewBox="0 0 60 60"
+          className="absolute -top-1 left-1/2 -translate-x-1/2"
+        >
+          <path
+            d="M30 5 L35 24 L55 25 L39 36 L45 55 L30 43 L15 55 L21 36 L5 25 L25 24Z"
+            fill="#f2c94c"
+            stroke="#3b2f22"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
 
-        {accepted ? (
-          <ActApprovedPlate onReplay={onReplay} />
-        ) : (
-          <div className="my-auto flex flex-col gap-12">
-            <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-              <div className="flex flex-wrap items-end justify-center gap-3 sm:gap-5">
-                <Polaroid
-                  image={CHAPTER_IMAGES.epilogoTrevi}
-                  alt="Fontana di Trevi"
-                  size="sm"
-                  tilt={-5}
-                  caption="Trevi"
-                  dropGroup="epilogo"
-                />
-                <Polaroid
-                  image={CHAPTER_IMAGES.epilogoGelato}
-                  alt="Gelato"
-                  size="sm"
-                  tilt={4}
-                  caption="Gelato!"
-                  dropGroup="epilogo"
-                />
-                <Polaroid
-                  image={CHAPTER_IMAGES.epilogoCarbonara}
-                  alt="Carbonara"
-                  size="sm"
-                  tilt={-3}
-                  caption="Carbonara"
-                  dropGroup="epilogo"
-                />
-                <Polaroid
-                  image={CHAPTER_IMAGES.epilogoCanal}
-                  alt="Veneza"
-                  size="sm"
-                  tilt={5}
-                  caption="Veneza"
-                  dropGroup="epilogo"
-                />
-              </div>
-              <StickyNote tilt={-1} className="max-w-md">
-                <span className="font-hand">{PASS_PARAGRAPHS[0]}</span>
-              </StickyNote>
-              <HandwrittenReveal
-                as="h2"
-                id="epilogo-heading"
-                text={PERSONAL_CONFIG.namesLine}
-                play={true}
-                className="font-brush text-[clamp(2.4rem,7vw,4.5rem)] leading-[1] text-[var(--color-ink)]"
-              />
+        <div className="epilogo-note ruled-paper relative mt-6 w-full -rotate-[1.2deg]">
+          <span aria-hidden="true" className="tape tape--yellow" />
+          <HandwrittenReveal
+            as="h2"
+            id="epilogo-heading"
+            text={PERSONAL_CONFIG.namesLine}
+            play={true}
+            delayMs={300}
+            className="font-hand text-3xl leading-[1.1] text-[var(--color-ink-album)]"
+          />
+          <HandwrittenReveal
+            as="p"
+            text={QUESTION_PARTS}
+            play={true}
+            delayMs={2200}
+            durationMs={2000}
+            className="font-brush mt-2 text-[clamp(2.2rem,11vw,2.9rem)] leading-[0.95] text-[var(--color-tomato-album)]"
+          />
+          {!accepted && (
+            <div
+              ref={arenaRef}
+              data-testid="epilogo-arena"
+              role="group"
+              aria-label="Resposta ao convite para a Itália"
+              className="relative mt-3 h-[190px] w-full"
+            >
+              <button
+                ref={simButtonRef}
+                data-testid="sim-blob"
+                type="button"
+                onClick={() => setAccepted(true)}
+                className="animate-blob absolute top-[4px] left-0 h-[105px] w-[200px] cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 230 120"
+                  className="absolute inset-0 h-full w-full"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 62 C 18 25, 70 12, 118 14 C 170 15, 214 30, 212 62 C 210 96, 160 108, 112 106 C 60 104, 22 96, 20 62Z"
+                    fill="#c0392b"
+                  />
+                  <path
+                    className="ring-draw"
+                    d="M14 58 C 12 18, 80 4, 125 8 C 180 12, 226 30, 220 66 C 214 104, 150 116, 100 112 C 50 108, 8 92, 18 50"
+                    fill="none"
+                    stroke="#f2c94c"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="font-brush absolute inset-0 flex items-center justify-center text-5xl text-white">
+                  {PERSONAL_CONFIG.simLabel}
+                </span>
+              </button>
+              <span
+                aria-hidden="true"
+                className="font-hand absolute top-[116px] left-10 -rotate-[5deg] text-2xl text-[var(--color-blue)]"
+              >
+                {PERSONAL_CONFIG.simHint}
+              </span>
+              <button
+                ref={naoButtonRef}
+                data-testid="nao-button"
+                type="button"
+                onMouseEnter={hoverAllowed() ? onDodgeHover : undefined}
+                onPointerDown={pressHandlers.onPointerDown}
+                onPointerCancel={pressHandlers.onPointerCancel}
+                onTouchStart={(event) => pressHandlers.onTouchStart(event.timeStamp)}
+                onClick={pressHandlers.onClick}
+                style={naoStyle}
+                className="absolute touch-none rounded-full border-2 border-dashed border-[var(--color-ink-muted-album)] bg-[var(--color-note)] px-4 py-1 font-hand text-2xl text-[var(--color-ink-muted-album)] transition-[left,top,transform] duration-200 whitespace-nowrap select-none cursor-pointer"
+              >
+                {PERSONAL_CONFIG.naoLabel}
+              </button>
+              <p
+                data-testid="dodge-footnote"
+                aria-live="polite"
+                className="font-hand absolute top-[152px] right-0 left-0 text-center text-2xl text-[var(--color-tomato-album)] transition-opacity duration-200"
+              >
+                {footnote ?? ''}
+              </p>
             </div>
-            <ActInviteArena
-              dodgeCount={dodgeCount}
-              naoPos={naoPos}
-              onAccept={() => setAccepted(true)}
-              onDodge={handleDodge}
-              arenaRef={arenaRef}
-              simButtonRef={simButtonRef}
-              naoButtonRef={naoButtonRef}
-            />
-          </div>
+          )}
+        </div>
+
+        {accepted && (
+          <>
+            <span className="stamp-slam absolute top-[120px] left-1/2 z-10 -translate-x-1/2 rounded-xl border-[5px] border-[var(--color-tomato-album)] px-4 font-brush text-4xl whitespace-nowrap text-[var(--color-tomato-album)] mix-blend-multiply">
+              {PERSONAL_CONFIG.stampLabel}
+            </span>
+            {!prefersReducedMotion() && (
+              <div
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+                aria-hidden="true"
+              >
+                <CelebrationCanvas />
+              </div>
+            )}
+            <svg aria-hidden="true" viewBox="0 0 110 60" className="plane-fly h-[60px] w-[110px]">
+              <path
+                d="M5 30 L100 22 L105 30 L100 38Z M45 28 L70 2 L80 2 L65 28Z M45 32 L70 58 L80 58 L65 32Z M10 30 L4 14 L14 14 L24 28Z"
+                fill="#fff"
+                stroke="#3b2f22"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </>
         )}
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule)] pt-4">
-          <span className="album-eyebrow text-[var(--color-ink)]/60">Nossa viagem pra Itália</span>
-          <span className="album-eyebrow text-[var(--color-sienna)]">
-            {PERSONAL_CONFIG.boardingPass.rows[4].value} · 10 dias
-          </span>
-        </footer>
+        <div className="mt-6 grid w-full grid-cols-2 gap-4">
+          <Polaroid
+            image={CHAPTER_IMAGES.epilogoCarbonara}
+            alt="Carbonara no prato"
+            size="sm"
+            tilt={5}
+            caption="carbonara!"
+            dropGroup="epilogo"
+          />
+          <Polaroid
+            image={CHAPTER_IMAGES.epilogoCanal}
+            alt="Canal de Veneza com igreja ao fundo"
+            size="sm"
+            tilt={-6}
+            tape="green"
+            caption="Veneza"
+            dropGroup="epilogo"
+          />
+        </div>
+        <svg aria-hidden="true" width="64" height="58" viewBox="0 0 90 80" className="mt-4">
+          <path
+            d="M45 70 C 10 45, 0 20, 22 12 C 35 8, 43 18, 45 26 C 47 18, 55 8, 68 12 C 90 20, 80 45, 45 70Z"
+            fill="none"
+            stroke="#c0392b"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {accepted && (
+          <div className="epilogo-ticket z-10 mt-6 w-full">
+            <BoardingPass pass={PERSONAL_CONFIG.boardingPass} />
+            <button type="button" onClick={onReplay} className="btn-sketch mx-auto mt-4 block">
+              {PERSONAL_CONFIG.replayLabel}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
