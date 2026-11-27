@@ -282,12 +282,9 @@ describe('App integration', () => {
     ]);
 
     for (const label of [
-      'II. Jônico',
-      'III. Coríntio',
       'II. Fontana di Trevi',
       'III. Trastevere',
-      'Revelar a esfera escondida',
-      'Aproximar o Instante',
+      'Aproximar as mãos',
       "Ver Abaixo da Linha d'Água",
       'III. Ponte di Rialto',
       'IV. Calli & Canais',
@@ -310,7 +307,7 @@ describe('App integration', () => {
 
   it('does not redraw static chapter trees for reading-progress updates', async () => {
     await renderReadyApp({ reducedMotion: true });
-    fireEvent.click(screen.getByRole('button', { name: 'III. Coríntio' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Aproximar as mãos' }));
     const rendersBeforeScroll = vi.mocked(TavolaIIRoma).mock.calls.length;
     const progressTrigger = mocks.capturedScrollTriggers.find(
       (vars) => vars.trigger === screen.getByRole('main'),
@@ -323,7 +320,7 @@ describe('App integration', () => {
     }
 
     expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '30%' });
-    expect(screen.getByRole('button', { name: 'III. Coríntio' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Aproximar as mãos' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );

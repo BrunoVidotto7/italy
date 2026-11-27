@@ -47,11 +47,12 @@ export function CreationOfAdamInterlude(): JSX.Element {
           </p>
         </div>
 
-        {/* Seamless artwork stage on parchment */}
+        {/* Seamless artwork stage framed like a big polaroid */}
+        <figure className="polaroid mx-auto w-full max-w-5xl" style={{ '--tilt': '0.8deg' } as React.CSSProperties}>
         <div
           data-testid="creazione-stage"
           data-sparked={String(sparked)}
-          className="relative mx-auto w-full max-w-5xl overflow-hidden py-4 sm:py-8"
+          className="relative mx-auto w-full overflow-hidden py-4 sm:py-8"
         >
           {/* Drafting datum axis */}
           <div
@@ -124,6 +125,10 @@ export function CreationOfAdamInterlude(): JSX.Element {
             <circle cx={32} cy={32} r={2.2} fill="#9a5b1f" />
           </svg>
         </div>
+          <figcaption className="px-2 pb-1 text-center font-hand text-lg text-[var(--color-ink-muted)]">
+            o quase-toque mais famoso do mundo — logo ali no Vaticano
+          </figcaption>
+        </figure>
 
         <div className="mx-auto flex max-w-xl flex-col items-center gap-4 text-center">
           <button
@@ -132,11 +137,12 @@ export function CreationOfAdamInterlude(): JSX.Element {
             onClick={() => setSparked((current) => !current)}
             className="btn-chip"
           >
-            Aproximar o Instante
+            Aproximar as mãos
           </button>
 
           <div aria-live="polite" className="min-h-[3rem]">
             {sparked && (
+              <aside role="note" className="sticky-note">
               <p
                 data-testid="creazione-note"
                 className="font-serif-italic text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
@@ -144,6 +150,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
                 O vazio entre os dois dedos é a própria arquitetura da cena — o instante suspenso
                 antes de uma ideia ganhar vida.
               </p>
+              </aside>
             )}
           </div>
         </div>

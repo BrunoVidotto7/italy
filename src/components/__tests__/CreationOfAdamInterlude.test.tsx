@@ -21,23 +21,24 @@ describe('CreationOfAdamInterlude', () => {
     expect(rightHand).toHaveAttribute('src', CHAPTER_IMAGES.adamRight.src);
 
     const stage = screen.getByTestId('creazione-stage');
+    expect(stage.closest('.polaroid')).not.toBeNull();
     expect(stage).toHaveAttribute('data-sparked', 'false');
-    expect(screen.queryByTestId('creazione-note')).not.toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
 
-    const trigger = screen.getByRole('button', { name: /Aproximar o Instante/i });
+    const trigger = screen.getByRole('button', { name: /Aproximar as mãos/i });
     expect(trigger).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.click(trigger);
 
     expect(trigger).toHaveAttribute('aria-pressed', 'true');
     expect(stage).toHaveAttribute('data-sparked', 'true');
-    expect(screen.getByTestId('creazione-note')).toHaveTextContent(
+    expect(screen.getByRole('note')).toHaveTextContent(
       /O vazio entre os dois dedos é a própria arquitetura da cena/i,
     );
 
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-pressed', 'false');
     expect(stage).toHaveAttribute('data-sparked', 'false');
-    expect(screen.queryByTestId('creazione-note')).not.toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
   });
 });

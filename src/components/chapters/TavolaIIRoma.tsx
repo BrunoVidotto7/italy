@@ -2,20 +2,12 @@ import { type JSX, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { CHAPTERS, CHAPTER_IMAGES, type ResponsiveImage } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
-import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
-import { type ClassicalOrder, ColosseumElevation } from '../svg/ColosseumElevation';
-import { PantheonSection } from '../svg/PantheonSection';
+import { Polaroid } from '../album/Polaroid';
+import { StickyNote } from '../album/StickyNote';
+import { PRAYERS } from '../../content/prayers';
 import { prefersReducedMotion } from '../../lib/reducedMotion';
 import { pickWishIndex, TREVI_WISHES } from '../../lib/treviWishes';
 
-interface OrderMeta {
-  readonly id: ClassicalOrder;
-  readonly buttonLabel: string;
-  readonly heading: string;
-  readonly height: string;
-  readonly proportion: string;
-  readonly note: string;
-}
 
 type RomaPlaceId =
   'pantheon' | 'trevi' | 'trastevere' | 'maggiore' | 'laterano' | 'santaMariaTrastevere';
@@ -32,33 +24,6 @@ interface RomaGalleryPlace {
 }
 
 const CHAPTER_II = CHAPTERS[1];
-
-const CLASSICAL_ORDERS: readonly OrderMeta[] = [
-  {
-    id: 'dorico',
-    buttonLabel: 'I. Dórico',
-    heading: 'Ordem Dórica — Primeiro Pavimento',
-    height: '10,50 m',
-    proportion: 'Razão 1 : 8',
-    note: 'O térreo que segura tudo: oitenta arcos de travertino onde a família inteira cabe na foto — e ainda sobra arco.',
-  },
-  {
-    id: 'jonico',
-    buttonLabel: 'II. Jônico',
-    heading: 'Ordem Jônica — Segundo Pavimento',
-    height: '11,85 m',
-    proportion: 'Razão 1 : 9',
-    note: 'O andar das volutas enroladas: cada vão arqueado já guardou uma estátua — hoje guarda turistas apontando para cima.',
-  },
-  {
-    id: 'corintio',
-    buttonLabel: 'III. Coríntio',
-    heading: 'Ordem Coríntia — Terceiro Pavimento',
-    height: '11,55 m',
-    proportion: 'Razão 1 : 10',
-    note: 'O andar mais elegante, de capitéis com folhas esculpidas — o andar de cima que emoldura as fotos de família.',
-  },
-];
 
 const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
@@ -126,17 +91,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   },
 ];
 
-const PANTHEON_LEDGER: readonly StudyLedgerRow[] = [
-  { label: 'Diâmetro & Altura', value: '43,3 m — a esfera escondida dentro da igreja' },
-  { label: 'Óculo', value: 'O único "buraco no teto" que os romanos adoram' },
-  { label: 'Curiosidade', value: 'Chove dentro? Entra — e escorre pelo piso inclinado' },
-];
-
 const TILTS = ['-2deg', '1.4deg', '-1deg', '2deg', '-1.6deg', '1.1deg'] as const;
-
-function findOrderMeta(activeOrder: ClassicalOrder): OrderMeta {
-  return CLASSICAL_ORDERS.find((order) => order.id === activeOrder) ?? CLASSICAL_ORDERS[0];
-}
 
 function findRomaPlace(activePlaceId: RomaPlaceId): RomaGalleryPlace {
   return ROMA_GALLERY_PLACES.find((place) => place.id === activePlaceId) ?? ROMA_GALLERY_PLACES[0];
@@ -190,8 +145,8 @@ function TreviWish(): JSX.Element {
         Moeda com a mão direita, por cima do ombro esquerdo.
       </p>
       <div className="flex items-center gap-3">
-        <button type="button" onClick={toss} disabled={tossing} className="btn-chip">
-          Jogue a moeda
+        <button type="button" onClick={toss} disabled={tossing} className="btn-blob">
+          Jogar a moedinha
         </button>
         <span ref={coinRef} aria-hidden="true" className="inline-flex opacity-0">
           <svg width="18" height="18" viewBox="0 0 18 18" role="presentation">
@@ -200,9 +155,13 @@ function TreviWish(): JSX.Element {
           </svg>
         </span>
       </div>
-      <p className="font-sans text-sm text-[var(--color-sienna)]">
-        {wishIndex !== null ? `Desejo: ${TREVI_WISHES[wishIndex]}` : ''}
-      </p>
+      {wishIndex !== null && (
+        <StickyNote tilt={1}>
+          <p className="font-hand text-base text-[var(--color-sienna)]">
+            {`Desejo: ${TREVI_WISHES[wishIndex]}`}
+          </p>
+        </StickyNote>
+      )}
     </div>
   );
 }
@@ -271,84 +230,12 @@ function RomaLandmarksGallery(): JSX.Element {
   );
 }
 
-function RomaPantheonStudy(): JSX.Element {
-  const [showSphere, setShowSphere] = useState(false);
-
-  return (
-    <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
-      <div className="flex flex-col gap-5 lg:col-span-5">
-        <span className="codex-eyebrow text-[var(--color-sienna)]">
-          O PANTEÃO · A ESFERA ESCONDIDA
-        </span>
-
-        <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
-          A esfera perfeita sob o buraco no teto
-        </h3>
-
-        <p className="font-sans text-sm leading-[1.68] text-[var(--color-ink-muted)]">
-          A igreja mais antiga que ainda deixa todo mundo de queixo caído: a cúpula esconde uma
-          esfera inteira lá dentro, e o buraco no topo deixa o sol desenhar as horas no mármore.
-        </p>
-
-        <StudyLedger
-          data-testid="roma-pantheon-ledger"
-          className="divide-y divide-[var(--color-rule-soft)] border-t border-b border-[var(--color-rule)]"
-          rows={PANTHEON_LEDGER}
-        />
-
-        <div>
-          <button
-            type="button"
-            aria-pressed={showSphere}
-            onClick={() => setShowSphere((current) => !current)}
-            className="btn-chip"
-          >
-            Revelar a esfera escondida
-          </button>
-        </div>
-
-        <div aria-live="polite">
-          {showSphere && (
-            <aside
-              data-testid="pantheon-sphere-note"
-              className="border border-[var(--color-sienna)]/40 bg-[var(--color-travertine)]/25 p-4"
-            >
-              <p className="codex-eyebrow text-[var(--color-sienna)]">A esfera de 43,3 metros</p>
-              <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
-                A esfera inscrita toca o chão e a borda do óculo ao mesmo tempo — altura e diâmetro
-                são os mesmos 43,3 metros. Roma resolveu isso há quase dois mil anos.
-              </p>
-            </aside>
-          )}
-        </div>
-      </div>
-
-      <div className="lg:col-span-7">
-        <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
-            <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-              O corte da cúpula, para ver por dentro
-            </span>
-            <span className="codex-eyebrow text-[var(--color-sienna)]">
-              {showSphere ? 'ESFERA REVELADA' : 'CORTE DA CÚPULA'}
-            </span>
-          </div>
-
-          <PantheonSection showSphere={showSphere} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /**
  * Tavola II (Roma): monumental architectural and atmospheric study pairing the
  * Colosseum, Pantheon, Fontana di Trevi, and Trastevere with interactive order,
  * landmark, and inscribed-sphere SVG studies.
  */
 export function TavolaIIRoma(): JSX.Element {
-  const [activeOrder, setActiveOrder] = useState<ClassicalOrder>('dorico');
-  const currentOrder = findOrderMeta(activeOrder);
 
   return (
     <section
@@ -366,22 +253,15 @@ export function TavolaIIRoma(): JSX.Element {
         {/* Full-bleed monumental photography + editorial title strip */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <figure className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/40 p-2">
-              <div className="overflow-hidden">
-                <img
-                  src={CHAPTER_IMAGES.romaColosseum.src}
-                  srcSet={CHAPTER_IMAGES.romaColosseum.srcSet}
-                  sizes={CHAPTER_IMAGES.romaColosseum.sizes}
-                  alt="Fachada arqueada do Coliseu em Roma sob luz quente de pergaminho"
-                  className="codex-photo aspect-[16/10] w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Postal II.A · O Coliseu · 72–80 d.C.</span>
-                <span>A arena dos gladiadores — parada nº 1 da família</span>
-              </figcaption>
-            </figure>
+            <Polaroid
+              image={CHAPTER_IMAGES.romaColosseum}
+              alt="Fachada arqueada do Coliseu em Roma sob luz quente"
+              size="lg"
+              tilt={-1.5}
+              caption="O Coliseu"
+              detail="a arena dos gladiadores — parada nº 1 da família"
+              dropGroup="roma-hero"
+            />
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5">
@@ -396,76 +276,23 @@ export function TavolaIIRoma(): JSX.Element {
               {CHAPTER_II.subtitle}
             </p>
             <hr className="codex-rule" />
-            <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
+            <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
               {CHAPTER_II.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-          </div>
-        </div>
-
-        {/* Interactive Elevation Study & Order Selector */}
-        <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
-          <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6 lg:col-span-7">
-            <div className="mb-3 flex items-center justify-between border-b border-[var(--color-rule-soft)] pb-2">
-              <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                Os Três Andares do Coliseu
-              </span>
-              <span className="codex-eyebrow text-[var(--color-sienna)]">
-                Subir até o terceiro andar, se as pernas deixarem
-              </span>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <StickyNote tilt={-2}>
+                {PRAYERS[1].text} — {PRAYERS[1].source}
+              </StickyNote>
+              <StickyNote tilt={2}>
+                O Panteão esconde uma esfera inteira lá dentro — e o buraco no teto deixa a luz (e a chuva!) entrar.
+              </StickyNote>
             </div>
-            <ColosseumElevation activeOrder={activeOrder} />
-          </div>
-
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div>
-              <span className="codex-eyebrow text-[var(--color-ink-muted)]">Escolha um Andar</span>
-              <h3 className="font-display mt-2 text-2xl font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
-                Três andares, três estilos de coluna
-              </h3>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Ordens clássicas do Coliseu"
-              className="flex flex-wrap gap-2.5"
-            >
-              {CLASSICAL_ORDERS.map((order) => (
-                <button
-                  key={order.id}
-                  type="button"
-                  aria-pressed={activeOrder === order.id}
-                  onClick={() => setActiveOrder(order.id)}
-                  className="btn-chip"
-                >
-                  {order.buttonLabel}
-                </button>
-              ))}
-            </div>
-
-            <article
-              data-testid="roma-order-note"
-              aria-live="polite"
-              className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-5"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-3">
-                <h4 className="font-serif-italic text-xl text-[var(--color-sienna)]">
-                  {currentOrder.heading}
-                </h4>
-                <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                  {currentOrder.height} · {currentOrder.proportion}
-                </span>
-              </div>
-              <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
-                {currentOrder.note}
-              </p>
-            </article>
           </div>
         </div>
 
         <RomaLandmarksGallery />
-        <RomaPantheonStudy />
       </div>
     </section>
   );
