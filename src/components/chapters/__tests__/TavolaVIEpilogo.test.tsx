@@ -76,17 +76,19 @@ describe('TavolaVIEpilogo', () => {
     expect(section?.className).toContain('--color-ceremony');
 
     expect(screen.getByText(PERSONAL_CONFIG.revealEyebrow)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Zamel,/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Regina, Carmen, Brenda e Mario,/i }),
+    ).toBeInTheDocument();
     for (const paragraph of PERSONAL_CONFIG.revealParagraphs) {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
     }
 
     const schematic = screen.getByTestId('itinerary-schematic-svg');
     expect(schematic).toBeInTheDocument();
-    expect(schematic).toHaveTextContent(/Roma & Veneza & Napoli/i);
-    expect(schematic).toHaveTextContent(/15 dias/i);
-    expect(schematic).toHaveTextContent(/Palermo, Sicília/i);
-    expect(schematic).toHaveTextContent(/90 dias/i);
+    expect(schematic).toHaveTextContent(/Roma & Vaticano/i);
+    expect(schematic).toHaveTextContent(/8 dias/i);
+    expect(schematic).toHaveTextContent(/Veneza/i);
+    expect(schematic).toHaveTextContent(/12 DIAS|12 dias/i);
 
     expect(screen.getByText(PERSONAL_CONFIG.inviteQuestion)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sim' })).toBeInTheDocument();
@@ -227,9 +229,9 @@ describe('TavolaVIEpilogo', () => {
     expect(plate.className).not.toMatch(/\bshadow-/);
     expect(screen.getByText(PERSONAL_CONFIG.approvalStampLabel)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.projectTitle)).toBeInTheDocument();
-    expect(screen.getByText(/Isabela \(Zamel\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Regina, Carmen, Brenda e Mario/i)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.senderName)).toBeInTheDocument();
-    expect(screen.getByText(PERSONAL_CONFIG.startDate)).toBeInTheDocument();
+    expect(screen.getByText(PERSONAL_CONFIG.dateRange)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.phases[0].label)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.phases[1].label)).toBeInTheDocument();
     expect(screen.getByText(PERSONAL_CONFIG.approvalStatus)).toBeInTheDocument();

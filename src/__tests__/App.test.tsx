@@ -455,7 +455,7 @@ describe('App integration', () => {
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#epilogo');
   });
 
-  it('handles runaway Não dodges and reveals PROJETO APROVADO with Bruno Vidotto and Março 2027 on Sim', async () => {
+  it('handles runaway Não dodges and reveals VIAGGIO APPROVATO with Bruno and 18 de fevereiro a 1º de março de 2027 on Sim', async () => {
     await renderReadyApp();
 
     const naoButton = screen.getByRole('button', { name: 'Não' });
@@ -469,10 +469,10 @@ describe('App integration', () => {
 
     const plate = screen.getByTestId('projeto-aprovado-plate');
     expect(plate).toBeInTheDocument();
-    expect(screen.getByText('PROJETO APROVADO')).toBeInTheDocument();
-    expect(screen.getByText('Bruno Vidotto')).toBeInTheDocument();
-    expect(screen.getByText('— Bruno Vidotto')).toBeInTheDocument();
-    expect(screen.getByText('Março 2027')).toBeInTheDocument();
+    expect(screen.getByText('VIAGGIO APPROVATO')).toBeInTheDocument();
+    expect(screen.getByText('Bruno')).toBeInTheDocument();
+    expect(screen.getByText('— Bruno')).toBeInTheDocument();
+    expect(screen.getByText('18 de fevereiro a 1º de março de 2027')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);

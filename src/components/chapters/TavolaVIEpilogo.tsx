@@ -165,7 +165,7 @@ function ActRevealIntro(): JSX.Element {
         id="tavola-viii-heading"
         className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.98] tracking-[-0.01em] text-[var(--color-ceremony-text)]"
       >
-        {PERSONAL_CONFIG.recipientNickname},
+        {PERSONAL_CONFIG.greeting}
       </h2>
 
       <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.25rem,2.15vw,1.6rem)] leading-[1.58] text-[var(--color-ceremony-text)]">
@@ -356,11 +356,11 @@ interface PlateField {
 
 function buildApprovalFields(): readonly PlateField[] {
   return [
-    { label: 'Início', value: PERSONAL_CONFIG.startDate },
+    { label: 'Datas', value: PERSONAL_CONFIG.dateRange },
     { label: 'Duração', value: `${PERSONAL_CONFIG.totalDays} dias` },
     {
-      label: 'Coautora',
-      value: `${PERSONAL_CONFIG.recipientName} (${PERSONAL_CONFIG.recipientNickname})`,
+      label: 'Viajantes',
+      value: `${PERSONAL_CONFIG.travellers.slice(0, -1).join(', ')} e ${PERSONAL_CONFIG.travellers[PERSONAL_CONFIG.travellers.length - 1]}`,
     },
     { label: 'Assinatura', value: PERSONAL_CONFIG.senderName },
     { label: 'Fase I', value: PERSONAL_CONFIG.phases[0].label },
@@ -520,7 +520,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
             CODEX · ITALIA — PRANCHA {CHAPTER_VI.roman}
           </span>
           <span className="codex-eyebrow text-[var(--color-ochre)]">
-            {PERSONAL_CONFIG.startDate} · {PERSONAL_CONFIG.totalDays} DIAS
+            {PERSONAL_CONFIG.dateRange} · {PERSONAL_CONFIG.totalDays} DIAS
           </span>
         </footer>
       </div>

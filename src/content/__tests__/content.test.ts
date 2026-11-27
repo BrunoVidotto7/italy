@@ -40,3 +40,23 @@ describe('content configuration and local image manifest', () => {
     }
   });
 });
+
+describe('personal reveal config (family edition)', () => {
+  it('carries the verbatim family trip data and no forbidden words', async () => {
+    const { PERSONAL_CONFIG } = await import('../personal');
+    expect(PERSONAL_CONFIG.travellers).toEqual(['Regina', 'Carmen', 'Brenda', 'Mario']);
+    expect(PERSONAL_CONFIG.greeting).toBe('Regina, Carmen, Brenda e Mario,');
+    expect(PERSONAL_CONFIG.senderName).toBe('Bruno');
+    expect(PERSONAL_CONFIG.dateRange).toBe('18 de fevereiro a 1º de março de 2027');
+    expect(PERSONAL_CONFIG.totalDays).toBe(12);
+    expect(PERSONAL_CONFIG.phases[0].label).toBe('Roma & Vaticano · 8 dias (18–25 fev)');
+    expect(PERSONAL_CONFIG.phases[1].label).toBe('Veneza · 4 dias (26 fev–1º mar)');
+    expect(PERSONAL_CONFIG.inviteQuestion).toBe('Vocês topam conhecer a Itália com a gente?');
+    expect(PERSONAL_CONFIG.dodgeFootnotes.length).toBeGreaterThanOrEqual(6);
+    expect(PERSONAL_CONFIG.approvalStampLabel).toBe('VIAGGIO APPROVATO');
+    expect(PERSONAL_CONFIG.projectTitle).toBe('ITALIA IN FAMIGLIA · 12 GIORNI');
+    expect(JSON.stringify(PERSONAL_CONFIG)).not.toMatch(
+      /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sicília|sicilia|leonardo|da vinci|vitruv/i,
+    );
+  });
+});

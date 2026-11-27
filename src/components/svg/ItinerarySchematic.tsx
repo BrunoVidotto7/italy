@@ -11,27 +11,27 @@ interface ItineraryNode {
 
 const ITINERARY_NODES: readonly ItineraryNode[] = [
   {
-    id: 'roma-veneza-napoli',
+    id: 'roma-vaticano',
     x: 134,
-    coordinates: '41°54′N · 45°26′N · 40°51′N',
-    title: 'I. ROMA & VENEZA & NAPOLI',
-    detail: '(15 DIAS)',
+    coordinates: '41°54′N · 12°27′E',
+    title: 'I. ROMA & VATICANO',
+    detail: '(8 DIAS · 18–25 FEV)',
     isEndpoint: false,
   },
   {
-    id: 'palermo',
+    id: 'veneza',
     x: 368,
-    coordinates: '38°07′N · 13°21′E',
-    title: 'II. PALERMO, SICÍLIA',
-    detail: '(MORADA)',
+    coordinates: '45°26′N · 12°20′E',
+    title: 'II. VENEZA',
+    detail: '(4 DIAS · 26 FEV–1º MAR)',
     isEndpoint: false,
   },
   {
-    id: 'marco-2027',
+    id: 'fevereiro-2027',
     x: 572,
     coordinates: 'ESCALA 1:1',
-    title: 'MARÇO 2027',
-    detail: '· 90 DIAS NA ITÁLIA',
+    title: 'FEVEREIRO 2027',
+    detail: '· 12 DIAS NA ITÁLIA',
     isEndpoint: true,
   },
 ];
@@ -39,8 +39,8 @@ const ITINERARY_NODES: readonly ItineraryNode[] = [
 const ROUTE_Y = 84;
 
 /**
- * Architectural ochre itinerary schematic tracing the 90-day journey across
- * Rome, Venice & Naples (15 days) and Palermo, Sicily starting March 2027.
+ * Architectural ochre itinerary schematic tracing the 12-day family journey
+ * across Rome & Vatican (8 days) and Venice (4 days), February–March 2027.
  */
 export function ItinerarySchematic(): JSX.Element {
   return (
@@ -48,7 +48,7 @@ export function ItinerarySchematic(): JSX.Element {
       data-testid="itinerary-schematic-svg"
       viewBox="0 0 680 184"
       role="img"
-      aria-label="Diagrama esquemático do itinerário na Itália: I. Roma, Veneza e Napoli por 15 dias, II. Palermo na Sicília como morada, totalizando 90 dias a partir de março de 2027"
+      aria-label="Itinerário: I. Roma e Vaticano por 8 dias, II. Veneza por 4 dias, de 18 de fevereiro a 1º de março de 2027"
       className="h-auto w-full select-none"
     >
       {/* Subtle architectural drafting horizon */}
