@@ -51,7 +51,7 @@ export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX
 
           <div className="relative flex flex-col items-center gap-4 lg:rotate-2">
             <Polaroid
-              image={CHAPTER_IMAGES.vaticanoFachada}
+              image={CHAPTER_IMAGES.vaticanoFachadaHero}
               alt="Praça São Pedro"
               size="lg"
               tilt={2}

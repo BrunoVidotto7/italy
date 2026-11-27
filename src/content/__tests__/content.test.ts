@@ -26,7 +26,10 @@ describe('content configuration and local image manifest', () => {
 
   it('ships 40 credited responsive images on disk with matching width descriptors', () => {
     const budget: Record<number, number> = { 640: 250_000, 1080: 600_000, 1600: 1_200_000 };
-    expect(ALL_PRELOAD_IMAGES).toHaveLength(40);
+    const uniqueNames = new Set(
+      ALL_PRELOAD_IMAGES.map((i) => i.src.match(/images\/(.*)-\d+\.webp$/)?.[1]),
+    );
+    expect(uniqueNames.size).toBe(40);
     let totalBytes = 0;
     for (const image of ALL_PRELOAD_IMAGES) {
       const entries = image.srcSet.split(',').map((e) => e.trim());

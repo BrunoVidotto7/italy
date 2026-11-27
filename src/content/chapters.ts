@@ -38,6 +38,7 @@ export type ChapterImageKey =
   | 'adamLeft'
   | 'adamRight'
   | 'vaticanoFachada'
+  | 'vaticanoFachadaHero'
   | 'vaticanoNave'
   | 'vaticanoBaldacchino'
   | 'vaticanoCupolaDentro'
@@ -83,6 +84,7 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage> = {
   adamLeft: photo('adam-left', wide, [640, 1080]),
   adamRight: photo('adam-right', wide, [640, 1080]),
   vaticanoFachada: photo('vaticano-fachada', card),
+  vaticanoFachadaHero: photo('vaticano-fachada', '(max-width: 640px) 73vw, 440px'),
   vaticanoNave: photo('vaticano-nave', card),
   vaticanoBaldacchino: photo('vaticano-baldacchino', card),
   vaticanoCupolaDentro: photo('vaticano-cupola-dentro', card),
