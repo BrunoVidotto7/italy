@@ -8,7 +8,7 @@ export interface ResponsiveImage {
 
 export const PHOTO_SIZES = {
   card: '(max-width: 640px) 46vw, 440px',
-  dish: '(max-width: 640px) 80vw, 400px',
+  dish: '(max-width: 640px) 40vw, 440px',
   wide: '(max-width: 640px) 92vw, 640px',
   hero: '(max-width: 640px) 100vw, 1000px',
 } as const;
