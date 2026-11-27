@@ -520,9 +520,9 @@ describe('App integration', () => {
       expect(v.clearProps).toBe('transform,opacity');
       expect(String(v.ease)).toMatch(/bounce|back/);
       expect((v.scrollTrigger as Record<string, unknown>).once).toBe(true);
-      expect((v.scrollTrigger as Record<string, unknown>).trigger).toBe(
-        (el as Element).parentElement,
-      );
+      const trig = (v.scrollTrigger as Record<string, unknown>).trigger as Element;
+      expect(trig.contains(el as Element)).toBe(true);
+      expect(trig.tagName).not.toBe('SECTION');
     }
   });
 

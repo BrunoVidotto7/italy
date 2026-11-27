@@ -100,7 +100,10 @@ function setupPhotoDrops(mainEl: HTMLElement): void {
 
   for (const groupEls of groups.values()) {
     const first = groupEls[0];
-    const trigger = first.parentElement ?? first;
+    let trigger: HTMLElement = first.parentElement ?? first;
+    while (trigger && !groupEls.every((el) => trigger.contains(el))) {
+      trigger = trigger.parentElement ?? trigger;
+    }
     const delays = dropDelays(groupEls.length, isMobileViewport());
     groupEls.forEach((el, i) => {
       gsap.from(el, {

@@ -2,32 +2,64 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
 import { TavolaIIIVaticano } from '../TavolaIIIVaticano';
+import { VATICANO_GROUPS, VATICANO_PLACES } from '../../../content/vaticano';
 
 describe('Tavola III (Vaticano)', () => {
   afterEach(cleanup);
 
-  it('renders the chapter heading, ledger and six selectable places', () => {
-    const { container } = render(<TavolaIIIVaticano />);
-    const section = container.querySelector('#vaticano');
-    expect(section).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: CHAPTERS[2].title })).toBeInTheDocument();
-    expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento|napoli/i);
-    expect(screen.getByTestId('vaticano-ledger')).toBeInTheDocument();
-
-    const labels = [
-      /I\. Praça São Pedro/i,
-      /II\. Basílica São Pedro/i,
-      /III\. Pietà/i,
-      /IV\. Capela Sistina/i,
-      /V\. Escada de Momo/i,
-      /VI\. Guarda Suíça/i,
-    ];
-    for (const label of labels) {
-      const btn = screen.getByRole('button', { name: label });
-      fireEvent.click(btn);
-      expect(btn).toHaveAttribute('aria-pressed', 'true');
+  it('lists the 12 places in order across the three groups', () => {
+    expect(VATICANO_GROUPS.map((g) => g.title)).toEqual(['A Basílica', 'Os Museus', 'E ainda']);
+    expect(VATICANO_PLACES.map((p) => p.name)).toEqual([
+      'Praça e Basílica de São Pedro',
+      'Dentro da Basílica',
+      'Baldaquino de Bernini',
+      'A cúpula por dentro',
+      'A Pietà',
+      'Capela Sistina',
+      'O Juízo Final',
+      'Galeria dos Mapas',
+      'Escola de Atenas',
+      'A escada em espiral',
+      'Guarda Suíça',
+      'São Pedro à noite',
+    ]);
+    for (const place of VATICANO_PLACES) {
+      expect(place.image.srcSet).toBeTruthy();
+      expect(place.fact).toBeTruthy();
+      expect(place.fact).not.toMatch(
+        /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sicília|sicilia|leonardo|da vinci|vitruv/i,
+      );
     }
-    expect(container.querySelectorAll('[data-selected="true"]')).toHaveLength(1);
+  });
+
+  it('renders group titles and 12 polaroid buttons; tapping toggles one sticky note', () => {
+    render(<TavolaIIIVaticano />);
+    expect(screen.getByRole('heading', { name: CHAPTERS[2].title })).toBeInTheDocument();
+    for (const title of ['A Basílica', 'Os Museus', 'E ainda']) {
+      expect(screen.getByText(title)).toBeInTheDocument();
+    }
+    for (const place of VATICANO_PLACES) {
+      expect(screen.getByRole('button', { name: place.name })).toBeInTheDocument();
+    }
+
+    const pieta = screen.getByRole('button', { name: 'A Pietà' });
+    fireEvent.click(pieta);
+    expect(pieta).toHaveAttribute('aria-pressed', 'true');
+    const note = screen.getByTestId('vaticano-place-note');
+    expect(note).toHaveTextContent(/24 anos/i);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Galeria dos Mapas' }));
+    expect(screen.getAllByTestId('vaticano-place-note')).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Galeria dos Mapas' }));
+    expect(screen.queryByTestId('vaticano-place-note')).not.toBeInTheDocument();
+
+    expect(screen.queryByTestId('vaticano-ledger')).not.toBeInTheDocument();
+    expect(
+      screen
+        .getAllByRole('note')
+        .some((n) => /Pai nosso, que estais nos céus/i.test(n.textContent ?? '')),
+    ).toBe(true);
   });
 
   it('climbs the dome to 551/551, reveals the view, clamps, and resets', () => {
@@ -37,14 +69,14 @@ describe('Tavola III (Vaticano)', () => {
       fireEvent.click(climb());
     }
     expect(screen.getByText(/551 \/ 551/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /topo da cúpula/i })).toHaveAttribute(
+    expect(screen.getByAltText(/vista lá de cima/i)).toHaveAttribute(
       'src',
       CHAPTER_IMAGES.vaticanoCupolaVista.src,
     );
+    expect(screen.getByText('A vista lá de cima')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Subir mais um lance' })).not.toBeInTheDocument();
 
-    const reset = screen.getByRole('button', { name: 'Descer e subir de novo' });
-    fireEvent.click(reset);
+    fireEvent.click(screen.getByRole('button', { name: 'Descer e subir de novo' }));
     expect(screen.getByText(/0 \/ 551/)).toBeInTheDocument();
   });
 
