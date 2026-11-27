@@ -19,7 +19,7 @@ interface ChapterDotProps {
   onNavigate: (chapter: ChapterId) => void;
 }
 
-const LOCKED_EPILOGUE_HINT = 'Continue lendo até Palermo para revelar o Epílogo';
+const LOCKED_EPILOGUE_HINT = 'Continue até La Tavola para revelar o Epílogo';
 const TOTAL_ROMAN = CHAPTERS[CHAPTERS.length - 1].roman;
 
 function findActiveChapter(activeChapter: ChapterId): ChapterMeta {

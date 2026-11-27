@@ -13,7 +13,7 @@ import { type Rect, computeRunawayPosition } from '../../lib/runawayPosition';
 import { CelebrationCanvas } from '../CelebrationCanvas';
 import { ItinerarySchematic } from '../svg/ItinerarySchematic';
 
-export interface TavolaVIIIInviteProps {
+export interface TavolaVIEpilogoProps {
   onReplay: () => void;
 }
 
@@ -31,7 +31,7 @@ interface ArenaGeometry {
   currentPos: Point;
 }
 
-const CHAPTER_VIII = CHAPTERS[7];
+const CHAPTER_VI = CHAPTERS[5];
 const DEFAULT_ARENA_WIDTH = 360;
 const DEFAULT_ARENA_HEIGHT = 240;
 const DEFAULT_BUTTON_WIDTH = 110;
@@ -368,7 +368,7 @@ function buildApprovalFields(): readonly PlateField[] {
   ];
 }
 
-function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
+function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
   const fields = buildApprovalFields();
 
   return (
@@ -445,11 +445,11 @@ function ActApprovedPlate({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
 }
 
 /**
- * Tavola VIII (Epílogo): ceremonial charcoal surprise reveal for Zamel, bounded
+ * Tavola VI (Epílogo): ceremonial charcoal surprise reveal for the family, bounded
  * runaway "Não" arena safe across desktop & mobile touch, and formal parchment
  * "Projeto Aprovado" architectural title block on acceptance.
  */
-export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Element {
+export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
   const [accepted, setAccepted] = useState(false);
   const [dodgeCount, setDodgeCount] = useState(0);
   const [naoPos, setNaoPos] = useState<Point | null>(null);
@@ -483,7 +483,7 @@ export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Eleme
 
   return (
     <section
-      id={CHAPTER_VIII.slug}
+      id={CHAPTER_VI.slug}
       aria-labelledby="tavola-viii-heading"
       data-state={accepted ? 'approved' : 'invite'}
       className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)] px-5 py-24 text-[var(--color-ceremony-text)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
@@ -491,10 +491,10 @@ export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Eleme
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
           <span className="codex-eyebrow text-[var(--color-ochre)]">
-            TAVOLA {CHAPTER_VIII.roman} · {CHAPTER_VIII.italianTitle}
+            TAVOLA {CHAPTER_VI.roman} · {CHAPTER_VI.italianTitle}
           </span>
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
-            {CHAPTER_VIII.coordinates}
+            {CHAPTER_VI.coordinates}
           </span>
         </header>
 
@@ -517,7 +517,7 @@ export function TavolaVIIIInvite({ onReplay }: TavolaVIIIInviteProps): JSX.Eleme
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule-reverse)] pt-4">
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
-            CODEX · ITALIA — PRANCHA {CHAPTER_VIII.roman}
+            CODEX · ITALIA — PRANCHA {CHAPTER_VI.roman}
           </span>
           <span className="codex-eyebrow text-[var(--color-ochre)]">
             {PERSONAL_CONFIG.startDate} · {PERSONAL_CONFIG.totalDays} DIAS

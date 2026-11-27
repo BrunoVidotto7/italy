@@ -48,7 +48,7 @@ function setupProgressTriggers(mainEl: HTMLElement, callbacks: ChoreographyCallb
     },
   });
 
-  const heroEl = mainEl.querySelector('#da-vinci');
+  const heroEl = mainEl.querySelector(`#${CHAPTERS[0].slug}`);
   if (!heroEl) {
     return;
   }

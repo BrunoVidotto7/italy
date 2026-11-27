@@ -78,7 +78,7 @@ describe('TavolaIDaVinci', () => {
 
     const { container } = render(<TavolaIDaVinci scrollProgress={0} onStartReading={vi.fn()} />);
 
-    const section = container.querySelector('#da-vinci');
+    const section = container.querySelector('#fede');
     expect(section).toBeInTheDocument();
     expect(section).toHaveClass('min-h-[100svh]');
 

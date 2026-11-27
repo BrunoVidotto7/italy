@@ -5,12 +5,8 @@ import { CreationOfAdamInterlude } from './components/CreationOfAdamInterlude';
 import { Preloader } from './components/Preloader';
 import { TavolaIDaVinci } from './components/chapters/TavolaIDaVinci';
 import { TavolaIIRoma } from './components/chapters/TavolaIIRoma';
-import { TavolaIIINapoli } from './components/chapters/TavolaIIINapoli';
 import { TavolaIVVenezia } from './components/chapters/TavolaIVVenezia';
-import { TavolaVAmalfi } from './components/chapters/TavolaVAmalfi';
-import { TavolaVISicilia } from './components/chapters/TavolaVISicilia';
-import { TavolaVIIPalermo } from './components/chapters/TavolaVIIPalermo';
-import { TavolaVIIIInvite } from './components/chapters/TavolaVIIIInvite';
+import { TavolaVIEpilogo } from './components/chapters/TavolaVIEpilogo';
 import { ALL_PRELOAD_IMAGES, CHAPTERS, type ChapterId } from './content/chapters';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { canJumpToChapter, shouldUnlockEpilogue } from './lib/navigationState';
@@ -22,11 +18,7 @@ const STUDY_PLATES = (
   <>
     <TavolaIIRoma />
     <CreationOfAdamInterlude />
-    <TavolaIIINapoli />
     <TavolaIVVenezia />
-    <TavolaVAmalfi />
-    <TavolaVISicilia />
-    <TavolaVIIPalermo />
   </>
 );
 
@@ -104,7 +96,7 @@ export function App(): JSX.Element {
           activeChapter={activeChapter}
           scrollProgress={scrollProgress}
           epilogueUnlocked={epilogueUnlocked}
-          darkTheme={activeChapter === 8}
+          darkTheme={activeChapter === 6}
           onNavigate={handleNavigate}
         />
 
@@ -114,7 +106,7 @@ export function App(): JSX.Element {
             onStartReading={() => scrollToSection('roma')}
           />
           {STUDY_PLATES}
-          <TavolaVIIIInvite onReplay={scrollToTop} />
+          <TavolaVIEpilogo onReplay={scrollToTop} />
         </main>
       </div>
     </div>

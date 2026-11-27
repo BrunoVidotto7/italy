@@ -13,8 +13,8 @@ const RIGHT_HAND_MASK: CSSProperties = {
 
 /**
  * Minimalist gallery interlude inspired by Michelangelo's Creation of Adam,
- * extending Rome's Sistine study before Napoli with scroll-driven approach and
- * an interactive golden-spark toggle between the reaching hands.
+ * extending Rome's Sistine study as the door to the Vatican, with scroll-driven
+ * approach and an interactive golden-spark toggle between the reaching hands.
  */
 export function CreationOfAdamInterlude(): JSX.Element {
   const [sparked, setSparked] = useState(false);

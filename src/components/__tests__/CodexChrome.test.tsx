@@ -7,7 +7,7 @@ describe('CodexChrome', () => {
     cleanup();
   });
 
-  it('renders CODEX · ITALIA, passive TAVOLA II / VIII, and no skip button', () => {
+  it('renders CODEX · ITALIA, passive TAVOLA II / VI, and no skip button', () => {
     const onNavigate = vi.fn();
 
     render(
@@ -22,7 +22,7 @@ describe('CodexChrome', () => {
 
     const header = screen.getByRole('banner');
     expect(header).toHaveTextContent('CODEX · ITALIA');
-    expect(header).toHaveTextContent('TAVOLA II / VIII');
+    expect(header).toHaveTextContent('TAVOLA II / VI');
 
     expect(screen.queryByRole('button', { name: /pular|skip/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /pular|skip/i })).not.toBeInTheDocument();
@@ -31,7 +31,7 @@ describe('CodexChrome', () => {
     expect(progressBar).toHaveStyle({ width: '25%' });
   });
 
-  it('disables dot VIII when epilogueUnlocked is false and navigates for I-VII', () => {
+  it('disables dot VI with a La Tavola hint when epilogueUnlocked is false and navigates for I-V', () => {
     const onNavigate = vi.fn();
 
     render(
@@ -44,24 +44,25 @@ describe('CodexChrome', () => {
       />,
     );
 
-    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
     expect(epilogueDot).toBeDisabled();
+    expect(epilogueDot).toHaveAttribute('title', 'Continue até La Tavola para revelar o Epílogo');
     fireEvent.click(epilogueDot);
     expect(onNavigate).not.toHaveBeenCalled();
 
-    const napoliDot = screen.getByRole('button', { name: 'III · Napoli' });
-    expect(napoliDot).toBeEnabled();
-    fireEvent.click(napoliDot);
+    const vaticanoDot = screen.getByRole('button', { name: 'III · Vaticano' });
+    expect(vaticanoDot).toBeEnabled();
+    fireEvent.click(vaticanoDot);
     expect(onNavigate).toHaveBeenCalledTimes(1);
     expect(onNavigate).toHaveBeenCalledWith(3);
   });
 
-  it('enables dot VIII and calls onNavigate(8) when epilogueUnlocked is true', () => {
+  it('enables dot VI and calls onNavigate(6) when epilogueUnlocked is true', () => {
     const onNavigate = vi.fn();
 
     render(
       <CodexChrome
-        activeChapter={8}
+        activeChapter={6}
         scrollProgress={1}
         epilogueUnlocked={true}
         darkTheme={true}
@@ -70,15 +71,15 @@ describe('CodexChrome', () => {
     );
 
     const header = screen.getByRole('banner');
-    expect(header).toHaveTextContent('TAVOLA VIII / VIII');
+    expect(header).toHaveTextContent('TAVOLA VI / VI');
     expect(header).toHaveAttribute('data-theme', 'dark');
 
-    const epilogueDot = screen.getByRole('button', { name: 'VIII · Epílogo' });
+    const epilogueDot = screen.getByRole('button', { name: 'VI · Epílogo' });
     expect(epilogueDot).toBeEnabled();
     expect(epilogueDot).toHaveAttribute('aria-current', 'step');
 
     fireEvent.click(epilogueDot);
     expect(onNavigate).toHaveBeenCalledTimes(1);
-    expect(onNavigate).toHaveBeenCalledWith(8);
+    expect(onNavigate).toHaveBeenCalledWith(6);
   });
 });
