@@ -2,7 +2,7 @@
 
 **Data:** 2026-11-27
 **Branch:** `familia-roma-veneza` (continua em cima de `1e7a483`)
-**Status:** Rascunho, aguardando aprovação do Bruno
+**Status:** Aprovado (atualizado com a seção grande do Vaticano e as fotos novas)
 **Substitui:** a §6 ("Visual") de `2026-11-27-familia-roma-veneza-design.md` e
 os trechos visuais da abertura e do epílogo desse documento. Conteúdo,
 seções, fotos, dados da viagem e interações continuam valendo.
@@ -47,8 +47,9 @@ e adesivos.
   comanda do jantar, "Não" que foge), agora com o visual de álbum.
 
 ### Não-objetivos
-- Sem conteúdo novo: mesmas seções, mesmas fotos, mesmos pratos e mesmos dados
-  da viagem.
+- Sem seção nova: mesmas seções, mesmos pratos e mesmos dados da viagem. As
+  únicas mudanças de conteúdo são as fotos novas (§5.7) e o Vaticano maior
+  (§5.5).
 - Sem novas bibliotecas: continua React + GSAP + Lenis + Tailwind. As animações
   usam GSAP/CSS/SVG.
 - Sem mexer na `main`. Sem publicação.
@@ -163,7 +164,7 @@ e adesivos.
   "Arrumando as malas…").
 
 ### 5.5 Seções do meio
-- **Roma, Vaticano, Veneza:** mesmas fotos e interações, com o visual de álbum
+- **Roma, Vaticano, Veneza:** mesmas interações, fotos novas (§5.7), com o visual de álbum
   e as fotos que caem. *Minha decisão:* os desenhos técnicos em SVG
   (`ColosseumElevation`, `PantheonSection`, `VeniceFoundation`,
   `RialtoBridgeElevation`) e os "ledgers" de números (`StudyLedger`) **saem**,
@@ -174,6 +175,23 @@ e adesivos.
   Instante", que passa a se chamar algo simples como "Aproximar as mãos"); só
   troca a roupa: a cena fica dentro de uma moldura de foto grande com fita e
   legenda à mão, e a nota vira bilhete amarelo.
+- **Vaticano, seção grande (pedido do Bruno: "uma sessão inteira do Vaticano,
+  com as fotos mais lindas"):** 13 lugares, cada um com sua foto (§5.7), em três
+  blocos de polaroids que caem:
+  - **A Basílica:** Praça e Basílica de São Pedro · Dentro da Basílica ·
+    Baldaquino de Bernini · A cúpula por dentro · A Pietà;
+  - **Os Museus:** Capela Sistina · O Juízo Final · Galeria dos Mapas · Escola
+    de Atenas · A escada em espiral;
+  - **E ainda:** Guarda Suíça · São Pedro à noite.
+  - *Minha decisão:* a "Praça São Pedro" e a "fachada" viram uma foto só
+    ("Praça e Basílica"), porque nenhuma foto da praça vista do chão ficou
+    bonita (grades e telão na frente).
+  - *Minha decisão:* tocar numa polaroid abre um bilhete com uma curiosidade
+    curta daquele lugar (um bilhete aberto por vez); isso substitui a fileira de
+    botões de lugares de hoje.
+  - A subida dos 551 degraus continua e termina mostrando "A vista lá de cima"
+    (foto da praça vista da cúpula).
+  - O bilhete do Pai-Nosso fica nesta seção.
 - **Moeda na Trevi, 551 degraus, gôndola:** mesma mecânica, botões e textos no
   novo estilo. O contador dos degraus em letra à mão grande.
 - **Hora de comer!:** cards de comida viram polaroids com legenda à mão e um
@@ -210,6 +228,26 @@ e adesivos.
   `CelebrationCanvas` com as cores novas ou ser DOM/CSS, o que for mais leve
   no celular.
 
+### 5.7 Fotos (aprovadas pelo Bruno)
+- O Bruno revisou e aprovou um conjunto novo de fotos, todas de originais
+  grandes (3.000 a 20.000 px) e nítidas, de licença livre (Wikimedia Commons e
+  Pexels). Escolhas e dados de origem: `.superpowers/photos/picks.json` +
+  `.superpowers/photos/candidates.json` (fora do git; os créditos vão para
+  `public/images/CREDITS.md`).
+- 40 fotos: Roma 7 (Coliseu, Panteão, Trevi, Trastevere, Santa Maria Maggiore,
+  São João de Latrão, Santa Maria in Trastevere), Criação de Adão (2 recortes:
+  mão de Adão e mão de Deus, do scan de 6720 px), Vaticano 13 (lista em §5.5),
+  Veneza 5, comida 13.
+- **Equilíbrio de resolução (escolha do Bruno: "B · tamanho certo"):** o Bruno
+  viu que arquivo grande demais encolhido pelo navegador fica serrilhado e com
+  cara estranha. Então cada foto vai em **três larguras (640, 1080 e 1600 px)**,
+  WebP, redução de qualidade alta (Lanczos), **sem nitidez extra e sem
+  suavização**, e a página usa `srcset` + `sizes` para o navegador baixar a
+  largura mais próxima do tamanho real na tela. Nunca ampliar: se o original
+  (ou o recorte) for menor que uma largura, ela não é gerada.
+- A tela de carregamento pré-carrega a mesma largura que a página vai usar
+  (mesmo `srcset`/`sizes`), para não baixar duas vezes.
+
 ## 6. Testes e verificação
 
 - `npm run check` verde.
@@ -233,6 +271,8 @@ e adesivos.
 - Saem os desenhos técnicos (Coliseu, Panteão, fundações de Veneza, Rialto) e
   os quadros de números; as curiosidades viram bilhetes.
 - Fontes Caveat, Caveat Brush e Nunito; paleta tomate/verde/amarelo/azul.
+- Vaticano: Praça e fachada numa foto só; tocar na polaroid abre o bilhete da
+  curiosidade; três blocos (Basílica, Museus, E ainda).
 - O cartão de embarque substitui o esquema de itinerário atual.
 - Preloader no mesmo estilo ("Arrumando as malas…").
 - Criação de Adão mantém a interação, só muda a moldura.

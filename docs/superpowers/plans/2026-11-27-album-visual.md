@@ -2,10 +2,10 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Re-dress the whole family Italy site as a homemade photo album (taped
+**Goal:** Swap in the owner-approved high-resolution photo set (responsive sizes) and re-dress the whole family Italy site as a homemade photo album (taped
 polaroids, handwriting, grid paper, sticky notes) with three signature
 animations (photos dropping in, a plane flying over a hand-drawn map, confetti
-on "Sim"), mobile first, keeping all content and playful interactions.
+on "Sim"), mobile first, with a much larger Vaticano section, keeping all content and playful interactions.
 
 **Architecture:** A small set of shared album primitives (`Polaroid`,
 `StickyNote`, `Doodle`, `HandwrittenReveal`) plus album CSS in `tokens.css`
@@ -46,6 +46,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
   famiglia`, `códice`, plus the existing `FORBIDDEN_RE` words.
 - Touch targets ≥ 44px. Layout checked first at 390×844, must not overflow at
   320px wide.
+- Photos: only the approved set (`.superpowers/photos/picks.json`), three widths 640/1080/1600, WebP q85, no sharpening, no softening, never upscaled; always rendered with `srcSet` + `sizes`.
 - `prefers-reduced-motion: reduce` → no drops, no flight, no write-on, no
   confetti; everything rendered in its final state.
 - Humour never about the sacred (unchanged rule).
@@ -54,21 +55,74 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 ## Review Focus
 
 1. **320px phone, final screen** — the "não…" must stay fully inside the note
-   and never land on "Sim!!!" → test in Task 8 (arena 300×190).
+   and never land on "Sim!!!" → test in Task 10 (arena 300×190).
 2. **Double/rapid tap on "Sim!!!"** — one celebration, one boarding pass, no
-   re-mount flicker → test in Task 8.
+   re-mount flicker → test in Task 10.
 3. **Reduced motion everywhere** — drops, flight, write-on and confetti skipped,
-   content visible → tests in Tasks 2, 4 and 8.
+   content visible → tests in Tasks 3, 5 and 10.
 4. **Touch devices and hover** — polaroid "straighten on hover" must only apply
    under `@media (hover: hover)` so a tap doesn't leave photos stuck straight
-   → CSS rule in Task 1, checked in Task 9 visual pass.
+   → CSS rule in Task 2, checked in Task 11 visual pass.
 5. **Rotating the phone / resizing after photos dropped** — photos stay in
    place (drops use `gsap.from` with `clearProps: 'transform,opacity'` and
-   `once: true`) → assertion on the gsap mock in Task 2.
+   `once: true`) → assertion on the gsap mock in Task 3.
 
 ---
 
-### Task 1: Album foundation (fonts, palette, primitives, gallery)
+### Task 1: New photo set with responsive sizes
+
+The owner approved a new photo set and chose "B · tamanho certo": three widths
+per photo, no extra sharpening and no softening (spec §5.7).
+
+**Inputs (outside git):** `.superpowers/photos/picks.json` (`{ slot: n }`) and
+`.superpowers/photos/candidates.json` (`slot`, `n`, `file`, `sourcePage`,
+`author`, `license`, `origWidth`, `origHeight`). The picked file for a slot is
+the candidates row with that `slot` and `n`.
+
+**Files:**
+- Create: `scripts/export-photos.py` (one-off, committed for reproducibility; reads the two JSON files, writes `public/images/`)
+- Create: `public/images/<name>-640.webp`, `-1080.webp`, `-1600.webp` for each photo below; rewrite `public/images/CREDITS.md`
+- Delete: every old `public/images/*.webp`
+- Modify: `src/content/chapters.ts`, `src/content/tavola.ts`, `src/lib/preloader.ts`, `src/components/Preloader.tsx`, `src/App.tsx`, `src/components/studies/StudyGallery.tsx`, every component that renders a `CHAPTER_IMAGES` photo
+- Test: `src/content/__tests__/content.test.ts`, `src/lib/__tests__/preloader.test.ts`, `src/components/__tests__/Preloader.test.tsx`
+
+**Photo names** (`<name>` ← `<slot>` in picks): every `roma-*`, `venezia-*`, `tavola-*` and `vaticano-*` slot keeps its slot name (`vaticano-fachada`, `vaticano-nave`, `vaticano-baldacchino`, `vaticano-cupola-dentro`, `vaticano-pieta`, `vaticano-sistina-teto`, `vaticano-juizo-final`, `vaticano-galeria-mapas`, `vaticano-escola-atenas`, `vaticano-scala`, `vaticano-guardia`, `vaticano-cupola-vista`, `vaticano-noite`); `creation-of-adam` produces two crops, `adam-left` (Adam's hand and forearm) and `adam-right` (God's hand and forearm), framed like the current `adam-left.webp`/`adam-right.webp` (same aspect ~1.17:1, the two fingertips near the inner edges so the existing stage still meets in the middle). 40 photos in total.
+
+**Export rules:** convert to sRGB, resize with Lanczos to widths 640, 1080 and 1600 px (keep aspect), WebP quality 85, no sharpening, no blur, strip metadata. Never upscale: skip a width larger than the source (or crop) width and record the widths actually written. If a 1600 file exceeds 550 KB, re-encode that file at quality 80.
+
+**Interfaces:**
+- Produces in `src/content/chapters.ts`:
+  ```ts
+  export interface ResponsiveImage { readonly src: string; readonly srcSet: string; readonly sizes: string }
+  export const PHOTO_SIZES = {
+    card: '(max-width: 640px) 46vw, 320px',
+    wide: '(max-width: 640px) 92vw, 640px',
+    hero: '(max-width: 640px) 100vw, 1000px',
+  } as const;
+  export function photo(name: string, sizes: string, widths: readonly number[] = [640, 1080, 1600]): ResponsiveImage;
+  // src = largest width ≤ 1080 in widths; srcSet = "/images/<name>-<w>.webp <w>w" joined by ", "
+  export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage>;
+  export const ALL_PRELOAD_IMAGES: readonly ResponsiveImage[];
+  ```
+  `ChapterImageKey` (40): `romaColosseum, romaPantheon, romaTrevi, romaTrastevere, romaMaggiore, romaLaterano, romaSantaMariaTrastevere, adamLeft, adamRight, vaticanoFachada, vaticanoNave, vaticanoBaldacchino, vaticanoCupolaDentro, vaticanoPieta, vaticanoSistinaTeto, vaticanoJuizoFinal, vaticanoGaleriaMapas, vaticanoEscolaAtenas, vaticanoScala, vaticanoGuardia, vaticanoCupolaVista, vaticanoNoite, veneziaCanal, veneziaRialto, veneziaCalli, veneziaMosaici, veneziaSanMarco` + the 13 `tavola*` keys. Preset per photo: food and gallery photos `card`; Colosseum, Venice canal, `vaticanoCupolaVista`, `vaticanoFachada` `wide`; Adam crops `wide`. Later tasks that change a photo's layout must change its preset to match.
+  - Old keys removed: `vaticanoPiazza` → use `vaticanoFachada`; `vaticanoBasilica` → `vaticanoNave`; `vaticanoSistina` → `vaticanoSistinaTeto`. The current Vaticano component keeps its 6 places with these swaps until Task 7.
+  - `StudyPlace.imageSrc: string` becomes `StudyPlace.image: ResponsiveImage`; dishes in `tavola.ts` likewise (`image`).
+  - Every `<img>` showing a `CHAPTER_IMAGES` photo renders `src`, `srcSet`, `sizes`.
+  - `preloadAssets({ images: readonly ResponsiveImage[], … })` (rename from `imageUrls`); the default loader sets `img.sizes`, then `img.srcset`, then `img.src`, so the browser picks the same candidate the page will. `Preloader` prop `imageUrls` → `images`.
+  - `CREDITS.md`: one row per photo: `| <name>-{640,1080,1600}.webp | <author> | <sourcePage> | <licence> |` (list only the widths written), licence normalised to the allowed spellings (`CC0 1.0`, `CC BY x.y`, `CC BY-SA x.y`, `Pexels License`, `Public Domain`); author HTML stripped; the Adam rows credit "Michelangelo Buonarroti (scan via Wikimedia Commons)". No row may have an empty author — if `candidates.json` has none (e.g. `tavola-espresso`), read it from the source page.
+
+- [ ] **Step 1: Write failing tests:**
+  - content: `ALL_PRELOAD_IMAGES` has 40 entries; for each, every URL in `srcSet` exists under `public/`, is a `.webp`, and its `<w>w` descriptor equals the `-<w>.webp` suffix of that URL (the export script itself asserts each written file's real pixel width equals its suffix); size limits per file: `-640` < 160 KB, `-1080` < 320 KB, `-1600` < 560 KB; sum of all `src` files < 10 MB; `CREDITS.md` has 40 rows, each names a photo `<name>` used in `ALL_PRELOAD_IMAGES`, non-empty author, https source, allowed licence; no old file names (`vaticano-piazza`, `vaticano-basilica`, `vaticano-sistina.webp`) remain in `public/images`.
+  - `photo('x', PHOTO_SIZES.card)` → `{ src: '/images/x-1080.webp', srcSet: '/images/x-640.webp 640w, /images/x-1080.webp 1080w, /images/x-1600.webp 1600w', sizes: '(max-width: 640px) 46vw, 320px' }`; `photo('y', PHOTO_SIZES.wide, [640, 900])` → src `/images/y-900.webp`, srcSet with `640w` and `900w` only.
+  - preloader: with a stubbed `Image`, loading `{ src, srcSet, sizes }` assigns `sizes` and `srcset` before `src` (record assignment order).
+- [ ] **Step 2: Run** `npx vitest run src/content src/lib/__tests__/preloader.test.ts src/components/__tests__/Preloader.test.tsx` — Expected: FAIL.
+- [ ] **Step 3: Write and run `scripts/export-photos.py`** (Python 3 + Pillow, already installed). Check the Adam crops by eye against the old files before deleting them, then delete the old `.webp` files and rewrite `CREDITS.md`.
+- [ ] **Step 4: Implement** the `chapters.ts`/`tavola.ts`/preloader/component changes; update any test that read `imageSrc`/string URLs.
+- [ ] **Step 5: Run** `npx vitest run` then `npm run check` — Expected: PASS.
+- [ ] **Step 6: Visual check:** `npm run dev`, headless Chrome at 390×844 DPR 3 and 1440×900 DPR 2: every section's photos are crisp, not jagged, and the network log shows one width per photo (no duplicate downloads). Save screenshots to `/tmp/album-shots/task1/` and report paths and total bytes downloaded at 390×844.
+- [ ] **Step 7: Commit** `feat: new high-resolution photo set with responsive sizes`.
+
+### Task 2: Album foundation (fonts, palette, primitives, gallery)
 
 **Files:**
 - Modify: `index.html` (font link), `src/styles/tokens.css` (palette, font
@@ -79,13 +133,14 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - Test: `src/components/album/__tests__/album.test.tsx`
 
 **Interfaces:**
+- Consumes: `ResponsiveImage` and `CHAPTER_IMAGES` from Task 1.
 - Produces:
-  - `Polaroid(props: { src: string; alt: string; caption: string; detail?: string; tilt?: number; tape?: 'yellow' | 'green' | 'pink'; size?: 'sm' | 'md' | 'lg'; selected?: boolean; className?: string; dropGroup?: string }): JSX.Element`
-    — renders `<figure class="polaroid js-photo-drop …" data-drop-group={dropGroup} data-selected style="--tilt: <tilt>deg">`, a tape `<span aria-hidden class="tape tape--<color>">`, the `<img>` (with `alt`), and `<figcaption>` with `caption` in Caveat and optional `detail` in small Nunito.
+  - `Polaroid(props: { image: ResponsiveImage; alt: string; caption: string; detail?: string; tilt?: number; tape?: 'yellow' | 'green' | 'pink'; size?: 'sm' | 'md' | 'lg'; selected?: boolean; className?: string; dropGroup?: string }): JSX.Element`
+    — renders `<figure class="polaroid js-photo-drop …" data-drop-group={dropGroup} data-selected style="--tilt: <tilt>deg">`, a tape `<span aria-hidden class="tape tape--<color>">`, the `<img>` (with `alt`, `src`, `srcSet`, `sizes` from `image`), and `<figcaption>` with `caption` in Caveat and optional `detail` in small Nunito.
   - `StickyNote(props: { children: ReactNode; tilt?: number; className?: string; 'data-testid'?: string }): JSX.Element` — `<aside role="note" class="sticky-note">`.
   - `Doodle(props: { kind: 'star' | 'heart' | 'wave' | 'arrow'; className?: string }): JSX.Element` — inline `aria-hidden` SVG; paths copied from `final.html`.
   - CSS classes in `tokens.css`: `.album-paper` (grid background), `.font-hand` (Caveat), `.font-brush` (Caveat Brush), `.font-body` (Nunito), `.polaroid`, `.tape`, `.tape--yellow|green|pink`, `.sticky-note`, `.btn-blob` (tomato pill/blob, Caveat Brush, min-height 44px), `.btn-sketch` (dashed outline secondary button), `.ruled-paper` (notebook lines + red margin, from `final.html` `.note`).
-  - `StudyGallery` keeps its exact props (`places`, `activePlaceId`, `tilts?`) but renders each place as a `Polaroid` (`caption = captionTitle`, `detail = captionDetail`, `selected`, `dropGroup = activePlaceId-independent group id = places[0].id`).
+  - `StudyGallery` keeps its exact props (`places`, `activePlaceId`, `tilts?`) but renders each place as a `Polaroid` (`image = place.image`, `caption = captionTitle`, `detail = captionDetail`, `selected`, `dropGroup = activePlaceId-independent group id = places[0].id`).
 
 - [ ] **Step 1: Write the failing tests** in `album.test.tsx`:
   - `Polaroid renders image, caption, tape and drop hooks`: `getByRole('img', { name: alt })`; `getByText(caption)`; figure has classes `polaroid` and `js-photo-drop`; `data-drop-group` equals the prop; `style` contains `--tilt: -4deg` for `tilt={-4}`.
@@ -94,12 +149,12 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
   - `Doodle is decorative`: rendered `svg` has `aria-hidden="true"`.
   - `StudyGallery renders polaroids with selection`: 3 places, active id = 2nd → three `figure.polaroid`, only the 2nd has `data-selected="true"`.
 - [ ] **Step 2: Run** `npx vitest run src/components/album` — Expected: FAIL (modules not found).
-- [ ] **Step 3: Implement** the three primitives, the CSS and the new font link; switch `StudyGallery` to `Polaroid`. Hover lift/straighten only inside `@media (hover: hover)`. Keep the old CSS classes for now (later tasks stop using them; Task 9 deletes leftovers).
+- [ ] **Step 3: Implement** the three primitives, the CSS and the new font link; switch `StudyGallery` to `Polaroid`. Hover lift/straighten only inside `@media (hover: hover)`. Keep the old CSS classes for now (later tasks stop using them; Task 11 deletes leftovers).
 - [ ] **Step 4: Run** `npx vitest run src/components` — Expected: PASS (fix any existing gallery assertions that relied on the old caption markup, keeping their intent).
 - [ ] **Step 5: Run** `npm run check` — Expected: PASS.
 - [ ] **Step 6: Commit** `feat: album primitives, palette and fonts`.
 
-### Task 2: Photo drops and heading pop in the choreography
+### Task 3: Photo drops and heading pop in the choreography
 
 **Files:**
 - Create: `src/lib/photoDrop.ts`
@@ -107,7 +162,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - Test: `src/lib/__tests__/photoDrop.test.ts`, `src/__tests__/App.test.tsx`
 
 **Interfaces:**
-- Consumes: `.js-photo-drop` + `data-drop-group` from Task 1.
+- Consumes: `.js-photo-drop` + `data-drop-group` from Task 2.
 - Produces:
   - `dropDelays(count: number, isMobile: boolean): number[]` — seconds. Desktop: `i * 0.3`. Mobile: batches of 3: `Math.floor(i / 3) * 0.9 + (i % 3) * 0.3`.
   - `isMobileViewport(): boolean` — `matchMedia('(max-width: 640px)')`, `false` without `matchMedia`.
@@ -125,7 +180,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - [ ] **Step 6: Run** `npm run check` — Expected: PASS.
 - [ ] **Step 7: Commit** `feat: photos drop into the album as you scroll`.
 
-### Task 3: Plain-Portuguese content, navigation and preloader
+### Task 4: Plain-Portuguese content, navigation and preloader
 
 **Files:**
 - Modify: `src/content/chapters.ts`, `src/content/prayers.ts`, `src/content/personal.ts`,
@@ -169,11 +224,11 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 
 - [ ] **Step 1: Update tests first**: content test asserts the exact titles/navLabels above, PT-only prayers, and every `PersonalConfig` value above verbatim (rows in order); CodexChrome test asserts the header text `Nossa viagem pra Itália`, `getByRole('navigation', { name: 'Navegação do site' })`, the locked hint as the disabled dot's `title`; Preloader test asserts `Arrumando as malas…`; App test: add `CHIC_RE = /prancha|codex|códice|tavola\s+[ivx]+\b|viaggio approvato|comanda della famiglia/i` and assert it does not match `document.body.textContent` nor any `[aria-label]` value after ready; update the nav click to `name: 'Hora de comer!'`.
 - [ ] **Step 2: Run** `npx vitest run` — Expected: FAIL on the new assertions.
-- [ ] **Step 3: Implement** the content and component changes. Chapters still render with their old layouts in this task; only replace their header strip (roman/coordinates eyebrows) with the new `title` and remove references to deleted fields. The epilogue may temporarily render the new `PersonalConfig` fields in its current layout (Task 8 rebuilds it); remove its uses of deleted fields.
+- [ ] **Step 3: Implement** the content and component changes. Chapters still render with their old layouts in this task; only replace their header strip (roman/coordinates eyebrows) with the new `title` and remove references to deleted fields. The epilogue may temporarily render the new `PersonalConfig` fields in its current layout (Task 10 rebuilds it); remove its uses of deleted fields.
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
 - [ ] **Step 5: Commit** `feat: plain-Portuguese album copy, simple nav and preloader`.
 
-### Task 4: Opening with the flight map
+### Task 5: Opening with the flight map
 
 **Files:**
 - Create: `src/components/album/HandwrittenReveal.tsx`, `src/components/fede/FlightMap.tsx`
@@ -201,7 +256,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
 - [ ] **Step 5: Commit** `feat: album opening with the plane flying São Paulo → Roma → Veneza`.
 
-### Task 5: Roma and the Creation of Adam
+### Task 6: Roma and the Creation of Adam
 
 **Files:**
 - Modify: `src/components/chapters/TavolaIIRoma.tsx`, `src/components/CreationOfAdamInterlude.tsx`
@@ -219,26 +274,51 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
 - [ ] **Step 5: Commit** `feat: Roma and the Creation of Adam in the album style`.
 
-### Task 6: Vaticano and Veneza
+### Task 7: Vaticano, the big section
 
 **Files:**
-- Modify: `src/components/chapters/TavolaIIIVaticano.tsx`, `src/components/chapters/TavolaIVVenezia.tsx`
-- Delete: `src/components/svg/VeniceFoundation.tsx`, `src/components/svg/RialtoBridgeElevation.tsx`,
-  `src/components/studies/StudyLedger.tsx` (no users left after this task)
-- Test: `src/components/chapters/__tests__/TavolaIIIVaticano.test.tsx`,
-  `src/components/chapters/__tests__/TavolaIVVenezia.test.tsx`
+- Modify: `src/components/chapters/TavolaIIIVaticano.tsx`
+- Create: `src/content/vaticano.ts`
+- Delete: `src/components/studies/StudyLedger.tsx` and `StudyLedger` usage here (Task 8 removes the Veneza usage; delete the file in whichever of Task 7/8 runs second)
+- Test: `src/components/chapters/__tests__/TavolaIIIVaticano.test.tsx`, `src/content/__tests__/content.test.ts`
 
 **Interfaces:**
-- Consumes: primitives, `StudyGallery`, `DOME_STAGES`/`DOME_TOTAL_STEPS`/`nextStageIndex`, `PRAYERS`.
-- Produces: no new exports. Removed: `vaticano-ledger`, `venezia-rialto-ledger`, the submerged and thrust toggles and their notes. Kept: Vaticano place selector + `vaticano-place-note`, `dome-climb`, `gondola`, Veneza place selector + `venezia-place-note`.
+- Consumes: `Polaroid`, `StickyNote`, `Doodle`, `CHAPTER_IMAGES` (Task 1 keys), `DOME_STAGES`/`DOME_TOTAL_STEPS`/`nextStageIndex`, `PRAYERS`.
+- Produces in `src/content/vaticano.ts`:
+  ```ts
+  export type VaticanoGroupId = 'basilica' | 'musei' | 'ancora';
+  export interface VaticanoPlace { readonly id: string; readonly name: string; readonly image: ResponsiveImage; readonly alt: string; readonly fact: string; readonly group: VaticanoGroupId }
+  export const VATICANO_GROUPS: readonly { id: VaticanoGroupId; title: string }[]; // 'A Basílica', 'Os Museus', 'E ainda'
+  export const VATICANO_PLACES: readonly VaticanoPlace[];
+  ```
+  Exactly 12 grid places, in this order and with these names: basilica group — `Praça e Basílica de São Pedro` (vaticanoFachada), `Dentro da Basílica` (vaticanoNave), `Baldaquino de Bernini` (vaticanoBaldacchino), `A cúpula por dentro` (vaticanoCupolaDentro), `A Pietà` (vaticanoPieta); musei — `Capela Sistina` (vaticanoSistinaTeto), `O Juízo Final` (vaticanoJuizoFinal), `Galeria dos Mapas` (vaticanoGaleriaMapas), `Escola de Atenas` (vaticanoEscolaAtenas), `A escada em espiral` (vaticanoScala); ancora — `Guarda Suíça` (vaticanoGuardia), `São Pedro à noite` (vaticanoNoite). The 13th place, `A vista lá de cima` (vaticanoCupolaVista), stays the reward photo at the end of the dome climb and is not in `VATICANO_PLACES`. `fact`: one short, warm, true curiosity each, no humour about the sacred (e.g. Pietà: "Michelangelo tinha só 24 anos quando esculpiu a Pietà — e é a única obra que ele assinou.").
 
-- [ ] **Step 1: Update tests first:** Vaticano — h2 `Vaticano`; six selectable places still work; dome climb still reaches 551 and shows the view (existing assertions), the counter element uses `.font-hand`; a `role="note"` contains `Pai nosso, que estais nos céus`; no `vaticano-ledger`. Veneza — h2 `Veneza`; place selector works; `gondola` present; a `role="note"` contains `Paz e bem!`; a note carries the pilings fact (`/estacas/i`); no `svg[data-submerged]`, `svg[data-thrust]`, `venezia-rialto-ledger`, or buttons named `/Abaixo da Linha d'Água|Linha de Empuxo/i`.
+Layout: h2 `Vaticano`, short intro, the Pai-Nosso `StickyNote`, then for each group a handwritten group title and a polaroid grid (2 columns on phones, 3 on desktop; one `dropGroup` per group). Each polaroid is a `<button type="button" aria-pressed>` wrapping the `Polaroid`, accessible name = place name. Tapping opens that place's fact in a `StickyNote` with `data-testid="vaticano-place-note"` right below the grid of that group; only one note open at a time; tapping the same polaroid again closes it. Then the dome climb (existing behaviour), whose final stage shows `vaticanoCupolaVista` as a polaroid captioned `A vista lá de cima`. Removed: the old place-button row and `vaticano-ledger`.
+
+- [ ] **Step 1: Write failing tests:** content — `VATICANO_PLACES` has 12 entries with the names above in order, each `image.srcSet` non-empty and each `fact` non-empty and not matching the forbidden-words regex used in `App.test.tsx`. Component — h2 `Vaticano`; group titles `A Basílica`, `Os Museus`, `E ainda`; 12 buttons with the place names; clicking `A Pietà` sets its `aria-pressed="true"` and shows `vaticano-place-note` containing `24 anos`; clicking `Galeria dos Mapas` moves the single note there (only one `vaticano-place-note` in the DOM); clicking it again removes the note; a `role="note"` contains `Pai nosso, que estais nos céus`; dome climb still reaches 551 and then shows an image with alt for the view and the caption `A vista lá de cima`; no `vaticano-ledger`.
 - [ ] **Step 2: Run** the two test files — Expected: FAIL.
-- [ ] **Step 3: Implement** with polaroids, sticky notes and `btn-blob` buttons; dome counter large in Caveat Brush; gondola keeps its scroll behaviour. Delete the listed files.
+- [ ] **Step 3: Implement** with polaroids, sticky notes and `btn-blob` buttons; dome counter large in Caveat Brush.
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
-- [ ] **Step 5: Commit** `feat: Vaticano and Veneza in the album style`.
+- [ ] **Step 5: Commit** `feat: big Vaticano section with 13 places in the album style`.
 
-### Task 7: Hora de comer!
+### Task 8: Veneza
+
+**Files:**
+- Modify: `src/components/chapters/TavolaIVVenezia.tsx`
+- Delete: `src/components/svg/VeniceFoundation.tsx`, `src/components/svg/RialtoBridgeElevation.tsx` (and `StudyLedger.tsx` if Task 7 left it)
+- Test: `src/components/chapters/__tests__/TavolaIVVenezia.test.tsx`
+
+**Interfaces:**
+- Consumes: primitives, `StudyGallery`, `PRAYERS`.
+- Produces: no new exports. Removed: `venezia-rialto-ledger`, the submerged and thrust toggles and their notes. Kept: place selector + `venezia-place-note`, `gondola`.
+
+- [ ] **Step 1: Update tests first:** h2 `Veneza`; place selector works; `gondola` present; a `role="note"` contains `Paz e bem!`; a note carries the pilings fact (`/estacas/i`); no `svg[data-submerged]`, `svg[data-thrust]`, `venezia-rialto-ledger`, or buttons named `/Abaixo da Linha d'Água|Linha de Empuxo/i`.
+- [ ] **Step 2: Run** the test file — Expected: FAIL.
+- [ ] **Step 3: Implement** with polaroids, sticky notes and `btn-blob` buttons; gondola keeps its scroll behaviour. Delete the listed files.
+- [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
+- [ ] **Step 5: Commit** `feat: Veneza in the album style`.
+
+### Task 9: Hora de comer!
 
 **Files:**
 - Modify: `src/components/chapters/TavolaVTavola.tsx`, `src/content/tavola.ts` (only if copy needs simpler names), `src/lib/comanda.ts` (only user-facing strings)
@@ -254,7 +334,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
 - [ ] **Step 5: Commit** `feat: Hora de comer! as album polaroids and the family order pad`.
 
-### Task 8: The surprise ending (match `final.html`)
+### Task 10: The surprise ending (match `final.html`)
 
 **Files:**
 - Create: `src/components/epilogo/BoardingPass.tsx`
@@ -263,7 +343,7 @@ the rest). Open them in a browser to copy exact colours, sizes and timings.
 - Test: `src/components/chapters/__tests__/TavolaVIEpilogo.test.tsx`, `src/__tests__/App.test.tsx`
 
 **Interfaces:**
-- Consumes: `PERSONAL_CONFIG` (Task 3 shape), `computeRunawayPosition`, `HandwrittenReveal`, `Polaroid`, `Doodle`, `CelebrationCanvas`.
+- Consumes: `PERSONAL_CONFIG` (Task 4 shape), `computeRunawayPosition`, `HandwrittenReveal`, `Polaroid`, `Doodle`, `CelebrationCanvas`.
 - Produces: `BoardingPass(props: { pass: PersonalConfig['boardingPass'] }): JSX.Element` — `<article data-testid="boarding-pass" aria-label={pass.title}>` with the red top band (`route`, `tagline`), `h3` title, a `<dl>` of `rows`, and the `footer`. `TavolaVIEpilogo` keeps `{ onReplay }`.
 
 Layout and behaviour (copy from `final.html`): album paper section with polaroids of Trevi, gelato, carbonara, Veneza in the corners and star/heart doodles; a `.ruled-paper` note with tape; `HandwrittenReveal` for `namesLine` (as `h2`, id `epilogo-heading`) then `question` (Caveat Brush tomato, `questionHighlight` in green), starting when the section scrolls into view; then the arena with the "Sim!!!" blob (tomato SVG blob + yellow ring drawn on, gentle bob) and `simHint` arrow, and the small dashed "não…". On each dodge: new position from `computeRunawayPosition` (existing touch/pointer handlers stay), `scale(max(0.6, 1 - 0.07 * dodgeCount))`, quip `dodgeQuips[(n-1) % length]` in `data-testid="dodge-footnote"` (`aria-live="polite"`). On "Sim!!!": `data-state="approved"`, note fades/blurs behind, `CelebrationCanvas` confetti, stamp `stampLabel` slams in, a plane crosses, `BoardingPass` slides up; a `btn-sketch` `replayLabel` calls `onReplay`.
@@ -281,7 +361,7 @@ Layout and behaviour (copy from `final.html`): album paper section with polaroid
 - [ ] **Step 4: Run** `npx vitest run` then `npm run check` — Expected: PASS.
 - [ ] **Step 5: Commit** `feat: album surprise ending with confetti and the family boarding pass`.
 
-### Task 9: Sweep and mobile-first visual check
+### Task 11: Sweep and mobile-first visual check
 
 **Files:**
 - Modify: `src/styles/tokens.css` (delete unused classes: `.codex-*`, `.btn-framed*`, `.btn-chip`, `.postcard`, `.paper-grain`, old font classes, old colour vars), `index.html` (meta description in the new voice), `README.md` (one paragraph on the album look)
