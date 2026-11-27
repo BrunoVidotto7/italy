@@ -31,7 +31,7 @@ export const VATICANO_PLACES: readonly VaticanoPlace[] = [
     name: 'Dentro da Basílica',
     image: CHAPTER_IMAGES.vaticanoNave,
     alt: 'Nave central da Basílica de São Pedro em direção ao altar',
-    fact: 'A nave é tão grande que uma estátua da Estátua da Liberdade caberia de pé por dentro.',
+    fact: 'No chão da nave há marcas mostrando até onde chegariam outras grandes igrejas do mundo — e todas cabem aqui dentro.',
     group: 'basilica',
   },
   {
@@ -39,7 +39,7 @@ export const VATICANO_PLACES: readonly VaticanoPlace[] = [
     name: 'Baldaquino de Bernini',
     image: CHAPTER_IMAGES.vaticanoBaldacchino,
     alt: 'Baldaquino de bronze de Bernini sobre o altar papal',
-    fact: 'O bronze veio em parte do teto do Panteão — 29 metros de colunas enroladas como laço.',
+    fact: 'Diz a tradição que parte do bronze veio do Panteão — são 29 metros de colunas torcidas.',
     group: 'basilica',
   },
   {
@@ -63,7 +63,7 @@ export const VATICANO_PLACES: readonly VaticanoPlace[] = [
     name: 'Capela Sistina',
     image: CHAPTER_IMAGES.vaticanoSistinaTeto,
     alt: 'Teto da Capela Sistina pintado por Michelangelo',
-    fact: 'Michelangelo pintou o teto de pé, de 1508 a 1512 — dizia que a poeira o fazia orar.',
+    fact: 'Michelangelo pintou o teto em quatro anos, de 1508 a 1512, quase sempre de pé num andaime, olhando pra cima.',
     group: 'musei',
   },
   {
@@ -71,7 +71,7 @@ export const VATICANO_PLACES: readonly VaticanoPlace[] = [
     name: 'O Juízo Final',
     image: CHAPTER_IMAGES.vaticanoJuizoFinal,
     alt: 'Afresco do Juízo Final na parede do altar da Capela Sistina',
-    fact: 'São quase 300 figuras numa parede só — Michelangelo voltou 25 anos depois do teto.',
+    fact: 'São quase 400 figuras numa parede só — Michelangelo voltou para pintá-la mais de 20 anos depois do teto.',
     group: 'musei',
   },
   {
