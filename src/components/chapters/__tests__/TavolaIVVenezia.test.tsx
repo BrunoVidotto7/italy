@@ -50,7 +50,7 @@ describe('TavolaIVVenezia', () => {
     expect(mosaiciImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaMosaici.src);
 
     for (const img of [sanMarcoImg, rialtoImg, calliImg, mosaiciImg]) {
-      expect(img).toHaveClass('codex-photo');
+      expect(img.closest('figure')).toHaveClass('polaroid');
     }
 
     const foundationSvg = screen.getByTestId('venice-foundation-svg');
