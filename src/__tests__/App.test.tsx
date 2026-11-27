@@ -285,10 +285,8 @@ describe('App integration', () => {
       'II. Fontana di Trevi',
       'III. Trastevere',
       'Aproximar as mãos',
-      "Ver Abaixo da Linha d'Água",
       'III. Ponte di Rialto',
       'IV. Calli & Canais',
-      'Linha de Empuxo · Estacas',
       'Sim!!!',
     ]) {
       fireEvent.click(screen.getByRole('button', { name: label }));

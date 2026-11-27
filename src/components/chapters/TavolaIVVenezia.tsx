@@ -3,9 +3,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CHAPTERS, CHAPTER_IMAGES, type ResponsiveImage } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
-import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
-import { RialtoBridgeElevation } from '../svg/RialtoBridgeElevation';
-import { VeniceFoundation } from '../svg/VeniceFoundation';
+import { Polaroid } from '../album/Polaroid';
+import { StickyNote } from '../album/StickyNote';
+import { PRAYERS } from '../../content/prayers';
 import { prefersReducedMotion } from '../../lib/reducedMotion';
 
 type VeneziaPlaceId = 'san-marco' | 'rialto' | 'calli' | 'mosaici';
@@ -70,12 +70,6 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
 ];
 
 const TILTS = ['-1.8deg', '1.3deg', '-1.1deg', '2deg'] as const;
-
-const RIALTO_LEDGER: readonly StudyLedgerRow[] = [
-  { label: 'Um arco só', value: 'Quase 29 metros cruzando o canal sem apoio no meio' },
-  { label: 'Segura por', value: '12.000 estacas fincadas na lama — está firme desde 1591' },
-  { label: 'Recorde', value: 'A ponte mais velha — e mais fotografada — do Grande Canal' },
-];
 
 function findVeneziaPlace(activePlaceId: VeneziaPlaceId): VeneziaGalleryPlace {
   return (
@@ -146,79 +140,6 @@ function VeneziaLandmarksGallery(): JSX.Element {
   );
 }
 
-function VeneziaRialtoStudy(): JSX.Element {
-  const [showThrust, setShowThrust] = useState(false);
-
-  return (
-    <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
-      <div className="flex flex-col gap-5 lg:col-span-5">
-        <span className="codex-eyebrow text-[var(--color-sienna)]">
-          ESTUDO DE ENGENHARIA · ARCO DE RIALTO
-        </span>
-
-        <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
-          Um Único Arco Sobre Doze Mil Estacas
-        </h3>
-
-        <p className="font-sans text-sm leading-[1.68] text-[var(--color-ink-muted)]">
-          Para vencer quase trinta metros com perfil baixo sem afundar na argila mole da laguna, os
-          carpinteiros cravaram estacas inclinadas perpendicularmente à linha de pressão do arco,
-          recebendo o empuxo horizontal direto das duas rampas de pedra.
-        </p>
-
-        <StudyLedger
-          data-testid="venezia-rialto-ledger"
-          className="divide-y divide-[var(--color-rule-soft)] border-t border-b border-[var(--color-rule)]"
-          rows={RIALTO_LEDGER}
-        />
-
-        <div>
-          <button
-            type="button"
-            aria-pressed={showThrust}
-            onClick={() => setShowThrust((current) => !current)}
-            className="btn-chip"
-          >
-            Linha de Empuxo · Estacas
-          </button>
-        </div>
-
-        <div aria-live="polite">
-          {showThrust && (
-            <aside
-              data-testid="rialto-thrust-note"
-              className="border border-[var(--color-sienna)]/40 bg-[var(--color-travertine)]/25 p-4"
-            >
-              <p className="codex-eyebrow text-[var(--color-sienna)]">
-                Estereotomia &amp; Fundações Inclinadas
-              </p>
-              <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
-                A curva de compressão percorre o anel de pedra da Ístria e continua sem desvio pelas
-                6.000 estacas inclinadas em cada margem, neutralizando a abertura do arco.
-              </p>
-            </aside>
-          )}
-        </div>
-      </div>
-
-      <div className="lg:col-span-7">
-        <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
-            <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-              Elevação Estrutural · Pórticos e Arco Abatido
-            </span>
-            <span className="codex-eyebrow text-[var(--color-sienna)]">
-              {showThrust ? 'EMPUXO ATIVO' : 'ELEVAÇÃO PURA'}
-            </span>
-          </div>
-
-          <RialtoBridgeElevation showThrust={showThrust} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /**
  * Tavola IV (Veneza): expanded hydraulic, architectural, and atmospheric study
  * pairing the Grand Canal split waterline diagram with San Marco, Rialto Bridge,
@@ -280,8 +201,6 @@ function GondolaDrift(): JSX.Element {
 }
 
 export function TavolaIVVenezia(): JSX.Element {
-  const [submerged, setSubmerged] = useState(false);
-
   return (
     <section
       id={CHAPTER_IV.slug}
@@ -309,80 +228,37 @@ export function TavolaIVVenezia(): JSX.Element {
               {CHAPTER_IV.subtitle}
             </p>
             <hr className="codex-rule" />
-            <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
+            <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
               {CHAPTER_IV.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                aria-pressed={submerged}
-                onClick={() => setSubmerged((prev) => !prev)}
-                className="btn-framed"
-              >
-                Ver Abaixo da Linha d&apos;Água
-              </button>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <StickyNote tilt={-2}>
+                {PRAYERS[2].text} — {PRAYERS[2].source}
+              </StickyNote>
+              <StickyNote tilt={2}>
+                Veneza flutua sobre milhões de estacas fincadas na lama da laguna — uma floresta
+                debaixo d'água segurando a cidade inteira.
+              </StickyNote>
             </div>
           </div>
 
-          {/* Split Waterline Plate: Canal above, Submerged Foundation SVG below */}
-          <div className="flex flex-col border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-3 sm:p-4 lg:col-span-8">
-            <figure className="pb-4">
-              <div className="overflow-hidden">
-                <img
-                  src={CHAPTER_IMAGES.veneziaCanal.src}
-                  srcSet={CHAPTER_IMAGES.veneziaCanal.srcSet}
-                  sizes={CHAPTER_IMAGES.veneziaCanal.sizes}
-                  alt="Fachadas palacianas refletidas sobre o Grande Canal em Veneza"
-                  className="codex-photo aspect-[16/9] w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Postal IV.A · Superfície · Grande Canal</span>
-                <span>Mármore · Reflexo · Leveza Aparente</span>
-              </figcaption>
-            </figure>
-
-            {/* Waterline Horizon Rule */}
-            <div className="flex items-center gap-3 border-y border-[var(--color-rule)] py-2">
-              <span className="codex-eyebrow text-[var(--color-sienna)]">
-                Horizonte da Linha d&apos;Água · Cota 0,00 m
-              </span>
-              <span className="codex-eyebrow ml-auto text-[var(--color-ink-muted)]">
-                {submerged ? 'CORTE SUBMERSO ATIVO' : 'VISTA DE SUPERFÍCIE'}
-              </span>
-            </div>
-
-            <div className="pt-4">
-              <VeniceFoundation submerged={submerged} />
-            </div>
-
-            {submerged && (
-              <aside
-                data-testid="venezia-submerged-note"
-                role="status"
-                aria-live="polite"
-                className="mt-4 border border-[var(--color-sienna)]/40 bg-[var(--color-parchment)]/90 p-4"
-              >
-                <p className="codex-eyebrow text-[var(--color-sienna)]">
-                  Fundações Submersas · Floresta Invertida
-                </p>
-                <p className="mt-2 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
-                  Abaixo da linha d&apos;água, milhões de estacas de lariço e amieiro atravessam a
-                  lama da laguna até a argila compacta, petrificando-se na ausência de oxigênio sob
-                  uma base contínua e impermeável de pedra da Ístria.
-                </p>
-              </aside>
-            )}
+          <div className="lg:col-span-8">
+            <Polaroid
+              image={CHAPTER_IMAGES.veneziaCanal}
+              alt="Fachadas palacianas refletidas sobre o Grande Canal em Veneza"
+              size="lg"
+              tilt={-1.4}
+              caption="O Grande Canal"
+              detail="onde a família tira a foto de capa"
+              dropGroup="venezia-hero"
+            />
           </div>
         </div>
 
         <VeneziaLandmarksGallery />
         <GondolaDrift />
-        <VeneziaRialtoStudy />
       </div>
     </section>
   );
