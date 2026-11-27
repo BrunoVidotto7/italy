@@ -162,7 +162,7 @@ function CodexCompass({ percent }: { percent: number }): JSX.Element {
         strokeWidth="0.75"
       />
 
-      {/* Da Vinci drafting compass legs */}
+      {/* Codex drafting compass legs */}
       <g stroke="var(--color-ink)" strokeWidth="1.1" strokeLinecap="round" opacity="0.78">
         <line x1="90" y1="36" x2="64" y2="124" />
         <line x1="90" y1="36" x2="116" y2="124" />
@@ -190,7 +190,7 @@ function CodexCompass({ percent }: { percent: number }): JSX.Element {
 }
 
 /**
- * Full-viewport parchment preloader curtain featuring a Da Vinci compass arc,
+ * Full-viewport parchment preloader curtain featuring a drafting-compass arc,
  * tabular progress readout, and smooth curtain lift once assets settle.
  */
 export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JSX.Element | null {

@@ -1,9 +1,11 @@
-# Codex Italiae
+# Itália em Família
 
-An interactive architectural travel notebook through Italy, built with React,
-TypeScript, GSAP, Lenis, and hand-drawn SVG and Canvas studies. The editorial
-interface is in Brazilian Portuguese, with Italian titles and mirrored Leonardo
-notes.
+An interactive travel album for a family trip through Italy — Roma, Vaticano and
+Veneza, 12 days from 18 de fevereiro to 1º de março de 2027. Built with React,
+TypeScript, GSAP, Lenis, hand-drawn SVG and Canvas studies, and credited
+photography from Unsplash, Pexels and Wikimedia Commons (see
+`public/images/CREDITS.md`). The editorial interface is in Brazilian Portuguese,
+with Italian chapter titles and a handwritten signature font.
 
 ## Run locally
 

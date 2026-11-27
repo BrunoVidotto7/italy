@@ -1,3 +1,5 @@
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALL_PRELOAD_IMAGES } from '../content/chapters';
@@ -116,6 +118,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { App } from '../App';
 import { TavolaIIRoma } from '../components/chapters/TavolaIIRoma';
 
+const FORBIDDEN_RE =
+  /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sic[i\u00ed]lia|leonardo|da vinci|vitruv/i;
+
 function stubMatchMedia(reducedMotion: boolean) {
   vi.stubGlobal(
     'matchMedia',
@@ -224,6 +229,35 @@ describe('App integration', () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it('sweeps every leftover of the old site from DOM and source', async () => {
+    await renderReadyApp({ reducedMotion: true });
+    expect(document.body.outerHTML).not.toMatch(FORBIDDEN_RE);
+    const main = screen.getByRole('main');
+    const sections = Array.from(main.querySelectorAll(':scope > section'));
+    expect(sections.map((s) => s.id)).toEqual([
+      'fede',
+      'roma',
+      'vaticano',
+      'venezia',
+      'tavola',
+      'epilogo',
+    ]);
+  });
+
+  it('keeps every non-test source file free of forbidden words', () => {
+    const files = execSync('find src -name "*.ts" -o -name "*.tsx" | grep -v __tests__', {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+    })
+      .trim()
+      .split('\n');
+    for (const file of files) {
+      expect(FORBIDDEN_RE.test(readFileSync(file, 'utf8')), `forbidden word in ${file}`).toBe(
+        false,
+      );
+    }
   });
 
   it('preserves the chapter section set before and after every study interaction', async () => {

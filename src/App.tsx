@@ -27,7 +27,7 @@ const STUDY_PLATES = (
 );
 
 /**
- * Root Codex Italiae application orchestrating the Da Vinci preloader curtain,
+ * Root Codex Italiae application orchestrating the codex preloader curtain,
  * Lenis smooth scrolling, persistent editorial chrome, all seven architectural plates
  * plus the epilogue invite, and GSAP ScrollTrigger choreography.
  */
