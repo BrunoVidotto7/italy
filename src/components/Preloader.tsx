@@ -17,12 +17,12 @@ const PRELOAD_EVENT = 'codex.preload';
 
 function getStatusLabel(percent: number): string {
   if (percent >= 100) {
-    return 'CODEX PRONTO';
+    return 'ANDIAMO!';
   }
   if (percent >= 45) {
-    return 'PREPARANDO TAVOLE';
+    return 'ESQUENTANDO O FORNO';
   }
-  return 'CALIBRANDO PROPORZIONI';
+  return 'PREPARANDO AS MALAS';
 }
 
 function useAssetPreload(

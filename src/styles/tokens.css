@@ -1,16 +1,20 @@
 :root {
   /* Option B Parchment Palette */
-  --color-parchment: #d8cbb8;
-  --color-travertine: #bfb4a3;
-  --color-bone: #e7e5e4;
-  --color-ink: #2c2c2c;
-  --color-ink-display: #1d1916;
-  --color-ink-muted: #595855;
-  --color-rule: rgba(44, 44, 44, 0.2);
-  --color-rule-soft: rgba(44, 44, 44, 0.12);
-  --color-rule-reverse: rgba(216, 203, 184, 0.3);
-  --color-ochre: #d49653;
-  --color-sienna: #9a5b1f;
+  --color-parchment: #f2e8d5;
+  --color-travertine: #e4d6bd;
+  --color-bone: #faf6ee;
+  --color-ink: #3a3226;
+  --color-ink-display: #241c12;
+  --color-ink-muted: #6f6353;
+  --color-rule: rgba(58, 50, 38, 0.2);
+  --color-rule-soft: rgba(58, 50, 38, 0.12);
+  --color-rule-reverse: rgba(242, 232, 213, 0.3);
+  --color-ochre: #d89240;
+  --color-sienna: #a85a24;
+  --color-gold: #c9a227;
+  --color-laguna: #2e7d8c;
+  --color-tomato: #c4452b;
+  --color-basil: #4e7a3a;
   --color-ceremony: #292622;
   --color-ceremony-text: #ffedd7;
 
@@ -18,7 +22,7 @@
   --font-display: 'Bodoni Moda', Georgia, serif;
   --font-serif-italic: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-signature: 'Bad Script', cursive;
+  --font-signature: 'Caveat', 'Bad Script', cursive;
 }
 
 @layer components {
@@ -200,4 +204,41 @@
 .btn-chip:focus-visible {
   outline: 2px solid var(--color-sienna);
   outline-offset: 2px;
+}
+
+/* Family album primitives */
+.postcard {
+  background: var(--color-bone);
+  border: 10px solid var(--color-bone);
+  box-shadow: 0 10px 28px rgba(36, 28, 18, 0.18);
+  transform: rotate(var(--tilt, -1.5deg));
+}
+
+.stamp {
+  border: 2px dashed var(--color-sienna);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.sticker {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--color-gold);
+  color: var(--color-ink-display);
+}
+
+.sticker--tomato {
+  background: var(--color-tomato);
+  color: var(--color-bone);
 }

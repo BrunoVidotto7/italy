@@ -71,7 +71,7 @@ describe('Preloader', () => {
 
     expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
     expect(screen.getByTestId('preloader-percent')).toHaveTextContent('00');
-    expect(screen.getByText('CALIBRANDO PROPORZIONI')).toBeInTheDocument();
+    expect(screen.getByText('PREPARANDO AS MALAS')).toBeInTheDocument();
 
     const progressArc = screen.getByTestId('preloader-compass-arc');
     const initialOffset = Number(progressArc.getAttribute('stroke-dashoffset'));
@@ -83,7 +83,7 @@ describe('Preloader', () => {
       await Promise.resolve();
     });
 
-    expect(screen.getByText('PREPARANDO TAVOLE')).toBeInTheDocument();
+    expect(screen.getByText('ESQUENTANDO O FORNO')).toBeInTheDocument();
     const midOffset = Number(progressArc.getAttribute('stroke-dashoffset'));
     expect(midOffset).toBeLessThan(initialOffset);
 
@@ -94,7 +94,7 @@ describe('Preloader', () => {
     });
 
     expect(screen.getByTestId('preloader-percent')).toHaveTextContent('100');
-    expect(screen.getByText('CODEX PRONTO')).toBeInTheDocument();
+    expect(screen.getByText('ANDIAMO!')).toBeInTheDocument();
     expect(Number(progressArc.getAttribute('stroke-dashoffset'))).toBeCloseTo(0, 2);
     expect(onReady).not.toHaveBeenCalled();
 
