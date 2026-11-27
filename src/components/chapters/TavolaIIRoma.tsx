@@ -1,6 +1,6 @@
 import { type JSX, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { CHAPTERS, CHAPTER_IMAGES, type ResponsiveImage } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { type ClassicalOrder, ColosseumElevation } from '../svg/ColosseumElevation';
@@ -25,7 +25,7 @@ interface RomaGalleryPlace {
   readonly buttonLabel: string;
   readonly captionTitle: string;
   readonly captionDetail: string;
-  readonly imageSrc: string;
+  readonly image: ResponsiveImage;
   readonly imageAlt: string;
   readonly coordinates: string;
   readonly note: string;
@@ -66,7 +66,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'I. Panteão',
     captionTitle: 'Prancha II.B · Panteão',
     captionDetail: 'Rotunda & Óculo Zenital',
-    imageSrc: CHAPTER_IMAGES.romaPantheon,
+    image: CHAPTER_IMAGES.romaPantheon,
     imageAlt:
       'Interior do Panteão em Roma com cúpula em caixotões e feixe de luz entrando pelo óculo zenital',
     coordinates: '41°53′55″N · 12°28′36″E',
@@ -77,7 +77,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'II. Fontana di Trevi',
     captionTitle: 'Prancha II.C · Fontana di Trevi',
     captionDetail: 'Travertino Barroco & Água',
-    imageSrc: CHAPTER_IMAGES.romaTrevi,
+    image: CHAPTER_IMAGES.romaTrevi,
     imageAlt:
       'Fontana di Trevi em Roma ao amanhecer com água turquesa jorrando sobre o travertino barroco esculpido',
     coordinates: '41°54′03″N · 12°29′00″E',
@@ -88,7 +88,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'III. Trastevere',
     captionTitle: 'Prancha II.D · Trastevere',
     captionDetail: 'Sampietrini & Luz Ocre',
-    imageSrc: CHAPTER_IMAGES.romaTrastevere,
+    image: CHAPTER_IMAGES.romaTrastevere,
     imageAlt:
       'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
     coordinates: '41°53′21″N · 12°28′15″E',
@@ -99,7 +99,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'IV. Santa Maria Maggiore',
     captionTitle: 'Prancha II.E · Santa Maria Maggiore',
     captionDetail: 'Mosaicos Dourados',
-    imageSrc: CHAPTER_IMAGES.romaMaggiore,
+    image: CHAPTER_IMAGES.romaMaggiore,
     imageAlt: 'Fachada e campanário da Basílica de Santa Maria Maggiore em Roma ao entardecer',
     coordinates: '41°53′51″N · 12°29′55″E',
     note: 'Santa Maria Maggiore: uma das quatro basílicas maiores, com mosaicos dourados do século V brilhando sobre o altar. Dizem que a planta da igreja foi traçada sobre neve caída em pleno verão romano.',
@@ -109,7 +109,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'V. São João de Latrão',
     captionTitle: 'Prancha II.F · São João de Latrão',
     captionDetail: 'A Mãe das Igrejas',
-    imageSrc: CHAPTER_IMAGES.romaLaterano,
+    image: CHAPTER_IMAGES.romaLaterano,
     imageAlt: 'Fachada branca da Basílica de São João de Latrão com estátuas no topo',
     coordinates: '41°53′10″N · 12°30′20″E',
     note: 'São João de Latrão: é a catedral de Roma — mais antiga que São Pedro e oficialmente a "mãe de todas as igrejas". As estátuas gigantes no telhado parecem acenar para quem chega.',
@@ -119,7 +119,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     buttonLabel: 'VI. Santa Maria in Trastevere',
     captionTitle: 'Prancha II.G · Sta. Maria in Trastevere',
     captionDetail: 'Mosaico da Fachada',
-    imageSrc: CHAPTER_IMAGES.romaSantaMariaTrastevere,
+    image: CHAPTER_IMAGES.romaSantaMariaTrastevere,
     imageAlt: 'Fachada da igreja de Santa Maria in Trastevere com mosaicos dourados ao entardecer',
     coordinates: '41°53′22″N · 12°28′13″E',
     note: 'Santa Maria in Trastevere: a igreja do bairro, com mosaicos dourados na fachada que acendem no fim da tarde — o ponto de encontro perfeito antes do jantar na praça.',
@@ -373,7 +373,9 @@ export function TavolaIIRoma(): JSX.Element {
             <figure className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/40 p-2">
               <div className="overflow-hidden">
                 <img
-                  src={CHAPTER_IMAGES.romaColosseum}
+                  src={CHAPTER_IMAGES.romaColosseum.src}
+                  srcSet={CHAPTER_IMAGES.romaColosseum.srcSet}
+                  sizes={CHAPTER_IMAGES.romaColosseum.sizes}
                   alt="Fachada arqueada do Coliseu em Roma sob luz quente de pergaminho"
                   className="codex-photo aspect-[16/10] w-full object-cover"
                   loading="lazy"

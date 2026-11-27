@@ -67,7 +67,15 @@ describe('Preloader', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {});
     const onReady = vi.fn();
-    render(<Preloader imageUrls={['/a.webp', '/b.webp']} onReady={onReady} />);
+    render(
+      <Preloader
+        images={[
+          { src: '/a.webp', srcSet: '/a.webp 640w', sizes: '10px' },
+          { src: '/b.webp', srcSet: '/b.webp 640w', sizes: '10px' },
+        ]}
+        onReady={onReady}
+      />,
+    );
 
     expect(screen.getByTestId('preloader-compass')).toBeInTheDocument();
     expect(screen.getByTestId('preloader-percent')).toHaveTextContent('00');
@@ -120,7 +128,12 @@ describe('Preloader', () => {
     stubImmediateImages();
 
     const onReady = vi.fn();
-    render(<Preloader imageUrls={['/a.webp']} onReady={onReady} />);
+    render(
+      <Preloader
+        images={[{ src: '/a.webp', srcSet: '/a.webp 640w', sizes: '10px' }]}
+        onReady={onReady}
+      />,
+    );
 
     // Advance 0ms to flush microtasks only without advancing past CURTAIN_EXIT_MS (500ms)
     await act(async () => {
@@ -144,7 +157,13 @@ describe('Preloader', () => {
 
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const onReady = vi.fn();
-    render(<Preloader imageUrls={['/stalled.webp']} onReady={onReady} timeoutMs={1500} />);
+    render(
+      <Preloader
+        images={[{ src: '/stalled.webp', srcSet: '/stalled.webp 640w', sizes: '10px' }]}
+        onReady={onReady}
+        timeoutMs={1500}
+      />,
+    );
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1500);
@@ -173,7 +192,15 @@ describe('Preloader', () => {
 
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const onReady = vi.fn();
-    render(<Preloader imageUrls={['/ok.webp', '/broken.webp']} onReady={onReady} />);
+    render(
+      <Preloader
+        images={[
+          { src: '/ok.webp', srcSet: '/ok.webp 640w', sizes: '10px' },
+          { src: '/broken.webp', srcSet: '/broken.webp 640w', sizes: '10px' },
+        ]}
+        onReady={onReady}
+      />,
+    );
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0);
@@ -197,7 +224,12 @@ describe('Preloader', () => {
     stubImmediateImages();
 
     const onReady = vi.fn();
-    const { unmount } = render(<Preloader imageUrls={['/a.webp']} onReady={onReady} />);
+    const { unmount } = render(
+      <Preloader
+        images={[{ src: '/a.webp', srcSet: '/a.webp 640w', sizes: '10px' }]}
+        onReady={onReady}
+      />,
+    );
 
     unmount();
 

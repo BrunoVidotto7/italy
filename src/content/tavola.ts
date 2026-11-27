@@ -1,4 +1,4 @@
-import { CHAPTER_IMAGES } from './chapters';
+import { CHAPTER_IMAGES, type ResponsiveImage } from './chapters';
 
 export type DishCourse = 'primo' | 'secondo' | 'dolce' | 'caffe';
 export type DishId =
@@ -22,7 +22,7 @@ export interface Dish {
   readonly italianName: string;
   readonly origin: string;
   readonly fact: string;
-  readonly imageSrc: string;
+  readonly image: ResponsiveImage;
   readonly imageAlt: string;
 }
 
@@ -33,7 +33,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Carbonara',
     origin: 'Roma',
     fact: 'Carbonara de verdade não leva creme — e os romanos levam isso muito a sério.',
-    imageSrc: CHAPTER_IMAGES.tavolaCarbonara,
+    image: CHAPTER_IMAGES.tavolaCarbonara,
     imageAlt: 'Prato de spaghetti alla carbonara com guanciale crocante e pecorino',
   },
   {
@@ -42,7 +42,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Cacio e Pepe',
     origin: 'Roma',
     fact: 'Só queijo e pimenta — e mesmo assim o prato mais difícil de acertar do cardápio.',
-    imageSrc: CHAPTER_IMAGES.tavolaCacioPepe,
+    image: CHAPTER_IMAGES.tavolaCacioPepe,
     imageAlt: 'Tonnarelli cacio e pepe cremoso servido em prato branco',
   },
   {
@@ -51,7 +51,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Amatriciana',
     origin: 'Amatrice',
     fact: 'Nasceu na cidadezinha de Amatrice, não em Roma — mas não conte isso em voz alta lá.',
-    imageSrc: CHAPTER_IMAGES.tavolaAmatriciana,
+    image: CHAPTER_IMAGES.tavolaAmatriciana,
     imageAlt: 'Bucatini all\u2019amatriciana com molho de tomate e guanciale',
   },
   {
@@ -60,7 +60,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Lasagna',
     origin: 'Emilia-Romagna',
     fact: 'Cada camada é uma discussão de família: a da nonna sempre tem uma a mais.',
-    imageSrc: CHAPTER_IMAGES.tavolaLasagna,
+    image: CHAPTER_IMAGES.tavolaLasagna,
     imageAlt: 'Fatia de lasanha assada com camadas douradas de queijo',
   },
   {
@@ -69,7 +69,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Tagliatelle al Ragù',
     origin: 'Bolonha',
     fact: 'Em Bolonha o ragù vai no tagliatelle — pedir “espaguete à bolonhesa” lá é quase um crime.',
-    imageSrc: CHAPTER_IMAGES.tavolaRagu,
+    image: CHAPTER_IMAGES.tavolaRagu,
     imageAlt: 'Tagliatelle fresco com molho ragu servido em prato de louça',
   },
   {
@@ -78,7 +78,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Pizza Margherita',
     origin: 'Nápoles',
     fact: 'Molho, mozzarella e manjericão: as cores da Itália servidas em círculo.',
-    imageSrc: CHAPTER_IMAGES.tavolaPizza,
+    image: CHAPTER_IMAGES.tavolaPizza,
     imageAlt: 'Pizza margherita de forno a lenha com manjericão fresco',
   },
   {
@@ -87,7 +87,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Supplì',
     origin: 'Roma',
     fact: 'O bolinho de arroz que esconde a mozzarella derretida — os romanos chamam de “telefone”.',
-    imageSrc: CHAPTER_IMAGES.tavolaSuppli,
+    image: CHAPTER_IMAGES.tavolaSuppli,
     imageAlt: 'Supplì dourados e crocantes em prato',
   },
   {
@@ -96,7 +96,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Cicchetti',
     origin: 'Veneza',
     fact: 'As tapas dos bacari de Veneza: pede um de cada e chama de jantar.',
-    imageSrc: CHAPTER_IMAGES.tavolaCicchetti,
+    image: CHAPTER_IMAGES.tavolaCicchetti,
     imageAlt: 'Tábua de cicchetti variados sobre fatias de pão',
   },
   {
@@ -105,7 +105,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Tiramisù',
     origin: 'Treviso',
     fact: 'O nome quer dizer “puxa-me para cima” — e depois da primeira colherada você entende.',
-    imageSrc: CHAPTER_IMAGES.tavolaTiramisu,
+    image: CHAPTER_IMAGES.tavolaTiramisu,
     imageAlt: 'Fatia de tiramisù polvilhada com cacau em prato branco',
   },
   {
@@ -114,7 +114,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Gelato',
     origin: 'Itália inteira',
     fact: 'Pesquisa rigorosa da família: dois gelatos por dia é o mínimo técnico em Roma.',
-    imageSrc: CHAPTER_IMAGES.tavolaGelato,
+    image: CHAPTER_IMAGES.tavolaGelato,
     imageAlt: 'Cones de gelato coloridos segurados em frente ao canal',
   },
   {
@@ -123,7 +123,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Cannoli',
     origin: 'Sul da Itália',
     fact: 'Casca crocante, ricotta doce — a regra é que o recheio só entra na hora de servir.',
-    imageSrc: CHAPTER_IMAGES.tavolaCannoli,
+    image: CHAPTER_IMAGES.tavolaCannoli,
     imageAlt: 'Cannoli recheados de ricotta polvilhados com açúcar',
   },
   {
@@ -132,7 +132,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Panna Cotta',
     origin: 'Piemonte',
     fact: '“Creme cozido” que balança na hora certa — a sobremesa mais elegante da mesa.',
-    imageSrc: CHAPTER_IMAGES.tavolaPannaCotta,
+    image: CHAPTER_IMAGES.tavolaPannaCotta,
     imageAlt: 'Panna cotta branca com coulis de frutas vermelhas',
   },
   {
@@ -141,7 +141,7 @@ export const DISHES: readonly Dish[] = [
     italianName: 'Espresso',
     origin: 'Itália inteira',
     fact: 'Cappuccino só de manhã. Depois do almoço, os italianos vão te olhar torto.',
-    imageSrc: CHAPTER_IMAGES.tavolaEspresso,
+    image: CHAPTER_IMAGES.tavolaEspresso,
     imageAlt: 'Xícara de espresso com crema em mesa de café italiano',
   },
 ];

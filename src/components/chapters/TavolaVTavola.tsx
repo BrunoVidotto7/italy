@@ -48,7 +48,9 @@ function DishCard({
       style={{ '--tilt': tilt } as CSSProperties}
     >
       <img
-        src={dish.imageSrc}
+        src={dish.image.src}
+        srcSet={dish.image.srcSet}
+        sizes={dish.image.sizes}
         alt={dish.imageAlt}
         className="codex-photo aspect-[4/3] w-full object-cover"
         loading="lazy"

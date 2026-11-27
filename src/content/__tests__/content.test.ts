@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_PRELOAD_IMAGES, CHAPTERS } from '../chapters';
@@ -26,43 +26,72 @@ describe('content configuration and local image manifest', () => {
     ]);
   });
 
-  it('ships 34 credited local WebP images within the size budget', () => {
-    const credits = readFileSync(resolve(process.cwd(), 'public/images/CREDITS.md'), 'utf8');
-    expect(ALL_PRELOAD_IMAGES).toHaveLength(34);
-    for (const url of ALL_PRELOAD_IMAGES) {
-      expect(url.startsWith('/images/')).toBe(true);
-      const diskPath = resolve(process.cwd(), 'public', url.slice(1));
-      expect(existsSync(diskPath), `missing ${diskPath}`).toBe(true);
-      const size = statSync(diskPath).size;
-      expect(size).toBeGreaterThan(15_000);
-      expect(size).toBeLessThan(400_000);
-      expect(credits, `no credit for ${url}`).toContain(url.replace('/images/', ''));
+  it('ships 40 credited responsive images on disk with matching width descriptors', () => {
+    const budget: Record<number, number> = { 640: 160_000, 1080: 320_000, 1600: 560_000 };
+    expect(ALL_PRELOAD_IMAGES).toHaveLength(40);
+    let totalBytes = 0;
+    for (const image of ALL_PRELOAD_IMAGES) {
+      const entries = image.srcSet.split(',').map((e) => e.trim());
+      for (const entry of entries) {
+        const [url, descriptor] = entry.split(' ');
+        expect(url.endsWith('.webp')).toBe(true);
+        expect(url).toContain(`-${descriptor.replace('w', '')}.webp`);
+        const diskPath = resolve(process.cwd(), 'public', url.slice(1));
+        expect(existsSync(diskPath), `missing ${diskPath}`).toBe(true);
+        const size = statSync(diskPath).size;
+        const width = Number(descriptor.replace('w', ''));
+        expect(size, `${url} over budget`).toBeLessThan(budget[width] ?? 560_000);
+      }
+      totalBytes += statSync(resolve(process.cwd(), 'public', image.src.slice(1))).size;
     }
-    const totalBytes = ALL_PRELOAD_IMAGES.reduce(
-      (sum, url) => sum + statSync(resolve(process.cwd(), 'public', url.slice(1))).size,
-      0,
-    );
-    expect(totalBytes).toBeLessThan(6_000_000);
+    expect(totalBytes).toBeLessThan(10_000_000);
   });
 
-  it('each CREDITS row has a non-empty author, an https URL and an allowed licence', () => {
+  it('each CREDITS row names a photo, has a non-empty author, an https URL and an allowed licence', () => {
     const credits = readFileSync(resolve(process.cwd(), 'public/images/CREDITS.md'), 'utf8');
     const allowed =
       /^(CC0 1\.0|CC BY \d\.\d|CC BY-SA \d\.\d|Pexels License|Unsplash License|Public Domain)$/;
+    const usedNames = new Set(
+      ALL_PRELOAD_IMAGES.map((i) => i.src.match(/images\/(.*)-\d+\.webp$/)?.[1]),
+    );
     const rows = credits
       .split('\n')
       .filter((l) => l.startsWith('| ') && !l.includes('---') && !l.includes('| File'));
-    expect(rows.length).toBe(34);
+    expect(rows.length).toBe(40);
     for (const row of rows) {
       const cells = row
         .split('|')
         .map((c) => c.trim())
         .filter(Boolean);
       expect(cells.length).toBe(4);
+      const name = cells[0].match(/(.*)-\{?\d/)?.[1] ?? cells[0];
+      expect(
+        usedNames.has(name.replace(/-\{.*\}\.webp|\.webp/g, '')),
+        `unused credit ${cells[0]}`,
+      ).toBe(true);
       expect(cells[1].length).toBeGreaterThan(0);
       expect(cells[2]).toMatch(/^https:\/\//);
       expect(cells[3]).toMatch(allowed);
     }
+    const onDisk = readdirSync(resolve(process.cwd(), 'public/images'));
+    for (const old of ['vaticano-piazza', 'vaticano-basilica']) {
+      expect(onDisk.filter((f) => f.startsWith(old))).toHaveLength(0);
+    }
+    expect(onDisk.filter((f) => f === 'vaticano-sistina.webp')).toHaveLength(0);
+  });
+
+  it('photo() builds srcSet strings and picks the largest src <= 1080', async () => {
+    const { photo, PHOTO_SIZES } = await import('../chapters');
+    expect(photo('x', PHOTO_SIZES.card)).toEqual({
+      src: '/images/x-1080.webp',
+      srcSet: '/images/x-640.webp 640w, /images/x-1080.webp 1080w, /images/x-1600.webp 1600w',
+      sizes: '(max-width: 640px) 46vw, 320px',
+    });
+    expect(photo('y', PHOTO_SIZES.wide, [640, 900])).toEqual({
+      src: '/images/y-900.webp',
+      srcSet: '/images/y-640.webp 640w, /images/y-900.webp 900w',
+      sizes: PHOTO_SIZES.wide,
+    });
   });
 });
 

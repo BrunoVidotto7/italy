@@ -1,8 +1,10 @@
+import type { ResponsiveImage } from '../content/chapters';
+
 export interface PreloadOptions {
-  imageUrls: readonly string[];
+  images: readonly ResponsiveImage[];
   fontsReady?: Promise<unknown>;
   timeoutMs?: number;
-  loadImage?: (url: string) => Promise<void>;
+  loadImage?: (image: ResponsiveImage) => Promise<void>;
   onProgress?: (percent: number) => void;
 }
 
@@ -22,7 +24,7 @@ interface PreloadState {
 
 const DEFAULT_TIMEOUT_MS = 5000;
 
-function defaultLoadImage(url: string): Promise<void> {
+function defaultLoadImage(image: ResponsiveImage): Promise<void> {
   if (typeof Image === 'undefined') {
     return Promise.resolve();
   }
@@ -42,10 +44,12 @@ function defaultLoadImage(url: string): Promise<void> {
 
     img.onerror = () => {
       cleanup();
-      reject(new Error(`Failed to preload image: ${url}`));
+      reject(new Error(`Failed to preload image: ${image.src}`));
     };
 
-    img.src = url;
+    img.sizes = image.sizes;
+    img.srcset = image.srcSet;
+    img.src = image.src;
   });
 }
 
@@ -57,11 +61,11 @@ function getDefaultFontsReady(): Promise<unknown> {
 }
 
 async function loadImageOutcome(
-  url: string,
-  loadImage: (url: string) => Promise<void>,
+  image: ResponsiveImage,
+  loadImage: (image: ResponsiveImage) => Promise<void>,
 ): Promise<boolean> {
   try {
-    await loadImage(url);
+    await loadImage(image);
     return true;
   } catch {
     return false;
@@ -115,14 +119,14 @@ function recordUnit(
  */
 export async function preloadAssets(options: PreloadOptions): Promise<PreloadResult> {
   const {
-    imageUrls,
+    images,
     fontsReady = getDefaultFontsReady(),
     timeoutMs = DEFAULT_TIMEOUT_MS,
     loadImage = defaultLoadImage,
     onProgress,
   } = options;
 
-  const totalUnits = imageUrls.length + 1;
+  const totalUnits = images.length + 1;
   const state: PreloadState = {
     loaded: 0,
     failed: 0,
@@ -134,8 +138,8 @@ export async function preloadAssets(options: PreloadOptions): Promise<PreloadRes
   emitProgress(state, onProgress, 0);
 
   const tasks = [
-    ...imageUrls.map(async (url) => {
-      const ok = await loadImageOutcome(url, loadImage);
+    ...images.map(async (image) => {
+      const ok = await loadImageOutcome(image, loadImage);
       recordUnit(state, totalUnits, onProgress, ok);
     }),
     settleFonts(fontsReady).then(() => {

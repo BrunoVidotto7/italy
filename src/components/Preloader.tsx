@@ -3,7 +3,7 @@ import { preloadAssets } from '../lib/preloader';
 import { prefersReducedMotion } from '../lib/reducedMotion';
 
 export interface PreloaderProps {
-  imageUrls: readonly string[];
+  images: readonly { src: string; srcSet: string; sizes: string }[];
   onReady: () => void;
   timeoutMs?: number;
 }
@@ -26,7 +26,7 @@ function getStatusLabel(percent: number): string {
 }
 
 function useAssetPreload(
-  imageUrls: readonly string[],
+  images: readonly { src: string; srcSet: string; sizes: string }[],
   timeoutMs: number | undefined,
   onSettled: () => void,
 ): number {
@@ -41,7 +41,7 @@ function useAssetPreload(
     let cancelled = false;
 
     void preloadAssets({
-      imageUrls,
+      images,
       timeoutMs,
       onProgress: (nextPercent) => {
         if (!cancelled) {
@@ -69,7 +69,7 @@ function useAssetPreload(
     return () => {
       cancelled = true;
     };
-  }, [imageUrls, timeoutMs]);
+  }, [images, timeoutMs]);
 
   return percent;
 }
@@ -193,10 +193,10 @@ function CodexCompass({ percent }: { percent: number }): JSX.Element {
  * Full-viewport parchment preloader curtain featuring a drafting-compass arc,
  * tabular progress readout, and smooth curtain lift once assets settle.
  */
-export function Preloader({ imageUrls, onReady, timeoutMs }: PreloaderProps): JSX.Element | null {
+export function Preloader({ images, onReady, timeoutMs }: PreloaderProps): JSX.Element | null {
   const [phase, setPhase] = useState<CurtainPhase>('loading');
 
-  const percent = useAssetPreload(imageUrls, timeoutMs, () => {
+  const percent = useAssetPreload(images, timeoutMs, () => {
     setPhase(prefersReducedMotion() ? 'done' : 'exiting');
   });
 

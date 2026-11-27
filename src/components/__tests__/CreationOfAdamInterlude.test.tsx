@@ -17,8 +17,8 @@ describe('CreationOfAdamInterlude', () => {
 
     const leftHand = screen.getByRole('img', { name: /Mão estendida à esquerda/i });
     const rightHand = screen.getByRole('img', { name: /Mão estendida à direita/i });
-    expect(leftHand).toHaveAttribute('src', CHAPTER_IMAGES.adamLeft);
-    expect(rightHand).toHaveAttribute('src', CHAPTER_IMAGES.adamRight);
+    expect(leftHand).toHaveAttribute('src', CHAPTER_IMAGES.adamLeft.src);
+    expect(rightHand).toHaveAttribute('src', CHAPTER_IMAGES.adamRight.src);
 
     const stage = screen.getByTestId('creazione-stage');
     expect(stage).toHaveAttribute('data-sparked', 'false');

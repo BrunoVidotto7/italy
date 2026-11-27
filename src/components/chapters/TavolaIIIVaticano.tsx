@@ -1,5 +1,5 @@
 import { type CSSProperties, type JSX, useState } from 'react';
-import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { CHAPTERS, CHAPTER_IMAGES, type ResponsiveImage } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { DOME_STAGES, DOME_TOTAL_STEPS, nextStageIndex } from '../../lib/domeClimb';
@@ -13,7 +13,7 @@ interface VaticanoPlace {
   readonly buttonLabel: string;
   readonly captionTitle: string;
   readonly captionDetail: string;
-  readonly imageSrc: string;
+  readonly image: ResponsiveImage;
   readonly imageAlt: string;
   readonly coordinates: string;
   readonly note: string;
@@ -25,7 +25,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'I. Praça São Pedro',
     captionTitle: 'Postal III.A · Praça São Pedro',
     captionDetail: 'O Abraço de Bernini',
-    imageSrc: CHAPTER_IMAGES.vaticanoPiazza,
+    image: CHAPTER_IMAGES.vaticanoFachada,
     imageAlt: 'Colunata de Bernini abraçando a Praça São Pedro ao entardecer',
     coordinates: '41°54′08″N · 12°27′26″E',
     note: 'Praça São Pedro: as colunas de Bernini abrem os braços para receber peregrinos do mundo inteiro — daqui a família entra junta no menor país do mundo.',
@@ -35,7 +35,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'II. Basílica São Pedro',
     captionTitle: 'Postal III.B · Basílica São Pedro',
     captionDetail: 'A Nave & o Baldaquino',
-    imageSrc: CHAPTER_IMAGES.vaticanoBasilica,
+    image: CHAPTER_IMAGES.vaticanoNave,
     imageAlt: 'Nave central da Basílica de São Pedro com o baldaquino de Bernini sob a cúpula',
     coordinates: '41°54′08″N · 12°27′12″E',
     note: 'Basílica São Pedro: a maior igreja do mundo, construída sobre o túmulo do apóstolo. Lá dentro o silêncio é enorme — e mesmo assim cada canto revela uma obra-prima.',
@@ -45,7 +45,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'III. Pietà',
     captionTitle: 'Postal III.C · Pietà',
     captionDetail: 'Michelangelo, 1499',
-    imageSrc: CHAPTER_IMAGES.vaticanoPieta,
+    image: CHAPTER_IMAGES.vaticanoPieta,
     imageAlt: 'Escultura Pietà de Michelangelo na Basílica de São Pedro',
     coordinates: '41°54′08″N · 12°27′12″E',
     note: 'Pietà: Michelangelo tinha 24 anos quando esculpiu Maria segurando o filho. O mármore parece tecido — é a única obra que ele assinou.',
@@ -55,7 +55,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'IV. Capela Sistina',
     captionTitle: 'Postal III.D · Capela Sistina',
     captionDetail: 'O Teto de Michelangelo',
-    imageSrc: CHAPTER_IMAGES.vaticanoSistina,
+    image: CHAPTER_IMAGES.vaticanoSistinaTeto,
     imageAlt: 'Teto da Capela Sistina pintado por Michelangelo com a Criação e o Juízo Final',
     coordinates: '41°54′10″N · 12°27′16″E',
     note: 'Capela Sistina: na Sistina não pode foto, então guardem na memória — o pescoço dói de tanto olhar para cima, e vale cada segundo.',
@@ -65,7 +65,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'V. Escada de Momo',
     captionTitle: 'Postal III.E · Escada de Momo',
     captionDetail: 'O Caracol dos Museus',
-    imageSrc: CHAPTER_IMAGES.vaticanoScala,
+    image: CHAPTER_IMAGES.vaticanoScala,
     imageAlt: 'Escada em espiral de Momo na saída dos Museus Vaticanos vista de cima',
     coordinates: '41°54′24″N · 12°27′14″E',
     note: 'Escada de Momo: a saída dos Museus desce em caracol (1932) — ótima para a foto da família olhando para baixo, tonta e feliz.',
@@ -75,7 +75,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     buttonLabel: 'VI. Guarda Suíça',
     captionTitle: 'Postal III.F · Guarda Suíça',
     captionDetail: 'Desde 1506',
-    imageSrc: CHAPTER_IMAGES.vaticanoGuardia,
+    image: CHAPTER_IMAGES.vaticanoGuardia,
     imageAlt: 'Guardas suíços pontifícios em uniforme listrado colorido diante de São Pedro',
     coordinates: '41°54′08″N · 12°27′26″E',
     note: 'Guarda Suíça: o exército mais antigo do mundo ainda de serviço, com uniforme listrado de gala — os vigias mais fotografados da viagem.',
@@ -154,7 +154,9 @@ function DomeClimb(): JSX.Element {
           <div className="flex flex-col gap-3">
             <figure className="postcard" style={{ '--tilt': '1.4deg' } as CSSProperties}>
               <img
-                src={CHAPTER_IMAGES.vaticanoCupolaVista}
+                src={CHAPTER_IMAGES.vaticanoCupolaVista.src}
+                srcSet={CHAPTER_IMAGES.vaticanoCupolaVista.srcSet}
+                sizes={CHAPTER_IMAGES.vaticanoCupolaVista.sizes}
                 alt="Vista de Roma e da Praça São Pedro do topo da cúpula"
                 className="codex-photo aspect-[3/2] w-full object-cover"
                 loading="lazy"

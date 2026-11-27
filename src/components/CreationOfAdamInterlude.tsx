@@ -67,7 +67,9 @@ export function CreationOfAdamInterlude(): JSX.Element {
                 }`}
               >
                 <img
-                  src={CHAPTER_IMAGES.adamLeft}
+                  src={CHAPTER_IMAGES.adamLeft.src}
+                  srcSet={CHAPTER_IMAGES.adamLeft.srcSet}
+                  sizes={CHAPTER_IMAGES.adamLeft.sizes}
                   alt="Mão estendida à esquerda inspirada em A Criação de Adão"
                   style={LEFT_HAND_MASK}
                   className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
@@ -83,7 +85,9 @@ export function CreationOfAdamInterlude(): JSX.Element {
                 }`}
               >
                 <img
-                  src={CHAPTER_IMAGES.adamRight}
+                  src={CHAPTER_IMAGES.adamRight.src}
+                  srcSet={CHAPTER_IMAGES.adamRight.srcSet}
+                  sizes={CHAPTER_IMAGES.adamRight.sizes}
                   alt="Mão estendida à direita inspirada em A Criação de Adão"
                   style={RIGHT_HAND_MASK}
                   className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"

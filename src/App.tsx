@@ -89,7 +89,7 @@ export function App(): JSX.Element {
 
   return (
     <div ref={rootRef} className="min-h-screen bg-[var(--color-parchment)] text-[var(--color-ink)]">
-      <Preloader imageUrls={ALL_PRELOAD_IMAGES} onReady={handleReady} />
+      <Preloader images={ALL_PRELOAD_IMAGES} onReady={handleReady} />
 
       <div
         aria-hidden={!isReady || undefined}

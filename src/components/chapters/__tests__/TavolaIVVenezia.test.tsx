@@ -36,7 +36,7 @@ describe('TavolaIVVenezia', () => {
     expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
     const photo = screen.getByRole('img', { name: /Grande Canal em Veneza/i });
-    expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCanal);
+    expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCanal.src);
     expect(photo).toHaveClass('codex-photo');
 
     const sanMarcoImg = screen.getByRole('img', { name: /Palazzo Ducale/i });
@@ -44,10 +44,10 @@ describe('TavolaIVVenezia', () => {
     const calliImg = screen.getByRole('img', { name: /Canal silencioso/i });
     const mosaiciImg = screen.getByRole('img', { name: /mosaicos bizantinos/i });
 
-    expect(sanMarcoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaSanMarco);
-    expect(rialtoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaRialto);
-    expect(calliImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCalli);
-    expect(mosaiciImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaMosaici);
+    expect(sanMarcoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaSanMarco.src);
+    expect(rialtoImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaRialto.src);
+    expect(calliImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCalli.src);
+    expect(mosaiciImg).toHaveAttribute('src', CHAPTER_IMAGES.veneziaMosaici.src);
 
     for (const img of [sanMarcoImg, rialtoImg, calliImg, mosaiciImg]) {
       expect(img).toHaveClass('codex-photo');

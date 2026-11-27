@@ -1,7 +1,7 @@
 import { type JSX, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { CHAPTERS, CHAPTER_IMAGES, type ResponsiveImage } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { RialtoBridgeElevation } from '../svg/RialtoBridgeElevation';
@@ -15,7 +15,7 @@ interface VeneziaGalleryPlace {
   readonly buttonLabel: string;
   readonly captionTitle: string;
   readonly captionDetail: string;
-  readonly imageSrc: string;
+  readonly image: ResponsiveImage;
   readonly imageAlt: string;
   readonly coordinates: string;
   readonly note: string;
@@ -29,7 +29,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     buttonLabel: 'I. San Marco',
     captionTitle: 'Postal IV.A · San Marco & Palazzo Ducale',
     captionDetail: 'Gótico Veneziano · Mármore & Ístria',
-    imageSrc: CHAPTER_IMAGES.veneziaSanMarco,
+    image: CHAPTER_IMAGES.veneziaSanMarco,
     imageAlt:
       'Fachada do Palazzo Ducale em San Marco com arcadas rendilhadas em pedra da Ístria e mármore rosado',
     coordinates: '45°26′02″N · 12°20′25″E',
@@ -40,7 +40,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     buttonLabel: 'II. Mosaicos de Ouro',
     captionTitle: 'Postal IV.B · Mosaicos de San Marco',
     captionDetail: '8.000 m² de Ouro',
-    imageSrc: CHAPTER_IMAGES.veneziaMosaici,
+    image: CHAPTER_IMAGES.veneziaMosaici,
     imageAlt: 'Interior dourado da Basílica de San Marco coberto de mosaicos bizantinos',
     coordinates: '45°26′04″N · 12°20′23″E',
     note: 'Mosaicos de San Marco: oito mil metros quadrados de dourado — quando a luz entra, o teto inteiro acende como uma caixa de jóias. A igreja que mais parece um tesouro por dentro.',
@@ -50,7 +50,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     buttonLabel: 'III. Ponte di Rialto',
     captionTitle: 'Postal IV.C · Ponte di Rialto',
     captionDetail: 'Arco Único · 28,8 m',
-    imageSrc: CHAPTER_IMAGES.veneziaRialto,
+    image: CHAPTER_IMAGES.veneziaRialto,
     imageAlt:
       'Arco único em pedra branca da Ponte di Rialto iluminado ao crepúsculo sobre as águas da laguna veneziana',
     coordinates: '45°26′17″N · 12°20′09″E',
@@ -61,7 +61,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
     buttonLabel: 'IV. Calli & Canais',
     captionTitle: 'Postal IV.D · Calli & Canais',
     captionDetail: 'Dorsoduro · Reflexos Calmos',
-    imageSrc: CHAPTER_IMAGES.veneziaCalli,
+    image: CHAPTER_IMAGES.veneziaCalli,
     imageAlt:
       'Canal silencioso em Dorsoduro em Veneza com pequena ponte de pedra branca e fachadas antigas ao entardecer',
     coordinates: '45°25′49″N · 12°19′42″E',
@@ -338,7 +338,9 @@ export function TavolaIVVenezia(): JSX.Element {
             <figure className="pb-4">
               <div className="overflow-hidden">
                 <img
-                  src={CHAPTER_IMAGES.veneziaCanal}
+                  src={CHAPTER_IMAGES.veneziaCanal.src}
+                  srcSet={CHAPTER_IMAGES.veneziaCanal.srcSet}
+                  sizes={CHAPTER_IMAGES.veneziaCanal.sizes}
                   alt="Fachadas palacianas refletidas sobre o Grande Canal em Veneza"
                   className="codex-photo aspect-[16/9] w-full object-cover"
                   loading="lazy"

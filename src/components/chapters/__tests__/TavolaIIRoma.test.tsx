@@ -35,7 +35,7 @@ describe('Tavola II (Roma)', () => {
     expect(section?.textContent).not.toMatch(/zamel|isabela|2027|casamento/i);
 
     const photo = screen.getByRole('img', { name: /Coliseu/i });
-    expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.romaColosseum);
+    expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.romaColosseum.src);
     expect(photo).toHaveClass('codex-photo');
 
     const svg = screen.getByTestId('colosseum-svg');

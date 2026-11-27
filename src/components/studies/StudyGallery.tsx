@@ -1,8 +1,9 @@
 import type { CSSProperties, JSX } from 'react';
+import type { ResponsiveImage } from '../../content/chapters';
 
 export interface StudyPlace {
   readonly id: string;
-  readonly imageSrc: string;
+  readonly image: ResponsiveImage;
   readonly imageAlt: string;
   readonly captionTitle: string;
   readonly captionDetail: string;
@@ -34,7 +35,9 @@ export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps
           >
             <div className="overflow-hidden">
               <img
-                src={place.imageSrc}
+                src={place.image.src}
+                srcSet={place.image.srcSet}
+                sizes={place.image.sizes}
                 alt={place.imageAlt}
                 className="codex-photo aspect-[3/4] w-full object-cover"
                 loading="lazy"

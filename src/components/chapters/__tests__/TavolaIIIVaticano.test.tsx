@@ -39,7 +39,7 @@ describe('Tavola III (Vaticano)', () => {
     expect(screen.getByText(/551 \/ 551/)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /topo da cúpula/i })).toHaveAttribute(
       'src',
-      CHAPTER_IMAGES.vaticanoCupolaVista,
+      CHAPTER_IMAGES.vaticanoCupolaVista.src,
     );
     expect(screen.queryByRole('button', { name: 'Subir mais um lance' })).not.toBeInTheDocument();
 

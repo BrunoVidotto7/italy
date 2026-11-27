@@ -1,5 +1,31 @@
 export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6;
 
+export interface ResponsiveImage {
+  readonly src: string;
+  readonly srcSet: string;
+  readonly sizes: string;
+}
+
+export const PHOTO_SIZES = {
+  card: '(max-width: 640px) 46vw, 320px',
+  wide: '(max-width: 640px) 92vw, 640px',
+  hero: '(max-width: 640px) 100vw, 1000px',
+} as const;
+
+export function photo(
+  name: string,
+  sizes: string,
+  widths: readonly number[] = [640, 1080, 1600],
+): ResponsiveImage {
+  const sorted = [...widths].sort((a, b) => a - b);
+  const srcWidth = sorted.filter((w) => w <= 1080).pop() ?? sorted[0];
+  return {
+    src: `/images/${name}-${srcWidth}.webp`,
+    srcSet: sorted.map((w) => `/images/${name}-${w}.webp ${w}w`).join(', '),
+    sizes,
+  };
+}
+
 export type ChapterImageKey =
   | 'romaColosseum'
   | 'romaPantheon'
@@ -10,13 +36,19 @@ export type ChapterImageKey =
   | 'romaSantaMariaTrastevere'
   | 'adamLeft'
   | 'adamRight'
-  | 'vaticanoPiazza'
-  | 'vaticanoBasilica'
+  | 'vaticanoFachada'
+  | 'vaticanoNave'
+  | 'vaticanoBaldacchino'
+  | 'vaticanoCupolaDentro'
   | 'vaticanoPieta'
-  | 'vaticanoSistina'
+  | 'vaticanoSistinaTeto'
+  | 'vaticanoJuizoFinal'
+  | 'vaticanoGaleriaMapas'
+  | 'vaticanoEscolaAtenas'
   | 'vaticanoScala'
   | 'vaticanoGuardia'
   | 'vaticanoCupolaVista'
+  | 'vaticanoNoite'
   | 'veneziaCanal'
   | 'veneziaSanMarco'
   | 'veneziaRialto'
@@ -36,44 +68,53 @@ export type ChapterImageKey =
   | 'tavolaPannaCotta'
   | 'tavolaEspresso';
 
-export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
-  romaColosseum: '/images/roma-colosseum.webp',
-  romaPantheon: '/images/roma-pantheon.webp',
-  romaTrevi: '/images/roma-trevi.webp',
-  romaTrastevere: '/images/roma-trastevere.webp',
-  romaMaggiore: '/images/roma-maggiore.webp',
-  romaLaterano: '/images/roma-laterano.webp',
-  romaSantaMariaTrastevere: '/images/roma-santa-maria-trastevere.webp',
-  adamLeft: '/images/adam-left.webp',
-  adamRight: '/images/adam-right.webp',
-  vaticanoPiazza: '/images/vaticano-piazza.webp',
-  vaticanoBasilica: '/images/vaticano-basilica.webp',
-  vaticanoPieta: '/images/vaticano-pieta.webp',
-  vaticanoSistina: '/images/vaticano-sistina.webp',
-  vaticanoScala: '/images/vaticano-scala.webp',
-  vaticanoGuardia: '/images/vaticano-guardia.webp',
-  vaticanoCupolaVista: '/images/vaticano-cupola-vista.webp',
-  veneziaCanal: '/images/venezia-canal.webp',
-  veneziaSanMarco: '/images/venezia-san-marco.webp',
-  veneziaRialto: '/images/venezia-rialto.webp',
-  veneziaCalli: '/images/venezia-calli.webp',
-  veneziaMosaici: '/images/venezia-mosaici.webp',
-  tavolaCarbonara: '/images/tavola-carbonara.webp',
-  tavolaCacioPepe: '/images/tavola-cacio-pepe.webp',
-  tavolaAmatriciana: '/images/tavola-amatriciana.webp',
-  tavolaLasagna: '/images/tavola-lasagna.webp',
-  tavolaRagu: '/images/tavola-ragu.webp',
-  tavolaPizza: '/images/tavola-pizza.webp',
-  tavolaSuppli: '/images/tavola-suppli.webp',
-  tavolaCicchetti: '/images/tavola-cicchetti.webp',
-  tavolaTiramisu: '/images/tavola-tiramisu.webp',
-  tavolaGelato: '/images/tavola-gelato.webp',
-  tavolaCannoli: '/images/tavola-cannoli.webp',
-  tavolaPannaCotta: '/images/tavola-panna-cotta.webp',
-  tavolaEspresso: '/images/tavola-espresso.webp',
+const card = PHOTO_SIZES.card;
+const wide = PHOTO_SIZES.wide;
+
+export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage> = {
+  romaColosseum: photo('roma-colosseum', wide),
+  romaPantheon: photo('roma-pantheon', card),
+  romaTrevi: photo('roma-trevi', card),
+  romaTrastevere: photo('roma-trastevere', card),
+  romaMaggiore: photo('roma-maggiore', card),
+  romaLaterano: photo('roma-laterano', card),
+  romaSantaMariaTrastevere: photo('roma-santa-maria-trastevere', card),
+  adamLeft: photo('adam-left', wide),
+  adamRight: photo('adam-right', wide),
+  vaticanoFachada: photo('vaticano-fachada', wide),
+  vaticanoNave: photo('vaticano-nave', card),
+  vaticanoBaldacchino: photo('vaticano-baldacchino', card),
+  vaticanoCupolaDentro: photo('vaticano-cupola-dentro', card),
+  vaticanoPieta: photo('vaticano-pieta', card),
+  vaticanoSistinaTeto: photo('vaticano-sistina-teto', card),
+  vaticanoJuizoFinal: photo('vaticano-juizo-final', card),
+  vaticanoGaleriaMapas: photo('vaticano-galeria-mapas', card),
+  vaticanoEscolaAtenas: photo('vaticano-escola-atenas', card),
+  vaticanoScala: photo('vaticano-scala', card),
+  vaticanoGuardia: photo('vaticano-guardia', card),
+  vaticanoCupolaVista: photo('vaticano-cupola-vista', wide),
+  vaticanoNoite: photo('vaticano-noite', card),
+  veneziaCanal: photo('venezia-canal', wide),
+  veneziaSanMarco: photo('venezia-san-marco', card),
+  veneziaRialto: photo('venezia-rialto', card),
+  veneziaCalli: photo('venezia-calli', card),
+  veneziaMosaici: photo('venezia-mosaici', card),
+  tavolaCarbonara: photo('tavola-carbonara', card),
+  tavolaCacioPepe: photo('tavola-cacio-pepe', card),
+  tavolaAmatriciana: photo('tavola-amatriciana', card),
+  tavolaLasagna: photo('tavola-lasagna', card),
+  tavolaRagu: photo('tavola-ragu', card),
+  tavolaPizza: photo('tavola-pizza', card),
+  tavolaSuppli: photo('tavola-suppli', card),
+  tavolaCicchetti: photo('tavola-cicchetti', card),
+  tavolaTiramisu: photo('tavola-tiramisu', card),
+  tavolaGelato: photo('tavola-gelato', card),
+  tavolaCannoli: photo('tavola-cannoli', card),
+  tavolaPannaCotta: photo('tavola-panna-cotta', card),
+  tavolaEspresso: photo('tavola-espresso', card),
 };
 
-export const ALL_PRELOAD_IMAGES: readonly string[] = Object.values(CHAPTER_IMAGES);
+export const ALL_PRELOAD_IMAGES: readonly ResponsiveImage[] = Object.values(CHAPTER_IMAGES);
 
 export interface ChapterMeta {
   readonly id: ChapterId;
