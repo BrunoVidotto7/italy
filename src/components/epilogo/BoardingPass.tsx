@@ -10,7 +10,7 @@ export function BoardingPass({ pass }: { pass: PersonalConfig['boardingPass'] })
     >
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--color-tomato)] px-5 py-3 text-[var(--color-bone)]">
         <span className="font-brush text-2xl tracking-wide">{pass.route}</span>
-        <span className="font-hand text-lg">{pass.tagline}</span>
+        <span className="font-body text-base font-semibold">{pass.tagline}</span>
       </div>
       <div className="flex flex-col gap-4 p-5">
         <h3 className="font-brush text-3xl text-[var(--color-sienna)]">{pass.title}</h3>
@@ -20,12 +20,18 @@ export function BoardingPass({ pass }: { pass: PersonalConfig['boardingPass'] })
               key={row.label}
               className="flex items-baseline justify-between gap-3 border-b border-dashed border-[var(--color-rule)] pb-1.5"
             >
-              <dt className="font-hand text-base text-[var(--color-ink-muted)]">{row.label}</dt>
-              <dd className="font-hand text-lg text-[var(--color-ink)]">{row.value}</dd>
+              <dt className="font-body text-base font-bold text-[var(--color-ink-muted)]">
+                {row.label}
+              </dt>
+              <dd className="font-body text-lg font-semibold text-[var(--color-ink)]">
+                {row.value}
+              </dd>
             </div>
           ))}
         </dl>
-        <p className="font-hand text-base text-[var(--color-sienna)]">{pass.footer}</p>
+        <p className="font-body text-base font-semibold text-[var(--color-sienna)]">
+          {pass.footer}
+        </p>
       </div>
     </article>
   );

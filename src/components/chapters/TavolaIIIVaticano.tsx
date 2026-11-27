@@ -27,7 +27,7 @@ function DomeClimb(): JSX.Element {
         <h3 className="font-brush text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.08] font-semibold text-[var(--color-ink-display)]">
           Quem chega ao topo primeiro?
         </h3>
-        <p className="font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
+        <p className="font-body text-base leading-[1.65] text-[var(--color-ink)]">
           Dica de quem vai junto: água na mochila e paciência na fila — a recompensa é a melhor
           vista de Roma.
         </p>
@@ -50,7 +50,10 @@ function DomeClimb(): JSX.Element {
           <span className="font-brush text-2xl text-[var(--color-ink-display)]">
             {stage.steps} / {DOME_TOTAL_STEPS}
           </span>
-          <span aria-live="polite" className="font-hand text-sm text-[var(--color-sienna)]">
+          <span
+            aria-live="polite"
+            className="font-body text-base font-semibold text-[var(--color-sienna)]"
+          >
             {stage.label}
           </span>
         </div>
@@ -91,7 +94,7 @@ function DomeClimb(): JSX.Element {
           </div>
         ) : (
           <div className="flex aspect-[3/2] items-center justify-center border border-dashed border-[var(--color-rule)] bg-[var(--color-travertine)]/20 p-6 text-center">
-            <p className="font-hand text-sm text-[var(--color-ink-muted)]">
+            <p className="font-body text-base text-[var(--color-ink)]">
               A vista do topo aparece aqui quando a família chegar aos {DOME_TOTAL_STEPS} degraus.
             </p>
           </div>
@@ -131,11 +134,11 @@ export function TavolaIIIVaticano(): JSX.Element {
           >
             {CHAPTER_III.title}
           </h2>
-          <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+          <p className="font-body text-lg leading-[1.5] text-[var(--color-ink)]">
             {CHAPTER_III.subtitle}
           </p>
           <hr className="border-b border-[var(--color-rule)]" />
-          <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
+          <div className="flex flex-col gap-3 font-body text-base leading-[1.65] text-[var(--color-ink)]">
             {CHAPTER_III.prose.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -182,8 +185,8 @@ export function TavolaIIIVaticano(): JSX.Element {
                   tilt={-1}
                   className="max-w-lg self-start"
                 >
-                  <strong className="font-hand">{openPlace.name}</strong>
-                  <span className="block font-hand text-base">{openPlace.fact}</span>
+                  <strong className="font-body font-bold">{openPlace.name}</strong>
+                  <span className="block font-body text-base leading-[1.5]">{openPlace.fact}</span>
                 </StickyNote>
               </div>
             )}

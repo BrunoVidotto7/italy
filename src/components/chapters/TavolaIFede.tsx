@@ -25,10 +25,8 @@ export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX
     >
       <div className="relative mx-auto flex w-full max-w-[1100px] flex-1 flex-col items-center gap-8">
         <header className="flex w-full items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="font-hand text-xl text-[var(--color-ink-muted)]">Fevereiro de 2027</span>
-          <span className="font-hand text-xl text-[var(--color-ink-muted)]">
-            {CHAPTER_I.navLabel}
-          </span>
+          <span className="font-body text-lg text-[var(--color-ink)]">Fevereiro de 2027</span>
+          <span className="font-body text-lg text-[var(--color-ink)]">{CHAPTER_I.navLabel}</span>
         </header>
 
         <div className="my-auto flex w-full flex-col items-center gap-10 py-6 lg:flex-row lg:items-center lg:gap-14">
@@ -40,7 +38,7 @@ export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX
               play={revealed}
               className="font-brush text-[clamp(3rem,9vw,6rem)] leading-[0.95] text-[var(--color-sienna)]"
             />
-            <p className="max-w-md font-hand text-[clamp(1.4rem,2.6vw,1.9rem)] leading-[1.25] text-[var(--color-ink)]/90">
+            <p className="max-w-md font-body text-xl leading-[1.5] text-[var(--color-ink)]">
               {CHAPTER_I.prose[0]}
             </p>
             <FlightMap play={revealed} />
@@ -64,10 +62,12 @@ export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX
         </div>
 
         <footer className="flex w-full flex-col gap-3 border-t border-[var(--color-rule)] pt-4 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-lg font-hand text-lg leading-[1.4] text-[var(--color-ink-muted)]">
+          <p className="max-w-lg font-body text-lg leading-[1.5] text-[var(--color-ink)]">
             {CHAPTER_I.prose[1]}
           </p>
-          <span className="font-hand text-lg text-[var(--color-sienna)]">ÁLBUM DE FAMÍLIA</span>
+          <span className="font-body text-lg font-bold uppercase text-[var(--color-sienna)]">
+            ÁLBUM DE FAMÍLIA
+          </span>
         </footer>
       </div>
     </section>

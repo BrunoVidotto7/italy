@@ -117,12 +117,12 @@ function VeneziaLandmarksGallery(): JSX.Element {
           className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
-            <h3 className="font-hand text-xl text-[var(--color-sienna)]">
+            <h3 className="font-brush text-3xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
             <span className="album-eyebrow text-[var(--color-ink-muted)]">''</span>
           </div>
-          <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
+          <p className="mt-3 font-body text-base leading-[1.65] text-[var(--color-ink)]">
             {currentPlace.note}
           </p>
         </article>
@@ -214,11 +214,11 @@ export function TavolaIVVenezia(): JSX.Element {
             >
               {CHAPTER_IV.title}
             </h2>
-            <p className="font-hand text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.25] text-[var(--color-ink)]/90">
+            <p className="font-body text-lg leading-[1.5] text-[var(--color-ink)]">
               {CHAPTER_IV.subtitle}
             </p>
             <hr className="border-b border-[var(--color-rule)]" />
-            <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
+            <div className="flex flex-col gap-3 font-body text-lg leading-[1.5] text-[var(--color-ink)]">
               {CHAPTER_IV.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

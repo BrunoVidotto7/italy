@@ -52,7 +52,7 @@ function ChapterDot({ chapter, isActive, isAllowed, onNavigate }: ChapterDotProp
       <span
         aria-hidden="true"
         className={[
-          'font-hand text-base leading-none transition-opacity duration-200 select-none',
+          'font-body text-base leading-none transition-opacity duration-200 select-none',
           'text-[var(--color-ink-muted)]',
           isActive
             ? 'opacity-100 font-medium'
@@ -95,7 +95,9 @@ export function CodexChrome({
         ].join(' ')}
       >
         <div className="mx-auto flex h-12 max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <span className="font-hand text-xl leading-none">Nossa viagem pra Itália</span>
+          <span className="font-body text-lg leading-none font-semibold">
+            Nossa viagem pra Itália
+          </span>
 
           <div
             role="progressbar"

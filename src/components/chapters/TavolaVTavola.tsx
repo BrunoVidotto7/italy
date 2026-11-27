@@ -52,10 +52,10 @@ function DishCard({
       dropGroup={`tavola-${dish.course}`}
       className="flex flex-col"
     >
-      <span className="sticker sticker--tomato absolute -top-3 -right-3 rotate-6 font-hand text-[15px] leading-tight whitespace-nowrap">
+      <span className="sticker sticker--tomato absolute -top-3 -right-3 rotate-6 font-body text-[15px] font-semibold leading-tight whitespace-nowrap">
         curiosidade!
       </span>
-      <span className="font-hand mt-1 text-[15px] leading-tight normal-case text-[var(--color-ink-album)]">
+      <span className="mt-1 font-body text-base leading-snug text-[var(--color-ink-album)]">
         {dish.fact}
       </span>
       {selectable && (
@@ -96,10 +96,10 @@ export function TavolaVTavola(): JSX.Element {
           >
             {CHAPTER_V.title}
           </h2>
-          <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+          <p className="font-body text-lg leading-[1.5] text-[var(--color-ink)]">
             {CHAPTER_V.subtitle}
           </p>
-          <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
+          <div className="flex flex-col gap-3 font-body text-base leading-[1.65] text-[var(--color-ink)]">
             {CHAPTER_V.prose.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -146,13 +146,13 @@ export function TavolaVTavola(): JSX.Element {
           style={{ transform: 'rotate(-1deg)' }}
         >
           <span className="album-eyebrow text-[var(--color-sienna)]">O pedido da família</span>
-          <ul className="flex flex-col gap-1 font-hand text-xl text-[var(--color-ink-display)]">
+          <ul className="flex flex-col gap-1 font-body text-lg text-[var(--color-ink-display)]">
             {(['primo', 'secondo', 'dolce'] as const).map((course) => {
               const id = selection[course];
               const dish = id ? DISHES.find((d) => d.id === id) : undefined;
               return (
                 <li key={course}>
-                  <span className="font-sans text-xs uppercase tracking-[0.12em] text-[var(--color-ink-muted)]">
+                  <span className="font-body text-[0.9375rem] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]">
                     {COURSE_TITLES[course]}:{' '}
                   </span>
                   {dish ? dish.italianName : '—'}
@@ -162,7 +162,7 @@ export function TavolaVTavola(): JSX.Element {
           </ul>
           <p
             aria-live="polite"
-            className={`font-hand text-sm ${isComandaComplete(selection) ? 'text-[var(--color-basil)]' : 'text-[var(--color-ink-muted)]'}`}
+            className={`font-body text-base ${isComandaComplete(selection) ? 'text-[var(--color-basil)]' : 'text-[var(--color-ink-muted)]'}`}
           >
             {comandaVerdict(selection)}
           </p>

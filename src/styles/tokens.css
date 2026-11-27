@@ -18,7 +18,7 @@
 @layer components {
   .album-eyebrow {
     font-family: var(--font-body, 'Nunito', sans-serif);
-    font-size: 0.6875rem;
+    font-size: 0.9375rem;
     line-height: 1;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -47,7 +47,7 @@
     border-radius: 4px;
     padding: 0.25rem 0.6rem;
     font-family: var(--font-body, 'Nunito', sans-serif);
-    font-size: 0.6875rem;
+    font-size: 0.9375rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     transform: rotate(-3deg);
@@ -58,7 +58,7 @@
     border-radius: 999px;
     padding: 0.3rem 0.9rem;
     font-family: var(--font-body, 'Nunito', sans-serif);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -148,15 +148,16 @@
   padding-top: 0.35rem;
 }
 .polaroid__caption {
-  font-size: 1.35rem;
+  font-size: 1.7rem;
+  font-weight: 600;
   line-height: 1;
   color: var(--color-ink-album);
 }
 .polaroid__detail {
   font-family: var(--font-body);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--color-ink-muted-album);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-album);
 }
 .polaroid[data-selected='true'] {
   outline: 3px solid var(--color-tomato-album);
@@ -202,9 +203,9 @@
   background: var(--color-sticky);
   box-shadow: 0 8px 18px rgba(59, 47, 34, 0.2);
   transform: rotate(var(--tilt, -1.2deg));
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
-  line-height: 1.15;
+  font-family: var(--font-body);
+  font-size: 1.19rem;
+  line-height: 1.5;
   color: var(--color-ink-album);
 }
 .sticky-note::before {
@@ -223,14 +224,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0.7rem 1.8rem;
   border: none;
   border-radius: 999px 680px 999px 720px / 720px 999px 680px 999px;
   background: var(--color-tomato-album);
   color: var(--color-note);
-  font-family: var(--font-brush);
-  font-size: 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.2rem;
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -240,22 +242,28 @@
   background: var(--color-tomato-dark);
 }
 .btn-blob--sm {
-  padding: 0.3rem 0.9rem;
-  font-size: 1.05rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 1.125rem;
+}
+.btn-blob--sim {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: 3.25rem;
 }
 
 .btn-sketch {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0.6rem 1.4rem;
   border: 2px dashed var(--color-ink-album);
   border-radius: 14px;
   background: transparent;
   color: var(--color-ink-album);
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.125rem;
   cursor: pointer;
 }
 

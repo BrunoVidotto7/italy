@@ -42,7 +42,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
           >
             A Criação de Adão
           </h2>
-          <p className="font-hand text-[clamp(1.1rem,1.9vw,1.4rem)] leading-[1.35] text-[var(--color-ink)]/90">
+          <p className="font-body text-lg leading-[1.5] text-[var(--color-ink)]">
             quase se tocando: de Roma para dentro do menor país do mundo
           </p>
         </div>
@@ -128,7 +128,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
               <circle cx={32} cy={32} r={2.2} fill="#9a5b1f" />
             </svg>
           </div>
-          <figcaption className="px-2 pb-1 text-center font-hand text-lg text-[var(--color-ink-muted)]">
+          <figcaption className="px-2 pb-1 text-center font-hand text-2xl text-[var(--color-ink)]">
             o quase-toque mais famoso do mundo — logo ali no Vaticano
           </figcaption>
         </figure>
@@ -148,7 +148,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
               <aside role="note" className="sticky-note">
                 <p
                   data-testid="creazione-note"
-                  className="font-hand text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
+                  className="font-body text-lg leading-[1.5] text-[var(--color-ink)]"
                 >
                   Deus dá a vida a Adão naquele centímetro vazio — o quase-toque mais famoso do
                   mundo.

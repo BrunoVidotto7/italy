@@ -133,7 +133,7 @@ function TreviWish(): JSX.Element {
 
   return (
     <div className="mt-4 flex flex-col gap-3 border-t border-[var(--color-rule-soft)] pt-3">
-      <p className="font-hand text-sm text-[var(--color-ink-muted)]">
+      <p className="font-body text-base text-[var(--color-ink)]">
         Moeda com a mão direita, por cima do ombro esquerdo.
       </p>
       <div className="flex items-center gap-3">
@@ -149,7 +149,7 @@ function TreviWish(): JSX.Element {
       </div>
       {wishIndex !== null && (
         <StickyNote tilt={1}>
-          <p className="font-hand text-base text-[var(--color-sienna)]">
+          <p className="font-body text-base font-semibold text-[var(--color-sienna)]">
             {`Desejo: ${TREVI_WISHES[wishIndex]}`}
           </p>
         </StickyNote>
@@ -203,12 +203,12 @@ function RomaLandmarksGallery(): JSX.Element {
           className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
-            <h3 className="font-hand text-xl text-[var(--color-sienna)]">
+            <h3 className="font-brush text-3xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
             <span className="album-eyebrow text-[var(--color-ink-muted)]">'</span>
           </div>
-          <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
+          <p className="mt-3 font-body text-base leading-[1.65] text-[var(--color-ink)]">
             {currentPlace.note}
           </p>
           {currentPlace.id === 'trevi' && <TreviWish />}
@@ -259,11 +259,11 @@ export function TavolaIIRoma(): JSX.Element {
             >
               {CHAPTER_II.title}
             </h2>
-            <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+            <p className="font-body text-lg leading-[1.5] text-[var(--color-ink)]">
               {CHAPTER_II.subtitle}
             </p>
             <hr className="border-b border-[var(--color-rule)]" />
-            <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
+            <div className="flex flex-col gap-3 font-body text-lg leading-[1.5] text-[var(--color-ink)]">
               {CHAPTER_II.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

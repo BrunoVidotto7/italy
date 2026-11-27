@@ -107,9 +107,9 @@ export function FlightMap({ play }: { play: boolean }): JSX.Element {
           <PlaneGlyph />
         </g>
       </svg>
-      <span className="font-hand absolute left-[2%] top-[86%] text-base sm:text-lg">São Paulo</span>
-      <span className="font-hand absolute left-[58%] top-[55%] text-base sm:text-lg">Roma</span>
-      <span className="font-hand absolute left-[78%] top-[14%] text-base sm:text-lg">Veneza</span>
+      <span className="font-hand absolute left-[2%] top-[86%] text-2xl sm:text-2xl">São Paulo</span>
+      <span className="font-hand absolute left-[58%] top-[55%] text-2xl sm:text-2xl">Roma</span>
+      <span className="font-hand absolute left-[78%] top-[14%] text-2xl sm:text-2xl">Veneza</span>
     </button>
   );
 }

@@ -558,6 +558,19 @@ describe('App integration', () => {
     expect(tokens).toMatch(/html,\s*body \{[^}]*font-family: var\(--font-body\)/);
   });
 
+  it('keeps the family text big enough to read', () => {
+    const tokens = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8');
+    expect(tokens).toMatch(/\.sticky-note \{[^}]*font-family: var\(--font-body\)/);
+    expect(tokens).toMatch(/\.sticky-note \{[^}]*font-size: 1\.19rem/);
+    expect(tokens).toMatch(/\.sticky-note \{[^}]*line-height: 1\.5/);
+    expect(tokens).toMatch(/\.polaroid__caption \{[^}]*font-size: 1\.7rem/);
+    expect(tokens).toMatch(/\.polaroid__detail \{[^}]*font-size: 0\.95rem/);
+    expect(tokens).toMatch(/\.btn-sketch \{[^}]*min-height: 48px/);
+    expect(tokens).toMatch(/\.btn-sketch \{[^}]*font-family: var\(--font-body\)/);
+    expect(tokens).toMatch(/\.btn-blob \{[^}]*min-height: 48px/);
+    expect(tokens).not.toMatch(/font-size: 0\.[0-8][0-9]*rem/);
+  });
+
   it('has no chic codex vocabulary in text or aria-labels', async () => {
     await renderReadyApp();
     const CHIC_RE =

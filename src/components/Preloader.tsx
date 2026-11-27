@@ -150,7 +150,7 @@ export function Preloader({ images, onReady, timeoutMs }: PreloaderProps): JSX.E
           >
             {formattedPercent}
           </span>
-          <p className="font-hand text-xl text-[var(--color-ink-muted)]">
+          <p className="font-hand text-3xl text-[var(--color-ink)]">
             {getStatusLabel(clampedPercent)}
           </p>
         </div>

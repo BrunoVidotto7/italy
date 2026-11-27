@@ -347,7 +347,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
               </button>
               <span
                 aria-hidden="true"
-                className="font-hand absolute top-[116px] left-10 -rotate-[5deg] text-2xl text-[var(--color-blue)]"
+                className="font-hand absolute top-[116px] left-10 -rotate-[5deg] text-3xl text-[var(--color-blue)]"
               >
                 {PERSONAL_CONFIG.simHint}
               </span>
@@ -361,14 +361,14 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
                 onTouchStart={(event) => pressHandlers.onTouchStart(event.timeStamp)}
                 onClick={pressHandlers.onClick}
                 style={naoStyle}
-                className="absolute touch-none rounded-full border-2 border-dashed border-[var(--color-ink-muted-album)] bg-[var(--color-note)] px-4 py-1 font-hand text-2xl text-[var(--color-ink-muted-album)] transition-[left,top,transform] duration-200 whitespace-nowrap select-none cursor-pointer"
+                className="absolute touch-none rounded-full border-2 border-dashed border-[var(--color-ink-muted-album)] bg-[var(--color-note)] min-h-[48px] px-4 py-1 font-body text-lg font-bold text-[var(--color-ink-muted-album)] transition-[left,top,transform] duration-200 whitespace-nowrap select-none cursor-pointer"
               >
                 {PERSONAL_CONFIG.naoLabel}
               </button>
               <p
                 data-testid="dodge-footnote"
                 aria-live="polite"
-                className="font-hand absolute top-[152px] right-0 left-0 text-center text-2xl text-[var(--color-tomato-album)] transition-opacity duration-200"
+                className="absolute top-[152px] right-0 left-0 text-center font-body text-lg font-semibold text-[var(--color-tomato-album)] transition-opacity duration-200"
               >
                 {footnote ?? ''}
               </p>
