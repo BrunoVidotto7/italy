@@ -132,7 +132,7 @@ import { App } from '../App';
 import { TavolaIIRoma } from '../components/chapters/TavolaIIRoma';
 
 const FORBIDDEN_RE =
-  /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|leonardo|da vinci|vitruv/i;
+  /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sic[ií]lia|leonardo|da vinci|vitruv/i;
 
 function stubMatchMedia(reducedMotion: boolean) {
   vi.stubGlobal(

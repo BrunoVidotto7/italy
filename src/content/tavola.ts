@@ -121,7 +121,7 @@ export const DISHES: readonly Dish[] = [
     id: 'cannoli',
     course: 'dolce',
     italianName: 'Cannoli',
-    origin: 'Sicília',
+    origin: 'Sul da Itália',
     fact: 'Casca crocante, ricotta doce — a regra é que o recheio só entra na hora de servir.',
     image: CHAPTER_IMAGES.tavolaCannoli,
     imageAlt: 'Cannoli recheados de ricotta polvilhados com açúcar',
