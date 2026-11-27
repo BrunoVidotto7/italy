@@ -5,24 +5,72 @@ export type ChapterImageKey =
   | 'romaPantheon'
   | 'romaTrevi'
   | 'romaTrastevere'
+  | 'romaMaggiore'
+  | 'romaLaterano'
+  | 'romaSantaMariaTrastevere'
   | 'adamLeft'
   | 'adamRight'
+  | 'vaticanoPiazza'
+  | 'vaticanoBasilica'
+  | 'vaticanoPieta'
+  | 'vaticanoSistina'
+  | 'vaticanoScala'
+  | 'vaticanoGuardia'
+  | 'vaticanoCupolaVista'
   | 'veneziaCanal'
   | 'veneziaSanMarco'
   | 'veneziaRialto'
-  | 'veneziaCalli';
+  | 'veneziaCalli'
+  | 'veneziaMosaici'
+  | 'tavolaCarbonara'
+  | 'tavolaCacioPepe'
+  | 'tavolaAmatriciana'
+  | 'tavolaLasagna'
+  | 'tavolaRagu'
+  | 'tavolaPizza'
+  | 'tavolaSuppli'
+  | 'tavolaCicchetti'
+  | 'tavolaTiramisu'
+  | 'tavolaGelato'
+  | 'tavolaCannoli'
+  | 'tavolaPannaCotta'
+  | 'tavolaEspresso';
 
 export const CHAPTER_IMAGES: Record<ChapterImageKey, string> = {
   romaColosseum: '/images/roma-colosseum.webp',
   romaPantheon: '/images/roma-pantheon.webp',
   romaTrevi: '/images/roma-trevi.webp',
   romaTrastevere: '/images/roma-trastevere.webp',
+  romaMaggiore: '/images/roma-maggiore.webp',
+  romaLaterano: '/images/roma-laterano.webp',
+  romaSantaMariaTrastevere: '/images/roma-santa-maria-trastevere.webp',
   adamLeft: '/images/adam-left.webp',
   adamRight: '/images/adam-right.webp',
+  vaticanoPiazza: '/images/vaticano-piazza.webp',
+  vaticanoBasilica: '/images/vaticano-basilica.webp',
+  vaticanoPieta: '/images/vaticano-pieta.webp',
+  vaticanoSistina: '/images/vaticano-sistina.webp',
+  vaticanoScala: '/images/vaticano-scala.webp',
+  vaticanoGuardia: '/images/vaticano-guardia.webp',
+  vaticanoCupolaVista: '/images/vaticano-cupola-vista.webp',
   veneziaCanal: '/images/venezia-canal.webp',
   veneziaSanMarco: '/images/venezia-san-marco.webp',
   veneziaRialto: '/images/venezia-rialto.webp',
   veneziaCalli: '/images/venezia-calli.webp',
+  veneziaMosaici: '/images/venezia-mosaici.webp',
+  tavolaCarbonara: '/images/tavola-carbonara.webp',
+  tavolaCacioPepe: '/images/tavola-cacio-pepe.webp',
+  tavolaAmatriciana: '/images/tavola-amatriciana.webp',
+  tavolaLasagna: '/images/tavola-lasagna.webp',
+  tavolaRagu: '/images/tavola-ragu.webp',
+  tavolaPizza: '/images/tavola-pizza.webp',
+  tavolaSuppli: '/images/tavola-suppli.webp',
+  tavolaCicchetti: '/images/tavola-cicchetti.webp',
+  tavolaTiramisu: '/images/tavola-tiramisu.webp',
+  tavolaGelato: '/images/tavola-gelato.webp',
+  tavolaCannoli: '/images/tavola-cannoli.webp',
+  tavolaPannaCotta: '/images/tavola-panna-cotta.webp',
+  tavolaEspresso: '/images/tavola-espresso.webp',
 };
 
 export const ALL_PRELOAD_IMAGES: readonly string[] = Object.values(CHAPTER_IMAGES);

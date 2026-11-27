@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_PRELOAD_IMAGES, CHAPTERS } from '../chapters';
@@ -26,13 +26,17 @@ describe('content configuration and local image manifest', () => {
     ]);
   });
 
-  it('resolves every preloaded image path to a non-empty local WebP in public/', () => {
-    expect(ALL_PRELOAD_IMAGES.length).toBe(10);
+  it('ships 34 credited local WebP images within the size budget', () => {
+    const credits = readFileSync(resolve(process.cwd(), 'public/images/CREDITS.md'), 'utf8');
+    expect(ALL_PRELOAD_IMAGES).toHaveLength(34);
     for (const url of ALL_PRELOAD_IMAGES) {
       expect(url.startsWith('/images/')).toBe(true);
       const diskPath = resolve(process.cwd(), 'public', url.slice(1));
       expect(existsSync(diskPath), `missing ${diskPath}`).toBe(true);
-      expect(statSync(diskPath).size).toBeGreaterThan(15_000);
+      const size = statSync(diskPath).size;
+      expect(size).toBeGreaterThan(15_000);
+      expect(size).toBeLessThan(400_000);
+      expect(credits, `no credit for ${url}`).toContain(url.replace('/images/', ''));
     }
   });
 });
