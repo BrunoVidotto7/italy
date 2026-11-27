@@ -115,7 +115,7 @@ function setupPhotoDrops(mainEl: HTMLElement): void {
 
   for (const groupEls of groups.values()) {
     const first = groupEls[0];
-    const trigger = first.closest('section') ?? first.parentElement ?? first;
+    const trigger = first.parentElement ?? first;
     const delays = dropDelays(groupEls.length, isMobileViewport());
     groupEls.forEach((el, i) => {
       gsap.from(el, {
@@ -129,7 +129,7 @@ function setupPhotoDrops(mainEl: HTMLElement): void {
         onComplete: () => el.classList.add('is-dropped'),
         scrollTrigger: {
           trigger,
-          start: 'top 75%',
+          start: 'top 80%',
           once: true,
         },
       });
@@ -209,6 +209,10 @@ export function registerCodexChoreography(
     setupCreationHandsApproach(mainEl);
     setupPhotoDrops(mainEl);
     setupSvgDrawings(mainEl);
+  } else {
+    for (const el of mainEl.querySelectorAll('.js-photo-drop')) {
+      el.classList.add('is-dropped');
+    }
   }
 
   ScrollTrigger.refresh();

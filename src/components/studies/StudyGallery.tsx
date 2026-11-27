@@ -19,7 +19,7 @@ interface StudyGalleryProps {
 export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps): JSX.Element {
   return (
     <div
-      className={`grid grid-cols-1 gap-6 ${places.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}
+      className={`grid grid-cols-2 gap-4 sm:gap-6 ${places.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}
     >
       {places.map((place, index) => {
         const isSelected = place.id === activePlaceId;

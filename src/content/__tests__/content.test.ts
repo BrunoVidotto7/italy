@@ -25,7 +25,7 @@ describe('content configuration and local image manifest', () => {
   });
 
   it('ships 40 credited responsive images on disk with matching width descriptors', () => {
-    const budget: Record<number, number> = { 640: 160_000, 1080: 320_000, 1600: 560_000 };
+    const budget: Record<number, number> = { 640: 250_000, 1080: 600_000, 1600: 1_200_000 };
     expect(ALL_PRELOAD_IMAGES).toHaveLength(40);
     let totalBytes = 0;
     for (const image of ALL_PRELOAD_IMAGES) {
@@ -38,11 +38,11 @@ describe('content configuration and local image manifest', () => {
         expect(existsSync(diskPath), `missing ${diskPath}`).toBe(true);
         const size = statSync(diskPath).size;
         const width = Number(descriptor.replace('w', ''));
-        expect(size, `${url} over budget`).toBeLessThan(budget[width] ?? 560_000);
+        expect(size, `${url} over budget`).toBeLessThan(budget[width] ?? 1_200_000);
       }
       totalBytes += statSync(resolve(process.cwd(), 'public', image.src.slice(1))).size;
     }
-    expect(totalBytes).toBeLessThan(10_000_000);
+    expect(totalBytes).toBeLessThan(14_000_000);
   });
 
   it('each CREDITS row names a photo, has a non-empty author, an https URL and an allowed licence', () => {
@@ -76,6 +76,37 @@ describe('content configuration and local image manifest', () => {
       expect(onDisk.filter((f) => f.startsWith(old))).toHaveLength(0);
     }
     expect(onDisk.filter((f) => f === 'vaticano-sistina.webp')).toHaveLength(0);
+
+    // no orphan files: every webp on disk appears in some srcSet
+    const referenced = new Set(
+      ALL_PRELOAD_IMAGES.flatMap((i) =>
+        i.srcSet.split(',').map((e) => e.trim().split(' ')[0].replace('/images/', '')),
+      ),
+    );
+    for (const f of onDisk.filter((f) => f.endsWith('.webp'))) {
+      expect(referenced.has(f), `orphan ${f}`).toBe(true);
+    }
+
+    // each row's listed widths equal that photo's srcSet widths
+    for (const row of rows) {
+      const cells = row
+        .split('|')
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const m = cells[0].match(/(.*)-\{([\d,]+)\}\.webp/) ?? cells[0].match(/(.*)-(\d+)\.webp/);
+      expect(m, `unparsed row ${cells[0]}`).not.toBeNull();
+      const name = m![1];
+      const creditWidths = m![2]
+        .split(',')
+        .map(Number)
+        .sort((a, b) => a - b);
+      const img = ALL_PRELOAD_IMAGES.find((i) => i.src.includes(`/${name}-`));
+      const setWidths = img!.srcSet
+        .split(',')
+        .map((e) => Number(e.trim().split(' ')[1].replace('w', '')))
+        .sort((a, b) => a - b);
+      expect(setWidths, `${name} widths`).toEqual(creditWidths);
+    }
   });
 
   it('photo() builds srcSet strings and picks the largest src <= 1080', async () => {

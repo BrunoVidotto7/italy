@@ -31,8 +31,6 @@ def norm_lic(v):
     if 'cc by' in low: return 'CC BY ' + (m.group(1) if m and m.group(1)[0].isdigit() else '4.0')
     return v or 'Public Domain'
 
-LIMITS = {640: 160_000, 1080: 320_000, 1600: 550_000}
-
 def write_widths(im, name):
     written = []
     for w in WIDTHS:
@@ -40,12 +38,7 @@ def write_widths(im, name):
             continue
         r = im.resize((w, max(1, round(im.height * w / im.width))), Image.LANCZOS)
         f = f'{OUT}/{name}-{w}.webp'
-        q = 85
-        while True:
-            r.save(f, 'WEBP', quality=q, method=6)
-            if os.path.getsize(f) < LIMITS[w] or q <= 45:
-                break
-            q -= 5
+        r.save(f, 'WEBP', quality=85, method=6)
         assert Image.open(f).width == w, f'{f} width mismatch'
         written.append(w)
     return written
@@ -69,9 +62,10 @@ for slot, n in PICKS.items():
     w = write_widths(im, slot)
     credits.append((slot, w, author, row['sourcePage'], norm_lic(row['license'])))
 
-# delete old single-width webps
+# delete every webp not written in this run
+kept = {f'{name}-{w}.webp' for name, ws, *_ in credits for w in ws}
 for f in os.listdir(OUT):
-    if f.endswith('.webp') and not re.search(r'-(640|1080|1600)\.webp$', f):
+    if f.endswith('.webp') and f not in kept:
         os.remove(f'{OUT}/{f}')
 
 lines = ['| File | Author | Source | Licence |', '| --- | --- | --- | --- |']

@@ -519,11 +519,14 @@ describe('App integration', () => {
       (el as Element).classList?.contains('js-photo-drop'),
     );
     expect(dropCalls.length).toBeGreaterThan(0);
-    for (const [, vars] of dropCalls) {
+    for (const [el, vars] of dropCalls) {
       const v = vars as Record<string, unknown>;
       expect(v.clearProps).toBe('transform,opacity');
       expect(String(v.ease)).toMatch(/bounce|back/);
       expect((v.scrollTrigger as Record<string, unknown>).once).toBe(true);
+      expect((v.scrollTrigger as Record<string, unknown>).trigger).toBe(
+        (el as Element).parentElement,
+      );
     }
   });
 
@@ -533,6 +536,9 @@ describe('App integration', () => {
       (el as Element).classList?.contains('js-photo-drop'),
     );
     expect(dropCalls).toHaveLength(0);
+    for (const el of document.querySelectorAll('.js-photo-drop')) {
+      expect(el.classList.contains('is-dropped')).toBe(true);
+    }
   });
 
   it('has no chic codex vocabulary in text or aria-labels', async () => {
