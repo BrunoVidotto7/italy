@@ -1,7 +1,8 @@
-import { type JSX, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
 import { Polaroid } from '../album/Polaroid';
 import { StickyNote } from '../album/StickyNote';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PRAYERS } from '../../content/prayers';
 import { VATICANO_GROUPS, VATICANO_PLACES } from '../../content/vaticano';
 import { DOME_STAGES, DOME_TOTAL_STEPS, nextStageIndex } from '../../lib/domeClimb';
@@ -105,6 +106,11 @@ const TILTS = [-1.5, 1.2, -2, 1.6, -1, 2] as const;
 export function TavolaIIIVaticano(): JSX.Element {
   const [openPlaceId, setOpenPlaceId] = useState<string | null>(null);
   const openPlace = VATICANO_PLACES.find((p) => p.id === openPlaceId);
+  const noteRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    ScrollTrigger.refresh();
+    noteRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [openPlaceId]);
 
   return (
     <section
@@ -163,19 +169,23 @@ export function TavolaIIIVaticano(): JSX.Element {
                     caption={place.name}
                     tilt={TILTS[i % TILTS.length]}
                     dropGroup={`vaticano-${group.id}`}
+                    selected={openPlaceId === place.id}
+                    as="div"
                   />
                 </button>
               ))}
             </div>
             {openPlace?.group === group.id && (
-              <StickyNote
-                data-testid="vaticano-place-note"
-                tilt={-1}
-                className="max-w-lg self-start"
-              >
-                <strong className="font-hand">{openPlace.name}</strong>
-                <span className="block font-hand text-base">{openPlace.fact}</span>
-              </StickyNote>
+              <div ref={noteRef} aria-live="polite" className="contents">
+                <StickyNote
+                  data-testid="vaticano-place-note"
+                  tilt={-1}
+                  className="max-w-lg self-start"
+                >
+                  <strong className="font-hand">{openPlace.name}</strong>
+                  <span className="block font-hand text-base">{openPlace.fact}</span>
+                </StickyNote>
+              </div>
             )}
           </div>
         ))}

@@ -239,6 +239,10 @@
 .btn-blob:hover {
   background: var(--color-tomato-dark);
 }
+.btn-blob--sm {
+  padding: 0.3rem 0.9rem;
+  font-size: 1.05rem;
+}
 
 .btn-sketch {
   display: inline-flex;

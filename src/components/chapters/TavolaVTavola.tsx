@@ -52,7 +52,10 @@ function DishCard({
       dropGroup={`tavola-${dish.course}`}
       className="flex flex-col"
     >
-      <span className="sticker sticker--tomato absolute -top-3 -right-3 max-w-[10rem] rotate-6 font-hand text-xs leading-tight">
+      <span className="sticker sticker--tomato absolute -top-3 -right-3 rotate-6 font-hand text-[15px] leading-tight whitespace-nowrap">
+        curiosidade!
+      </span>
+      <span className="font-hand mt-1 text-[15px] leading-tight normal-case text-[var(--color-ink-album)]">
         {dish.fact}
       </span>
       {selectable && (
@@ -61,7 +64,7 @@ function DishCard({
           aria-pressed={selected}
           aria-label={`Quero ${dish.italianName}`}
           onClick={onToggle}
-          className="btn-blob mt-2 self-start"
+          className="btn-blob btn-blob--sm mt-2 self-start"
         >
           Quero este
         </button>

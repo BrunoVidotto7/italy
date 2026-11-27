@@ -104,23 +104,24 @@ function setupPhotoDrops(mainEl: HTMLElement): void {
     while (trigger && !groupEls.every((el) => trigger.contains(el))) {
       trigger = trigger.parentElement ?? trigger;
     }
-    const delays = dropDelays(groupEls.length, isMobileViewport());
-    groupEls.forEach((el, i) => {
-      gsap.from(el, {
-        y: -420,
-        rotation: '+=random(-20,20)',
-        opacity: 0,
-        duration: 0.9,
-        delay: delays[i],
-        ease: 'bounce.out',
-        clearProps: 'transform,opacity',
-        onComplete: () => el.classList.add('is-dropped'),
-        scrollTrigger: {
-          trigger,
-          start: 'top 80%',
-          once: true,
-        },
-      });
+    ScrollTrigger.batch(trigger === first.parentElement ? groupEls : groupEls, {
+      start: 'top 85%',
+      once: true,
+      onEnter: (batch) => {
+        const delays = dropDelays(batch.length, isMobileViewport());
+        batch.forEach((el, i) => {
+          gsap.from(el, {
+            y: -420,
+            rotation: '+=random(-20,20)',
+            opacity: 0,
+            duration: 0.9,
+            delay: delays[i],
+            ease: 'bounce.out',
+            clearProps: 'transform,opacity',
+            onComplete: () => el.classList.add('is-dropped'),
+          });
+        });
+      },
     });
   }
 }

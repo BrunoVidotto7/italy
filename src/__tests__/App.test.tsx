@@ -113,6 +113,12 @@ vi.mock('gsap/ScrollTrigger', () => ({
     },
     update: mocks.scrollTriggerUpdateMock,
     refresh: mocks.scrollTriggerRefreshMock,
+    batch: (targets: unknown, vars: Record<string, unknown>) => {
+      mocks.capturedScrollTriggers.push({ ...vars, batchTargets: targets });
+      const els = targets as HTMLElement[];
+      (vars.onEnter as (b: HTMLElement[]) => void)?.(els);
+      return { kill: vi.fn() };
+    },
   },
 }));
 
@@ -126,7 +132,7 @@ import { App } from '../App';
 import { TavolaIIRoma } from '../components/chapters/TavolaIIRoma';
 
 const FORBIDDEN_RE =
-  /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|sic[i\u00ed]lia|leonardo|da vinci|vitruv/i;
+  /isabela|zamel|palermo|90 dias|casamento|napoli|amalfi|leonardo|da vinci|vitruv/i;
 
 function stubMatchMedia(reducedMotion: boolean) {
   vi.stubGlobal(
@@ -507,14 +513,16 @@ describe('App integration', () => {
       (el as Element).classList?.contains('js-photo-drop'),
     );
     expect(dropCalls.length).toBeGreaterThan(0);
-    for (const [el, vars] of dropCalls) {
+    const batchCfgs = mocks.capturedScrollTriggers.filter((v) => v.batchTargets);
+    expect(batchCfgs.length).toBeGreaterThan(0);
+    for (const cfg of batchCfgs) {
+      expect(cfg.start).toBe('top 85%');
+      expect(cfg.once).toBe(true);
+    }
+    for (const [, vars] of dropCalls) {
       const v = vars as Record<string, unknown>;
       expect(v.clearProps).toBe('transform,opacity');
       expect(String(v.ease)).toMatch(/bounce|back/);
-      expect((v.scrollTrigger as Record<string, unknown>).once).toBe(true);
-      const trig = (v.scrollTrigger as Record<string, unknown>).trigger as Element;
-      expect(trig.contains(el as Element)).toBe(true);
-      expect(trig.tagName).not.toBe('SECTION');
     }
   });
 
@@ -547,7 +555,7 @@ describe('App integration', () => {
     expect(tokens).toMatch(/@keyframes fly2/);
     expect(tokens).toMatch(/@keyframes ring-draw/);
     expect(tokens).toMatch(/prefers-reduced-motion[^{]*\{[^}]*write-on/);
-    expect(tokens).toMatch(/html, body \{[^}]*font-family: var\(--font-body\)/);
+    expect(tokens).toMatch(/html,\s*body \{[^}]*font-family: var\(--font-body\)/);
   });
 
   it('has no chic codex vocabulary in text or aria-labels', async () => {

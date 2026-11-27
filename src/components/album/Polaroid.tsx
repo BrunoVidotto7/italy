@@ -13,6 +13,7 @@ interface PolaroidProps {
   readonly className?: string;
   readonly dropGroup?: string;
   readonly children?: ReactNode;
+  readonly as?: 'figure' | 'div';
 }
 
 export function Polaroid({
@@ -27,9 +28,12 @@ export function Polaroid({
   className = '',
   dropGroup,
   children,
+  as,
 }: PolaroidProps): JSX.Element {
+  const Tag = as === 'div' ? 'div' : 'figure';
+  const Caption = as === 'div' ? 'span' : 'figcaption';
   return (
-    <figure
+    <Tag
       className={`polaroid polaroid--${size} js-photo-drop ${className}`}
       data-drop-group={dropGroup}
       data-selected={selected ? 'true' : undefined}
@@ -37,11 +41,11 @@ export function Polaroid({
     >
       <span aria-hidden="true" className={`tape tape--${tape}`} />
       <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt={alt} loading="lazy" />
-      <figcaption>
+      <Caption>
         <span className="font-hand polaroid__caption">{caption}</span>
         {detail ? <span className="polaroid__detail">{detail}</span> : null}
-      </figcaption>
+      </Caption>
       {children}
-    </figure>
+    </Tag>
   );
 }

@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../../lib/reducedMotion';
 gsap.registerPlugin(MotionPathPlugin);
 
 const ROUTE = 'M40 240 C 150 60, 300 60, 330 150 S 440 120, 470 80';
-const ROUTE_LENGTH = 620;
+const FALLBACK_LENGTH = 620;
 
 function PlaneGlyph(): JSX.Element {
   return (
@@ -21,6 +21,20 @@ function PlaneGlyph(): JSX.Element {
   );
 }
 
+function measureRoute(path: SVGPathElement | null): number {
+  if (path && typeof path.getTotalLength === 'function') {
+    try {
+      const len = path.getTotalLength();
+      if (Number.isFinite(len) && len > 0) {
+        return len;
+      }
+    } catch {
+      /* geometry unavailable */
+    }
+  }
+  return FALLBACK_LENGTH;
+}
+
 export function FlightMap({ play }: { play: boolean }): JSX.Element {
   const reduced = prefersReducedMotion();
   const [flight, setFlight] = useState<'idle' | 'flying' | 'done'>(reduced ? 'done' : 'idle');
@@ -33,10 +47,11 @@ export function FlightMap({ play }: { play: boolean }): JSX.Element {
       return;
     }
     setFlight('flying');
+    const routeLen = measureRoute(routeRef.current);
     const tl = gsap.timeline({ onComplete: () => setFlight('done') });
     tl.fromTo(
       routeRef.current,
-      { strokeDashoffset: ROUTE_LENGTH },
+      { strokeDashoffset: routeLen },
       { strokeDashoffset: 0, duration: 3.5, ease: 'none' },
       0,
     );
@@ -69,8 +84,8 @@ export function FlightMap({ play }: { play: boolean }): JSX.Element {
       aria-label="Ver o avião voar de novo"
       data-testid="flight-map"
       data-flight={flight}
-      onClick={() => timelineRef.current?.restart()}
-      className="block w-full cursor-pointer"
+      onClick={reduced ? undefined : () => timelineRef.current?.restart()}
+      className="relative block w-full cursor-pointer"
     >
       <svg viewBox="0 0 520 300" className="w-full" aria-hidden="true">
         <path
@@ -79,27 +94,22 @@ export function FlightMap({ play }: { play: boolean }): JSX.Element {
           fill="none"
           stroke="var(--color-sienna)"
           strokeWidth="2.5"
-          strokeDasharray={ROUTE_LENGTH}
-          strokeDashoffset={reduced ? 0 : ROUTE_LENGTH}
+          strokeDasharray="6 8"
+          strokeDashoffset={reduced ? 0 : undefined}
         />
-        <g className="font-hand" fontSize="20" fill="var(--color-ink)">
-          <circle cx="40" cy="240" r="5" fill="var(--color-sienna)" />
-          <text x="30" y="270">
-            São Paulo
-          </text>
-          <circle cx="330" cy="150" r="5" fill="var(--color-sienna)" />
-          <text x="312" y="176">
-            Roma
-          </text>
-          <circle cx="470" cy="80" r="5" fill="var(--color-sienna)" />
-          <text x="430" y="62">
-            Veneza
-          </text>
-        </g>
-        <g ref={planeRef}>
+        <circle cx="40" cy="240" r="5" fill="var(--color-sienna)" />
+        <circle cx="330" cy="150" r="5" fill="var(--color-sienna)" />
+        <circle cx="470" cy="80" r="5" fill="var(--color-sienna)" />
+        <g
+          ref={planeRef}
+          transform={flight === 'done' && reduced ? 'translate(470,80)' : undefined}
+        >
           <PlaneGlyph />
         </g>
       </svg>
+      <span className="font-hand absolute left-[2%] top-[86%] text-base sm:text-lg">São Paulo</span>
+      <span className="font-hand absolute left-[58%] top-[55%] text-base sm:text-lg">Roma</span>
+      <span className="font-hand absolute left-[78%] top-[14%] text-base sm:text-lg">Veneza</span>
     </button>
   );
 }
