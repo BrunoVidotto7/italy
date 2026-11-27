@@ -516,6 +516,29 @@ describe('App integration', () => {
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);
   });
 
+  it('drops photos once with clearProps and skips drops under reduced motion', async () => {
+    await renderReadyApp();
+
+    const dropCalls = mocks.gsapFromMock.mock.calls.filter(([el]) =>
+      (el as Element).classList?.contains('js-photo-drop'),
+    );
+    expect(dropCalls.length).toBeGreaterThan(0);
+    for (const [, vars] of dropCalls) {
+      const v = vars as Record<string, unknown>;
+      expect(v.clearProps).toBe('transform,opacity');
+      expect(String(v.ease)).toMatch(/bounce|back/);
+      expect((v.scrollTrigger as Record<string, unknown>).once).toBe(true);
+    }
+  });
+
+  it('does not drop photos under reduced motion', async () => {
+    await renderReadyApp({ reducedMotion: true });
+    const dropCalls = mocks.gsapFromMock.mock.calls.filter(([el]) =>
+      (el as Element).classList?.contains('js-photo-drop'),
+    );
+    expect(dropCalls).toHaveLength(0);
+  });
+
   it('skips GSAP motion tweens under prefers-reduced-motion while keeping tracking active and reverting on unmount', async () => {
     const { unmount } = await renderReadyApp({ reducedMotion: true });
 

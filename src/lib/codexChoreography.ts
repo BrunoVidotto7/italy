@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CHAPTERS, type ChapterId } from '../content/chapters';
 import { prefersReducedMotion } from './reducedMotion';
+import { dropDelays, isMobileViewport } from './photoDrop';
 
 interface ChoreographyCallbacks {
   onGlobalProgress: (progress: number) => void;
@@ -90,9 +91,10 @@ function setupHeadingReveals(mainEl: HTMLElement): void {
 
     gsap.from(heading, {
       opacity: 0,
-      y: 22,
-      duration: 0.75,
-      ease: 'power2.out',
+      scale: 0.85,
+      y: 10,
+      duration: 0.5,
+      ease: 'back.out(2)',
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: sectionEl,
@@ -103,24 +105,35 @@ function setupHeadingReveals(mainEl: HTMLElement): void {
   }
 }
 
-function setupPhotoParallax(mainEl: HTMLElement): void {
-  for (const photo of mainEl.querySelectorAll('.codex-photo')) {
-    const frame = photo.parentElement ?? photo;
-    gsap.fromTo(
-      photo,
-      { scale: 1.1, yPercent: -4 },
-      {
-        scale: 1.1,
-        yPercent: 4,
-        ease: 'none',
+function setupPhotoDrops(mainEl: HTMLElement): void {
+  const els = Array.from(mainEl.querySelectorAll<HTMLElement>('.js-photo-drop'));
+  const groups = new Map<string, HTMLElement[]>();
+  for (const el of els) {
+    const key = el.dataset.dropGroup ?? `__solo_${els.indexOf(el)}`;
+    groups.set(key, [...(groups.get(key) ?? []), el]);
+  }
+
+  for (const groupEls of groups.values()) {
+    const first = groupEls[0];
+    const trigger = first.closest('section') ?? first.parentElement ?? first;
+    const delays = dropDelays(groupEls.length, isMobileViewport());
+    groupEls.forEach((el, i) => {
+      gsap.from(el, {
+        y: -420,
+        rotation: '+=random(-20,20)',
+        opacity: 0,
+        duration: 0.9,
+        delay: delays[i],
+        ease: 'bounce.out',
+        clearProps: 'transform,opacity',
+        onComplete: () => el.classList.add('is-dropped'),
         scrollTrigger: {
-          trigger: frame,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
+          trigger,
+          start: 'top 75%',
+          once: true,
         },
-      },
-    );
+      });
+    });
   }
 }
 
@@ -194,7 +207,7 @@ export function registerCodexChoreography(
   if (!prefersReducedMotion()) {
     setupHeadingReveals(mainEl);
     setupCreationHandsApproach(mainEl);
-    setupPhotoParallax(mainEl);
+    setupPhotoDrops(mainEl);
     setupSvgDrawings(mainEl);
   }
 
