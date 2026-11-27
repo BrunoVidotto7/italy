@@ -2,7 +2,6 @@ import { act, cleanup, render } from '@testing-library/react';
 import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CelebrationCanvas } from '../CelebrationCanvas';
-import { SanPietroCanvas } from '../SanPietroCanvas';
 
 describe('canvas rendering contracts', () => {
   let commands: unknown[][];
@@ -63,16 +62,6 @@ describe('canvas rendering contracts', () => {
     act(() => pending.forEach((callback) => callback(timestamp)));
   }
 
-  it('draws every San Pietro segment in one pass under reduced motion', () => {
-    render(<SanPietroCanvas lit scrollProgress={0} />);
-    const strokes = commands.filter((c) => c[0] === 'stroke').length;
-    expect(strokes).toBeGreaterThan(40);
-    expect(frames.size).toBeLessThanOrEqual(1);
-    expect(drawingDigest()).toMatchInlineSnapshot(
-      `"62cc8fad8c8c15f039c48a13be8f5bdb7c4b7e6f5451fcf26a611bc41549c9db"`,
-    );
-  });
-
   it('preserves the deterministic static celebration', () => {
     render(<CelebrationCanvas />);
     expect(drawingDigest()).toMatchInlineSnapshot(
@@ -90,45 +79,20 @@ describe('canvas rendering contracts', () => {
     vi.spyOn(performance, 'now').mockReturnValue(0);
     const { unmount } = render(
       <>
-        <SanPietroCanvas lit={false} scrollProgress={0.4} />
         <CelebrationCanvas />
       </>,
     );
-    expect(frames.size).toBe(2);
+    expect(frames.size).toBe(1);
     flushFrame(1000);
     flushFrame(1016);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"f728f64327675bf5121093d72ec54cf49ee1c73a79267578c4eaf703e346b41a"`,
+      `"05fbc165b2d6cdb3363bd2f64bc77baac42c8800515b5361eae890d58ef6b540"`,
     );
 
     unmount();
 
     expect(frames.size).toBe(0);
     expect(removeListener).not.toHaveBeenCalledWith('pointermove', expect.any(Function));
-  });
-
-  it('waits for the preloader reveal before starting the San Pietro draw loop', () => {
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({ matches: false })),
-    );
-    const { rerender } = render(
-      <SanPietroCanvas revealed={false} lit={false} scrollProgress={0} />,
-    );
-    expect(frames.size).toBe(0);
-    rerender(<SanPietroCanvas revealed lit={false} scrollProgress={0} />);
-    expect(frames.size).toBe(1);
-  });
-
-  it('cancels the pending animation frame on unmount', () => {
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({ matches: false })),
-    );
-    const { unmount } = render(<SanPietroCanvas lit={false} scrollProgress={0} />);
-    expect(frames.size).toBe(1);
-    unmount();
-    expect(frames.size).toBe(0);
   });
 
   it('does not draw when the canvas has no visible area', () => {

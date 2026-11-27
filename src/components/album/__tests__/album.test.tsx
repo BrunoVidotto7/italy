@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { photo, PHOTO_SIZES } from '../../../content/chapters';
 import { Polaroid } from '../Polaroid';
 import { StickyNote } from '../StickyNote';
@@ -70,5 +70,28 @@ describe('StudyGallery', () => {
     expect(figures[1]).toHaveAttribute('data-selected', 'true');
     expect(figures[0]).not.toHaveAttribute('data-selected', 'true');
     expect(figures[2]).not.toHaveAttribute('data-selected', 'true');
+  });
+});
+
+describe('HandwrittenReveal', () => {
+  it('always exposes its full text and plays on demand', async () => {
+    const { HandwrittenReveal } = await import('../HandwrittenReveal');
+    const { rerender } = render(
+      <HandwrittenReveal as="h1" text="Nossa viagem pra Itália!" play={false} />,
+    );
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Nossa viagem pra Itália!' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Nossa viagem pra Itália!')).toHaveAttribute('data-playing', 'false');
+    rerender(<HandwrittenReveal as="h1" text="Nossa viagem pra Itália!" play />);
+    expect(screen.getByText('Nossa viagem pra Itália!')).toHaveAttribute('data-playing', 'true');
+  });
+
+  it('renders done immediately under reduced motion', async () => {
+    const { HandwrittenReveal } = await import('../HandwrittenReveal');
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
+    render(<HandwrittenReveal as="p" text="Oi" play />);
+    expect(screen.getByText('Oi')).toHaveAttribute('data-playing', 'done');
+    vi.unstubAllGlobals();
   });
 });

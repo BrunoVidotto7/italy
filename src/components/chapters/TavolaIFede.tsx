@@ -1,86 +1,73 @@
-import { type JSX, useState } from 'react';
-import { CHAPTERS } from '../../content/chapters';
-import { SanPietroCanvas } from '../SanPietroCanvas';
-import { PrayerMargins, PrayerMarginsMobile } from '../fede/PrayerMargins';
-
-export interface TavolaIFedeProps {
-  revealed: boolean;
-  scrollProgress: number;
-  onStartReading: () => void;
-}
+import type { JSX } from 'react';
+import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
+import { HandwrittenReveal } from '../album/HandwrittenReveal';
+import { Polaroid } from '../album/Polaroid';
+import { StickyNote } from '../album/StickyNote';
+import { FlightMap } from '../fede/FlightMap';
 
 const CHAPTER_I = CHAPTERS[0];
 
-/**
- * Opening hero (Tavola I): a hand-inked St Peter's study in warm sepia,
- * prayer annotations in the margins and a dome the family can light.
- */
-export function TavolaIFede({
-  revealed,
-  scrollProgress,
-  onStartReading,
-}: TavolaIFedeProps): JSX.Element {
-  const [lit, setLit] = useState(false);
+export interface TavolaIFedeProps {
+  readonly revealed: boolean;
+  readonly onStartReading: () => void;
+}
 
+/**
+ * Album opening: the family's flight São Paulo → Roma → Veneza, a polaroid of
+ * the first stop, and the big handwritten title writing itself on.
+ */
+export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX.Element {
   return (
     <section
       id={CHAPTER_I.slug}
       aria-labelledby="tavola-i-heading"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--color-parchment)] px-5 pt-20 pb-8 text-[var(--color-ink)] sm:px-8 sm:pt-24 sm:pb-10 lg:px-12"
+      className="album-paper relative flex min-h-screen w-full flex-col px-5 py-16 text-[var(--color-ink)] sm:px-8 lg:px-12"
     >
-      <div aria-hidden="true" className="paper-grain absolute inset-0 z-0" />
-
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <SanPietroCanvas lit={lit} scrollProgress={scrollProgress} revealed={revealed} />
-      </div>
-
-      <PrayerMargins />
-
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_I.navLabel}</span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_I.navLabel}</span>
+      <div className="relative mx-auto flex w-full max-w-[1100px] flex-1 flex-col items-center gap-8">
+        <header className="flex w-full items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
+          <span className="font-hand text-xl text-[var(--color-ink-muted)]">Fevereiro de 2027</span>
+          <span className="font-hand text-xl text-[var(--color-ink-muted)]">
+            {CHAPTER_I.navLabel}
+          </span>
         </header>
 
-        <div className="my-auto flex flex-col items-center py-6 text-center">
-          <div className="flex max-w-4xl flex-col items-center rounded-xs bg-[radial-gradient(circle_at_center,rgba(250,246,238,0.8)_0%,rgba(250,246,238,0.32)_60%,transparent_100%)] px-4 py-6">
-            <h1
+        <div className="my-auto flex w-full flex-col items-center gap-10 py-6 lg:flex-row lg:items-center lg:gap-14">
+          <div className="flex flex-1 flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+            <HandwrittenReveal
+              as="h1"
               id="tavola-i-heading"
-              className="font-display text-[clamp(2.5rem,7.2vw,6rem)] leading-[0.98] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
-            >
-              {CHAPTER_I.title}
-            </h1>
-
-            <p className="font-serif-italic mt-4 max-w-xl text-[clamp(1.2rem,2.4vw,1.85rem)] leading-[1.25] text-[var(--color-ink)]/90">
-              {CHAPTER_I.subtitle}
+              text={CHAPTER_I.title}
+              play={revealed}
+              className="font-brush text-[clamp(3rem,9vw,6rem)] leading-[0.95] text-[var(--color-sienna)]"
+            />
+            <p className="max-w-md font-hand text-[clamp(1.4rem,2.6vw,1.9rem)] leading-[1.25] text-[var(--color-ink)]/90">
+              {CHAPTER_I.prose[0]}
             </p>
+            <FlightMap play={revealed} />
+            <button type="button" onClick={onStartReading} className="btn-blob">
+              <span>Começar o passeio ↓</span>
+            </button>
+          </div>
 
-            <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <button type="button" onClick={onStartReading} className="btn-framed">
-                <span>Começar a viagem</span>
-                <span aria-hidden="true">↓</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={lit}
-                onClick={() => setLit((active) => !active)}
-                className="btn-chip bg-[var(--color-parchment)]/80"
-              >
-                Acender a cúpula
-              </button>
-            </div>
+          <div className="relative flex flex-col items-center gap-4 lg:rotate-2">
+            <Polaroid
+              image={CHAPTER_IMAGES.vaticanoFachada}
+              alt="Praça São Pedro"
+              size="lg"
+              tilt={2}
+              caption="Praça São Pedro"
+              detail="primeira parada da família"
+              dropGroup="fede-hero"
+            />
+            <StickyNote tilt={-3}>Não tenham medo! — São João Paulo II</StickyNote>
           </div>
         </div>
 
-        <footer className="flex flex-col gap-3 border-t border-[var(--color-rule)] pt-4 sm:flex-row sm:items-end sm:justify-between">
-          <PrayerMarginsMobile />
-          <p className="max-w-lg font-sans text-sm leading-[1.55] text-[var(--color-ink-muted)]">
-            {CHAPTER_I.prose[0]}
+        <footer className="flex w-full flex-col gap-3 border-t border-[var(--color-rule)] pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-lg font-hand text-lg leading-[1.4] text-[var(--color-ink-muted)]">
+            {CHAPTER_I.prose[1]}
           </p>
-          <span className="codex-eyebrow shrink-0 text-[var(--color-sienna)]">
-            ÁLBUM DE FAMÍLIA
-          </span>
+          <span className="font-hand text-lg text-[var(--color-sienna)]">ÁLBUM DE FAMÍLIA</span>
         </footer>
       </div>
     </section>

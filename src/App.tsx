@@ -36,7 +36,6 @@ export function App(): JSX.Element {
   const [activeChapter, setActiveChapter] = useState<ChapterId>(1);
   const [epilogueUnlocked, setEpilogueUnlocked] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [heroProgress, setHeroProgress] = useState(0);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -74,7 +73,6 @@ export function App(): JSX.Element {
     const ctx = gsap.context(() => {
       registerCodexChoreography(mainEl, {
         onGlobalProgress: (value) => setScrollProgress(clampUnit(value)),
-        onHeroProgress: (value) => setHeroProgress(clampUnit(value)),
         onChapterActive: (chapterId) => {
           setActiveChapter((prev) => (prev === chapterId ? prev : chapterId));
           setEpilogueUnlocked((prev) => shouldUnlockEpilogue(chapterId, prev));
@@ -104,11 +102,7 @@ export function App(): JSX.Element {
         />
 
         <main ref={mainRef}>
-          <TavolaIFede
-            revealed={isReady}
-            scrollProgress={heroProgress}
-            onStartReading={() => scrollToSection('roma')}
-          />
+          <TavolaIFede revealed={isReady} onStartReading={() => scrollToSection('roma')} />
           {STUDY_PLATES}
           <TavolaVIEpilogo onReplay={scrollToTop} />
         </main>

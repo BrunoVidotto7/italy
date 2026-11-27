@@ -85,6 +85,12 @@ vi.mock('gsap', () => ({
       callback();
       return { revert: mocks.contextRevertMock };
     },
+    timeline: () => ({
+      to: mocks.gsapToMock,
+      fromTo: mocks.gsapFromToMock,
+      restart: vi.fn(),
+      kill: vi.fn(),
+    }),
     from: mocks.gsapFromMock,
     fromTo: mocks.gsapFromToMock,
     to: mocks.gsapToMock,
@@ -276,7 +282,6 @@ describe('App integration', () => {
     ]);
 
     for (const label of [
-      'Acender a cúpula',
       'II. Jônico',
       'III. Coríntio',
       'II. Fontana di Trevi',
@@ -416,7 +421,7 @@ describe('App integration', () => {
     expect(mocks.gsapToMock).toHaveBeenCalled();
 
     // Smooth scroll controls wire CTA and unlocked chapter dots
-    fireEvent.click(screen.getByRole('button', { name: /Começar a viagem/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Começar o passeio/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
 
     fireEvent.click(screen.getByRole('button', { name: 'Vaticano' }));
@@ -437,14 +442,10 @@ describe('App integration', () => {
   it('tracks active chapters via ScrollTrigger, unlocks dot VI at the Epílogo, and switches chrome to dark', async () => {
     const { container } = await renderReadyApp();
 
-    const heroEl = container.querySelector('#fede');
     const romaEl = container.querySelector('#roma');
     const epilogoEl = container.querySelector('#epilogo');
     const mainEl = screen.getByRole('main');
 
-    const heroTrigger = mocks.capturedScrollTriggers.find(
-      (vars) => vars.trigger === heroEl && typeof vars.onUpdate === 'function',
-    );
     const romaTrigger = mocks.capturedScrollTriggers.find(
       (vars) => vars.trigger === romaEl && typeof vars.onEnterBack === 'function',
     );
@@ -455,13 +456,11 @@ describe('App integration', () => {
       (vars) => vars.trigger === mainEl && typeof vars.onUpdate === 'function',
     );
 
-    expect(heroTrigger).toBeDefined();
     expect(romaTrigger).toBeDefined();
     expect(epilogoTrigger).toBeDefined();
     expect(globalProgressTrigger).toBeDefined();
 
     act(() => {
-      (heroTrigger?.onUpdate as (self: { progress: number }) => void)({ progress: 0.45 });
       (globalProgressTrigger?.onUpdate as (self: { progress: number }) => void)({ progress: 0.72 });
       (epilogoTrigger?.onEnter as () => void)();
     });

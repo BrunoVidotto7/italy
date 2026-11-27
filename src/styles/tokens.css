@@ -464,3 +464,20 @@
     transform: scale(1.04);
   }
 }
+
+/* Handwritten "ink being written" reveal — text is always in the DOM. */
+.write-on {
+  clip-path: none;
+}
+.write-on[data-playing='false'] {
+  clip-path: inset(0 100% 0 0);
+}
+.write-on[data-playing='true'] {
+  clip-path: inset(0 100% 0 0);
+  animation: write-on-draw var(--write-duration, 1.8s) var(--write-delay, 0ms) steps(36) forwards;
+}
+@keyframes write-on-draw {
+  to {
+    clip-path: inset(-20px -20px -20px 0);
+  }
+}

@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState, type JSX } from 'react';
+import gsap from 'gsap';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+import { prefersReducedMotion } from '../../lib/reducedMotion';
+
+gsap.registerPlugin(MotionPathPlugin);
+
+const ROUTE = 'M40 240 C 150 60, 300 60, 330 150 S 440 120, 470 80';
+const ROUTE_LENGTH = 620;
+
+function PlaneGlyph(): JSX.Element {
+  return (
+    <path
+      d="M5 30 L100 22 L105 30 L100 38Z M45 28 L70 2 L80 2 L65 28Z M45 32 L70 58 L80 58 L65 32Z M10 30 L4 14 L14 14 L24 28Z"
+      fill="#fff"
+      stroke="#3b2f22"
+      strokeWidth="4"
+      strokeLinejoin="round"
+      transform="scale(0.55) translate(-52,-30)"
+    />
+  );
+}
+
+export function FlightMap({ play }: { play: boolean }): JSX.Element {
+  const reduced = prefersReducedMotion();
+  const [flight, setFlight] = useState<'idle' | 'flying' | 'done'>(reduced ? 'done' : 'idle');
+  const routeRef = useRef<SVGPathElement | null>(null);
+  const planeRef = useRef<SVGGElement | null>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+
+  useEffect(() => {
+    if (reduced || !play || timelineRef.current) {
+      return;
+    }
+    setFlight('flying');
+    const tl = gsap.timeline({ onComplete: () => setFlight('done') });
+    tl.fromTo(
+      routeRef.current,
+      { strokeDashoffset: ROUTE_LENGTH },
+      { strokeDashoffset: 0, duration: 3.5, ease: 'none' },
+      0,
+    );
+    tl.to(
+      planeRef.current,
+      {
+        duration: 3.5,
+        ease: 'none',
+        motionPath: { path: ROUTE, align: routeRef.current ?? undefined, autoRotate: true },
+      },
+      0,
+    );
+    timelineRef.current = tl;
+    return () => {
+      tl.kill();
+      timelineRef.current = null;
+    };
+  }, [play, reduced]);
+
+  useEffect(
+    () => () => {
+      timelineRef.current?.kill();
+    },
+    [],
+  );
+
+  return (
+    <button
+      type="button"
+      aria-label="Ver o avião voar de novo"
+      data-testid="flight-map"
+      data-flight={flight}
+      onClick={() => timelineRef.current?.restart()}
+      className="block w-full cursor-pointer"
+    >
+      <svg viewBox="0 0 520 300" className="w-full" aria-hidden="true">
+        <path
+          ref={routeRef}
+          d={ROUTE}
+          fill="none"
+          stroke="var(--color-sienna)"
+          strokeWidth="2.5"
+          strokeDasharray={ROUTE_LENGTH}
+          strokeDashoffset={reduced ? 0 : ROUTE_LENGTH}
+        />
+        <g className="font-hand" fontSize="20" fill="var(--color-ink)">
+          <circle cx="40" cy="240" r="5" fill="var(--color-sienna)" />
+          <text x="30" y="270">
+            São Paulo
+          </text>
+          <circle cx="330" cy="150" r="5" fill="var(--color-sienna)" />
+          <text x="312" y="176">
+            Roma
+          </text>
+          <circle cx="470" cy="80" r="5" fill="var(--color-sienna)" />
+          <text x="430" y="62">
+            Veneza
+          </text>
+        </g>
+        <g ref={planeRef}>
+          <PlaneGlyph />
+        </g>
+      </svg>
+    </button>
+  );
+}

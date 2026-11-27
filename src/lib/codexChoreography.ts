@@ -6,7 +6,6 @@ import { dropDelays, isMobileViewport } from './photoDrop';
 
 interface ChoreographyCallbacks {
   onGlobalProgress: (progress: number) => void;
-  onHeroProgress: (progress: number) => void;
   onChapterActive: (chapterId: ChapterId) => void;
 }
 
@@ -46,20 +45,6 @@ function setupProgressTriggers(mainEl: HTMLElement, callbacks: ChoreographyCallb
     end: 'bottom bottom',
     onUpdate: (self) => {
       callbacks.onGlobalProgress(self.progress);
-    },
-  });
-
-  const heroEl = mainEl.querySelector(`#${CHAPTERS[0].slug}`);
-  if (!heroEl) {
-    return;
-  }
-
-  ScrollTrigger.create({
-    trigger: heroEl,
-    start: 'top top',
-    end: 'bottom top',
-    onUpdate: (self) => {
-      callbacks.onHeroProgress(self.progress);
     },
   });
 }
