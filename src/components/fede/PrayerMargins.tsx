@@ -2,10 +2,10 @@ import { type JSX, useState } from 'react';
 import { PRAYERS } from '../../content/prayers';
 
 const POSITIONS = [
-  'top-[10%] left-[3%] -rotate-6',
-  'top-[24%] right-[3%] rotate-3',
+  'top-[15%] left-[3%] -rotate-6',
+  'top-[20%] right-[3%] rotate-3',
   'bottom-[30%] left-[5%] rotate-2',
-  'bottom-[10%] right-[8%] -rotate-3',
+  'bottom-[17%] right-[8%] -rotate-3',
 ] as const;
 
 /** Handwritten prayer annotations in the hero margins; translation revealed on hover/focus/tap. */
@@ -15,7 +15,7 @@ export function PrayerMargins(): JSX.Element {
   return (
     <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
       {PRAYERS.map((prayer, i) => (
-        <div key={prayer.id} className={`absolute ${POSITIONS[i]} max-w-40`}>
+        <div key={prayer.id} className={`absolute z-10 ${POSITIONS[i]} max-w-40`}>
           <button
             type="button"
             aria-expanded={open === prayer.id}
