@@ -419,7 +419,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
             <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
               <div className="flex flex-wrap items-end justify-center gap-3 sm:gap-5">
                 <Polaroid
-                  image={CHAPTER_IMAGES.romaTrevi}
+                  image={CHAPTER_IMAGES.epilogoTrevi}
                   alt="Fontana di Trevi"
                   size="sm"
                   tilt={-5}
@@ -427,7 +427,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
                   dropGroup="epilogo"
                 />
                 <Polaroid
-                  image={CHAPTER_IMAGES.tavolaGelato}
+                  image={CHAPTER_IMAGES.epilogoGelato}
                   alt="Gelato"
                   size="sm"
                   tilt={4}
@@ -435,7 +435,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
                   dropGroup="epilogo"
                 />
                 <Polaroid
-                  image={CHAPTER_IMAGES.tavolaCarbonara}
+                  image={CHAPTER_IMAGES.epilogoCarbonara}
                   alt="Carbonara"
                   size="sm"
                   tilt={-3}
@@ -443,7 +443,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
                   dropGroup="epilogo"
                 />
                 <Polaroid
-                  image={CHAPTER_IMAGES.veneziaCanal}
+                  image={CHAPTER_IMAGES.epilogoCanal}
                   alt="Veneza"
                   size="sm"
                   tilt={5}

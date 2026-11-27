@@ -9,6 +9,7 @@ export interface ResponsiveImage {
 export const PHOTO_SIZES = {
   card: '(max-width: 640px) 46vw, 440px',
   dish: '(max-width: 640px) 40vw, 440px',
+  epilogo: '(max-width: 640px) 30vw, 170px',
   wide: '(max-width: 640px) 92vw, 640px',
   hero: '(max-width: 640px) 100vw, 1000px',
 } as const;
@@ -39,6 +40,10 @@ export type ChapterImageKey =
   | 'adamRight'
   | 'vaticanoFachada'
   | 'vaticanoFachadaHero'
+  | 'epilogoTrevi'
+  | 'epilogoGelato'
+  | 'epilogoCarbonara'
+  | 'epilogoCanal'
   | 'vaticanoNave'
   | 'vaticanoBaldacchino'
   | 'vaticanoCupolaDentro'
@@ -115,6 +120,10 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage> = {
   tavolaCannoli: photo('tavola-cannoli', PHOTO_SIZES.dish),
   tavolaPannaCotta: photo('tavola-panna-cotta', PHOTO_SIZES.dish),
   tavolaEspresso: photo('tavola-espresso', PHOTO_SIZES.dish),
+  epilogoTrevi: photo('roma-trevi', PHOTO_SIZES.epilogo),
+  epilogoGelato: photo('tavola-gelato', PHOTO_SIZES.epilogo),
+  epilogoCarbonara: photo('tavola-carbonara', PHOTO_SIZES.epilogo),
+  epilogoCanal: photo('venezia-canal', PHOTO_SIZES.epilogo),
 };
 
 export const ALL_PRELOAD_IMAGES: readonly ResponsiveImage[] = Object.values(CHAPTER_IMAGES);
