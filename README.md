@@ -3,7 +3,7 @@
 An interactive travel album for a family trip through Italy — Roma, Vaticano and
 Veneza, 12 days from 18 de fevereiro to 1º de março de 2027. Built with React,
 TypeScript, GSAP, Lenis, hand-drawn SVG and Canvas studies, and credited
-photography from Unsplash, Pexels and Wikimedia Commons (see
+photography from Pexels, Flickr (CC) and Wikimedia Commons (see
 `public/images/CREDITS.md`). The editorial interface is in Brazilian Portuguese,
 with Italian chapter titles and a handwritten signature font.
 
@@ -29,9 +29,9 @@ served from `public/images`; web fonts are loaded from Google Fonts.
 - `src/App.tsx` composes the notebook and owns reading progress and navigation.
 - `src/components/chapters` contains each plate's layout and local interactions.
 - `src/components/studies` shares identical gallery and ledger presentation.
-- `src/components/leonardo` owns the handwritten margins and their reveal lifecycle.
+- `src/components/` owns the handwritten margins and their reveal lifecycle.
 - `src/components/svg` contains architectural drawing components.
-- `src/content` holds chapter metadata, Leonardo passages, layouts, and invite copy.
+- `src/content` holds chapter metadata, , layouts, and invite copy.
 - `src/lib` contains geometry, asset loading, canvas sizing, and scroll choreography.
 - `src/hooks/useSmoothScroll.ts` owns Lenis and its GSAP ticker subscription.
 - `src/styles/tokens.css` defines the existing palette, typography, and shared styles.
@@ -39,8 +39,7 @@ served from `public/images`; web fonts are loaded from Google Fonts.
 State stays with the component that owns the interaction. Geometry is separate
 from React rendering; animation effects release their frames, observers, listeners,
 and GSAP contexts on unmount. Reduced motion retains the finished illustrations
-and uses native scrolling. The epilogue navigation unlocks permanently at Palermo;
-replay scrolls to the beginning without resetting the accepted invitation.
+and uses native scrolling. The epilogue navigation unlocks permanently at La Tavola; replay scrolls to the beginning without resetting the accepted invitation.
 Stable study elements avoid rebuilding the chapter and SVG trees on every reading
 progress update, while preserving their independent local state.
 
@@ -48,9 +47,9 @@ progress update, while preserving their independent local state.
 
 Vitest and Testing Library exercise navigation, study selectors, invitation
 interactions, preloader failures, motion preferences, and animation cleanup.
-Characterization fingerprints preserve the complete chapter DOM and deterministic
+Characterization the rendered chapter section-id set
 canvas drawing commands captured before refactoring. They complement readable
-behavior assertions rather than replace them. Do not update these fingerprints
+behavior assertions rather than replace them. Do not update these the rendered chapter section-id set
 without reviewing the intentional visual or behavior change.
 
 GitHub Actions runs `npm run check` on pushes and pull requests.
