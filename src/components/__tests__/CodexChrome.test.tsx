@@ -25,7 +25,7 @@ describe('CodexChrome', () => {
     expect(screen.queryByRole('button', { name: /pular|skip/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /pular|skip/i })).not.toBeInTheDocument();
 
-    const progressBar = screen.getByTestId('codex-scroll-progress');
+    const progressBar = screen.getByTestId('album-scroll-progress');
     expect(progressBar).toHaveStyle({ width: '25%' });
   });
 

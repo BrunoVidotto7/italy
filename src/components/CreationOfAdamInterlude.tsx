@@ -27,10 +27,10 @@ export function CreationOfAdamInterlude(): JSX.Element {
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">
+          <span className="album-eyebrow text-[var(--color-sienna)]">
             A PORTA DO VATICANO · MICHELANGELO
           </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">
             CAPPELLA SISTINA · CIDADE DO VATICANO
           </span>
         </header>
@@ -38,11 +38,11 @@ export function CreationOfAdamInterlude(): JSX.Element {
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
           <h2
             id="creazione-heading"
-            className="font-display text-[clamp(1.75rem,3.6vw,2.85rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
+            className="font-brush text-[clamp(1.75rem,3.6vw,2.85rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
             LA CREAZIONE DI ADAMO
           </h2>
-          <p className="font-serif-italic text-[clamp(1.1rem,1.9vw,1.4rem)] leading-[1.35] text-[var(--color-ink)]/90">
+          <p className="font-hand text-[clamp(1.1rem,1.9vw,1.4rem)] leading-[1.35] text-[var(--color-ink)]/90">
             quase se tocando: de Roma para dentro do menor país do mundo
           </p>
         </div>
@@ -138,7 +138,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
             type="button"
             aria-pressed={sparked}
             onClick={() => setSparked((current) => !current)}
-            className="btn-chip"
+            className="btn-sketch"
           >
             Aproximar as mãos
           </button>
@@ -148,7 +148,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
               <aside role="note" className="sticky-note">
                 <p
                   data-testid="creazione-note"
-                  className="font-serif-italic text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
+                  className="font-hand text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
                 >
                   O vazio entre os dois dedos é a própria arquitetura da cena — o instante suspenso
                   antes de uma ideia ganhar vida.

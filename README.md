@@ -1,11 +1,12 @@
 # Itália em Família
 
-An interactive travel album for a family trip through Italy — Roma, Vaticano and
-Veneza, 10 days in Italy from 19 to 28 de fevereiro de 2027 (flights leave São Paulo on 18/02 and land back on 01/03). Built with React,
-TypeScript, GSAP, Lenis, hand-drawn SVG and Canvas studies, and credited
-photography from Pexels, Flickr (CC) and Wikimedia Commons (see
-`public/images/CREDITS.md`). The editorial interface is in Brazilian Portuguese,
-with Italian chapter titles and a handwritten signature font.
+Um álbum de viagem da família: as fotos caem nas páginas como polaroides, com
+anotações à mão, bilhetes e desenhos de caneta por cima do papel — de São Paulo
+a Roma, Vaticano e Veneza em 10 dias (19 a 28 de fevereiro de 2027; os voos
+saem de São Paulo em 18/02 e voltam em 01/03). Feito com React, TypeScript,
+GSAP e Lenis. As fotos em `public/images` são fotografias reais licenciadas de
+Pexels, Flickr (CC) e Wikimedia Commons — autores, fontes e licenças em
+`public/images/CREDITS.md`.
 
 ## Run locally
 

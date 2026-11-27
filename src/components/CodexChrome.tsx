@@ -106,7 +106,7 @@ export function CodexChrome({
             className="h-[1px] w-16 sm:w-24 overflow-hidden bg-[var(--color-ink)]/15"
           >
             <div
-              data-testid="codex-scroll-progress"
+              data-testid="album-scroll-progress"
               className="h-full bg-[var(--color-sienna)] transition-[width,background-color] duration-150"
               style={{ width: `${progressPercent}%` }}
             />

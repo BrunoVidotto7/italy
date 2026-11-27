@@ -140,7 +140,7 @@ function TreviWish(): JSX.Element {
 
   return (
     <div className="mt-4 flex flex-col gap-3 border-t border-[var(--color-rule-soft)] pt-3">
-      <p className="font-serif-italic text-sm text-[var(--color-ink-muted)]">
+      <p className="font-hand text-sm text-[var(--color-ink-muted)]">
         Moeda com a mão direita, por cima do ombro esquerdo.
       </p>
       <div className="flex items-center gap-3">
@@ -172,10 +172,10 @@ function RomaLandmarksGallery(): JSX.Element {
   return (
     <div className="flex flex-col gap-6 border-t border-[var(--color-rule)] pt-10">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="codex-eyebrow text-[var(--color-sienna)]">
+        <span className="album-eyebrow text-[var(--color-sienna)]">
           Álbum de Roma · Igrejas, Fontes e Becos
         </span>
-        <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+        <span className="album-eyebrow text-[var(--color-ink-muted)]">
           6 Postais para o Álbum da Família
         </span>
       </div>
@@ -184,7 +184,7 @@ function RomaLandmarksGallery(): JSX.Element {
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">
             Percursos de Roma · Pedra, Água e Escala Humana
           </span>
           <div
@@ -198,7 +198,7 @@ function RomaLandmarksGallery(): JSX.Element {
                 type="button"
                 aria-pressed={activePlaceId === place.id}
                 onClick={() => setActivePlaceId(place.id)}
-                className="btn-chip"
+                className="btn-sketch"
               >
                 {place.buttonLabel}
               </button>
@@ -212,10 +212,10 @@ function RomaLandmarksGallery(): JSX.Element {
           className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
-            <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
+            <h3 className="font-hand text-xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
-            <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+            <span className="album-eyebrow text-[var(--color-ink-muted)]">
               {currentPlace.coordinates}
             </span>
           </div>
@@ -244,8 +244,8 @@ export function TavolaIIRoma(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_II.navLabel}</span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_II.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_II.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_II.navLabel}</span>
         </header>
 
         {/* Full-bleed monumental photography + editorial title strip */}
@@ -263,17 +263,17 @@ export function TavolaIIRoma(): JSX.Element {
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <p className="codex-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
+            <p className="album-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
             <h2
               id="tavola-ii-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
+              className="font-brush text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_II.title}
             </h2>
-            <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+            <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
               {CHAPTER_II.subtitle}
             </p>
-            <hr className="codex-rule" />
+            <hr className="border-b border-[var(--color-rule)]" />
             <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
               {CHAPTER_II.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

@@ -260,7 +260,7 @@ function ActInviteArena({
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
-      <p className="font-serif-italic text-[clamp(1.6rem,3.4vw,2.45rem)] leading-[1.2] text-[var(--color-ceremony-text)]">
+      <p className="font-hand text-[clamp(1.6rem,3.4vw,2.45rem)] leading-[1.2] text-[var(--color-ink)]">
         {PERSONAL_CONFIG.question}
       </p>
 
@@ -324,7 +324,7 @@ function ActInviteArena({
       <p
         data-testid="dodge-footnote"
         aria-live="polite"
-        className="min-h-[1.5rem] font-serif-italic text-base text-[var(--color-sienna)]"
+        className="min-h-[1.5rem] font-hand text-base text-[var(--color-sienna)]"
       >
         {footnote ?? 'Escolha com o coração.'}
       </p>
@@ -402,14 +402,12 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
       id={CHAPTER_VI.slug}
       aria-labelledby="tavola-viii-heading"
       data-state={accepted ? 'approved' : 'invite'}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)] px-5 py-24 text-[var(--color-ceremony-text)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between border-t border-[var(--color-rule)] bg-[var(--color-parchment)] px-5 py-24 text-[var(--color-ink)] transition-colors duration-700 sm:px-8 sm:py-28 lg:px-12"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_VI.navLabel}</span>
-          <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
-            {CHAPTER_VI.navLabel}
-          </span>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
+          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_VI.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-ink)]/70">{CHAPTER_VI.navLabel}</span>
         </header>
 
         {accepted ? (
@@ -474,11 +472,9 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
           </div>
         )}
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule-reverse)] pt-4">
-          <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
-            Nossa viagem pra Itália
-          </span>
-          <span className="codex-eyebrow text-[var(--color-sienna)]">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule)] pt-4">
+          <span className="album-eyebrow text-[var(--color-ink)]/60">Nossa viagem pra Itália</span>
+          <span className="album-eyebrow text-[var(--color-sienna)]">
             {PERSONAL_CONFIG.boardingPass.rows[4].value} · 10 dias
           </span>
         </footer>

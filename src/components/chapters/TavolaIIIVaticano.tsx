@@ -20,10 +20,10 @@ function DomeClimb(): JSX.Element {
       className="grid grid-cols-1 gap-6 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center"
     >
       <div className="flex flex-col gap-4 lg:col-span-6">
-        <span className="codex-eyebrow text-[var(--color-sienna)]">
+        <span className="album-eyebrow text-[var(--color-sienna)]">
           A SUBIDA DA CÚPULA · {DOME_TOTAL_STEPS} DEGRAUS
         </span>
-        <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.08] font-semibold text-[var(--color-ink-display)]">
+        <h3 className="font-brush text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.08] font-semibold text-[var(--color-ink-display)]">
           Quem chega ao topo primeiro?
         </h3>
         <p className="font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
@@ -46,10 +46,10 @@ function DomeClimb(): JSX.Element {
         </div>
 
         <div className="flex items-baseline gap-3">
-          <span className="font-display text-2xl text-[var(--color-ink-display)]">
+          <span className="font-brush text-2xl text-[var(--color-ink-display)]">
             {stage.steps} / {DOME_TOTAL_STEPS}
           </span>
-          <span aria-live="polite" className="font-serif-italic text-sm text-[var(--color-sienna)]">
+          <span aria-live="polite" className="font-hand text-sm text-[var(--color-sienna)]">
             {stage.label}
           </span>
         </div>
@@ -59,7 +59,7 @@ function DomeClimb(): JSX.Element {
             <button
               type="button"
               onClick={() => setStageIndex(nextStageIndex)}
-              className="btn-chip"
+              className="btn-sketch"
             >
               Subir mais um lance
             </button>
@@ -83,14 +83,14 @@ function DomeClimb(): JSX.Element {
               key="dome-reset"
               type="button"
               onClick={() => setStageIndex(0)}
-              className="btn-chip self-start"
+              className="btn-sketch self-start"
             >
               Descer e subir de novo
             </button>
           </div>
         ) : (
           <div className="flex aspect-[3/2] items-center justify-center border border-dashed border-[var(--color-rule)] bg-[var(--color-travertine)]/20 p-6 text-center">
-            <p className="font-serif-italic text-sm text-[var(--color-ink-muted)]">
+            <p className="font-hand text-sm text-[var(--color-ink-muted)]">
               A vista do topo aparece aqui quando a família chegar aos {DOME_TOTAL_STEPS} degraus.
             </p>
           </div>
@@ -114,24 +114,24 @@ export function TavolaIIIVaticano(): JSX.Element {
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_III.navLabel}</span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_III.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">
             {CHAPTER_III.navLabel}
           </span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">
-          <p className="codex-eyebrow text-[var(--color-ink-muted)]">ÁLBUM DE FAMÍLIA</p>
+          <p className="album-eyebrow text-[var(--color-ink-muted)]">ÁLBUM DE FAMÍLIA</p>
           <h2
             id="tavola-iii-heading"
-            className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
+            className="font-brush text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
             {CHAPTER_III.title}
           </h2>
-          <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+          <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
             {CHAPTER_III.subtitle}
           </p>
-          <hr className="codex-rule" />
+          <hr className="border-b border-[var(--color-rule)]" />
           <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
             {CHAPTER_III.prose.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

@@ -82,21 +82,21 @@ export function TavolaVTavola(): JSX.Element {
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-tomato)]">
+          <span className="album-eyebrow text-[var(--color-tomato)]">
             {CHAPTER_V.navLabel} TAVOLA
           </span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_V.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_V.navLabel}</span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">
           <span className="sticker sticker--tomato self-start">A melhor tavola do álbum</span>
           <h2
             id="tavola-v-heading"
-            className="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
+            className="font-brush text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
             {CHAPTER_V.title}
           </h2>
-          <p className="font-serif-italic text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
+          <p className="font-hand text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.25] text-[var(--color-ink)]/90">
             {CHAPTER_V.subtitle}
           </p>
           <div className="flex flex-col gap-3 font-sans text-sm leading-[1.65] text-[var(--color-ink-muted)]">
@@ -116,7 +116,7 @@ export function TavolaVTavola(): JSX.Element {
                     ? 'var(--color-tomato)'
                     : course === 'secondo'
                       ? 'var(--color-basil)'
-                      : 'var(--color-gold)',
+                      : 'var(--color-ochre)',
                 color:
                   course === 'dolce' || course === 'caffe'
                     ? 'var(--color-ink-display)'
@@ -145,7 +145,7 @@ export function TavolaVTavola(): JSX.Element {
           className="ruled-paper mx-auto flex w-full max-w-md flex-col gap-3 p-6"
           style={{ transform: 'rotate(-1deg)' }}
         >
-          <span className="codex-eyebrow text-[var(--color-sienna)]">O pedido da família</span>
+          <span className="album-eyebrow text-[var(--color-sienna)]">O pedido da família</span>
           <ul className="flex flex-col gap-1 font-hand text-xl text-[var(--color-ink-display)]">
             {(['primo', 'secondo', 'dolce'] as const).map((course) => {
               const id = selection[course];
@@ -162,7 +162,7 @@ export function TavolaVTavola(): JSX.Element {
           </ul>
           <p
             aria-live="polite"
-            className={`font-serif-italic text-sm ${isComandaComplete(selection) ? 'text-[var(--color-basil)]' : 'text-[var(--color-ink-muted)]'}`}
+            className={`font-hand text-sm ${isComandaComplete(selection) ? 'text-[var(--color-basil)]' : 'text-[var(--color-ink-muted)]'}`}
           >
             {comandaVerdict(selection)}
           </p>

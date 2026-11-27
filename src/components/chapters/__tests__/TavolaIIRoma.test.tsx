@@ -33,7 +33,7 @@ describe('Tavola II (Roma)', () => {
     expect(container.querySelector('svg[data-sphere]')).toBeNull();
   });
 
-  it('renders six gallery places selectable with postcard frames', () => {
+  it('renders six gallery places selectable with polaroid frames', () => {
     render(<TavolaIIRoma />);
 
     for (const label of [

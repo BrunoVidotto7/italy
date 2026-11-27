@@ -84,10 +84,10 @@ function VeneziaLandmarksGallery(): JSX.Element {
   return (
     <div className="flex flex-col gap-6 border-t border-[var(--color-rule)] pt-10">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="codex-eyebrow text-[var(--color-sienna)]">
+        <span className="album-eyebrow text-[var(--color-sienna)]">
           Caderno de Veneza · De San Marco às Calli Silenciosas
         </span>
-        <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+        <span className="album-eyebrow text-[var(--color-ink-muted)]">
           4 Estudos Visuais da Cidade
         </span>
       </div>
@@ -96,7 +96,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">
             Cartografia da Laguna · Gótico, Pontes e Ruelas
           </span>
           <div
@@ -110,7 +110,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
                 type="button"
                 aria-pressed={activePlaceId === place.id}
                 onClick={() => setActivePlaceId(place.id)}
-                className="btn-chip"
+                className="btn-sketch"
               >
                 {place.buttonLabel}
               </button>
@@ -124,10 +124,10 @@ function VeneziaLandmarksGallery(): JSX.Element {
           className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/30 p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2.5">
-            <h3 className="font-serif-italic text-xl text-[var(--color-sienna)]">
+            <h3 className="font-hand text-xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
-            <span className="codex-eyebrow text-[var(--color-ink-muted)]">
+            <span className="album-eyebrow text-[var(--color-ink-muted)]">
               {currentPlace.coordinates}
             </span>
           </div>
@@ -210,24 +210,24 @@ export function TavolaIVVenezia(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_IV.navLabel}</span>
-          <span className="codex-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_IV.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_IV.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_IV.navLabel}</span>
         </header>
 
         {/* Editorial Title + Split Waterline Horizon */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-5 lg:col-span-4">
-            <p className="codex-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
+            <p className="album-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
             <h2
               id="tavola-iv-heading"
-              className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
+              className="font-brush text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
             >
               {CHAPTER_IV.title}
             </h2>
-            <p className="font-serif-italic text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.25] text-[var(--color-ink)]/90">
+            <p className="font-hand text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.25] text-[var(--color-ink)]/90">
               {CHAPTER_IV.subtitle}
             </p>
-            <hr className="codex-rule" />
+            <hr className="border-b border-[var(--color-rule)]" />
             <div className="flex flex-col gap-3 font-hand text-lg leading-[1.5] text-[var(--color-ink-muted)]">
               {CHAPTER_IV.prose.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

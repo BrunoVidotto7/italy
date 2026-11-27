@@ -138,7 +138,7 @@ export function Preloader({ images, onReady, timeoutMs }: PreloaderProps): JSX.E
         isExiting ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0',
       ].join(' ')}
     >
-      <div aria-hidden="true" className="paper-grain absolute inset-0" />
+      <div aria-hidden="true" className="album-paper absolute inset-0" />
 
       <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
         <p className="font-hand text-4xl text-[var(--color-ink)]">Arrumando as malas…</p>

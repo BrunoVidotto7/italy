@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALL_PRELOAD_IMAGES } from '../content/chapters';
@@ -317,7 +318,7 @@ describe('App integration', () => {
       });
     }
 
-    expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '30%' });
+    expect(screen.getByTestId('album-scroll-progress')).toHaveStyle({ width: '30%' });
     expect(screen.getByRole('button', { name: 'Aproximar as mãos' })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -459,7 +460,7 @@ describe('App integration', () => {
     const header = container.querySelector('header') as HTMLElement;
     expect(header).toBeInTheDocument();
     expect(header).toHaveTextContent('Nossa viagem pra Itália');
-    expect(screen.getByTestId('codex-scroll-progress')).toHaveStyle({ width: '72%' });
+    expect(screen.getByTestId('album-scroll-progress')).toHaveStyle({ width: '72%' });
 
     const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeEnabled();
@@ -526,6 +527,15 @@ describe('App integration', () => {
     for (const el of document.querySelectorAll('.js-photo-drop')) {
       expect(el.classList.contains('is-dropped')).toBe(true);
     }
+  });
+
+  it('uses only album fonts and tokens', () => {
+    const indexHtml = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    expect(indexHtml).not.toMatch(/Bodoni|Cormorant|DM\+Sans|Bad\+Script/);
+    expect(indexHtml).toMatch(/Caveat\+Brush/);
+    expect(indexHtml).toMatch(/Nunito/);
+    const tokens = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8');
+    expect(tokens).not.toMatch(/Bodoni|Cormorant|--color-gold|--color-ceremony/);
   });
 
   it('has no chic codex vocabulary in text or aria-labels', async () => {
