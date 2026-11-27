@@ -115,9 +115,6 @@ export function TavolaIIIVaticano(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_III.navLabel}</span>
-          <span className="album-eyebrow text-[var(--color-ink-muted)]">
-            {CHAPTER_III.navLabel}
-          </span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">

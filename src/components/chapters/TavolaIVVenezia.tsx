@@ -17,7 +17,6 @@ interface VeneziaGalleryPlace {
   readonly captionDetail: string;
   readonly image: ResponsiveImage;
   readonly imageAlt: string;
-  readonly coordinates: string;
   readonly note: string;
 }
 
@@ -26,45 +25,41 @@ const CHAPTER_IV = CHAPTERS[3];
 const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
   {
     id: 'san-marco',
-    buttonLabel: 'I. San Marco',
-    captionTitle: 'Postal IV.A · San Marco & Palazzo Ducale',
-    captionDetail: 'Gótico Veneziano · Mármore & Ístria',
+    buttonLabel: 'San Marco',
+    captionTitle: 'San Marco & Palazzo Ducale',
+    captionDetail: 'Veneza da família',
     image: CHAPTER_IMAGES.veneziaSanMarco,
     imageAlt:
       'Fachada do Palazzo Ducale em San Marco com arcadas rendilhadas em pedra da Ístria e mármore rosado',
-    coordinates: '45°26′02″N · 12°20′25″E',
     note: 'San Marco & Palazzo Ducale: o palácio que parece flutuar sobre a praça — duas varandas rendilhadas segurando o mármore rosado. A família vai querer a foto na praça com os pombos.',
   },
   {
     id: 'mosaici',
-    buttonLabel: 'II. Mosaicos de Ouro',
-    captionTitle: 'Postal IV.B · Mosaicos de San Marco',
+    buttonLabel: 'Mosaicos de ouro',
+    captionTitle: 'Mosaicos de San Marco',
     captionDetail: '8.000 m² de Ouro',
     image: CHAPTER_IMAGES.veneziaMosaici,
     imageAlt: 'Interior dourado da Basílica de San Marco coberto de mosaicos bizantinos',
-    coordinates: '45°26′04″N · 12°20′23″E',
     note: 'Mosaicos de San Marco: oito mil metros quadrados de dourado — quando a luz entra, o teto inteiro acende como uma caixa de jóias. A igreja que mais parece um tesouro por dentro.',
   },
   {
     id: 'rialto',
-    buttonLabel: 'III. Ponte di Rialto',
-    captionTitle: 'Postal IV.C · Ponte di Rialto',
+    buttonLabel: 'Ponte di Rialto',
+    captionTitle: 'Ponte di Rialto',
     captionDetail: 'Arco Único · 28,8 m',
     image: CHAPTER_IMAGES.veneziaRialto,
     imageAlt:
       'Arco único em pedra branca da Ponte di Rialto iluminado ao crepúsculo sobre as águas da laguna veneziana',
-    coordinates: '45°26′17″N · 12°20′09″E',
     note: 'Ponte di Rialto: um único arco de quase 29 metros que todo mundo jurava que ia cair — desde 1591 só caíram os que apressam o passo para a foto.',
   },
   {
     id: 'calli',
-    buttonLabel: 'IV. Calli & Canais',
-    captionTitle: 'Postal IV.D · Calli & Canais',
+    buttonLabel: 'Calli e canais',
+    captionTitle: 'Calli & Canais',
     captionDetail: 'Dorsoduro · Reflexos Calmos',
     image: CHAPTER_IMAGES.veneziaCalli,
     imageAlt:
       'Canal silencioso em Dorsoduro em Veneza com pequena ponte de pedra branca e fachadas antigas ao entardecer',
-    coordinates: '45°25′49″N · 12°19′42″E',
     note: 'Calli & Canais: o labirinto gostoso de se perder — pontes sem corrimão, roupa estendida, gato na janela e sempre um beco novo esperando na esquina.',
   },
 ];
@@ -87,9 +82,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
         <span className="album-eyebrow text-[var(--color-sienna)]">
           Caderno de Veneza · De San Marco às Calli Silenciosas
         </span>
-        <span className="album-eyebrow text-[var(--color-ink-muted)]">
-          4 Estudos Visuais da Cidade
-        </span>
+        <span className="album-eyebrow text-[var(--color-ink-muted)]">o que a família vai ver</span>
       </div>
 
       <StudyGallery places={VENEZIA_GALLERY_PLACES} activePlaceId={activePlaceId} tilts={TILTS} />
@@ -97,7 +90,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
           <span className="album-eyebrow text-[var(--color-ink-muted)]">
-            Cartografia da Laguna · Gótico, Pontes e Ruelas
+            Veneza · Gótico, Pontes e Ruelas
           </span>
           <div
             role="group"
@@ -127,9 +120,7 @@ function VeneziaLandmarksGallery(): JSX.Element {
             <h3 className="font-hand text-xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
-            <span className="album-eyebrow text-[var(--color-ink-muted)]">
-              {currentPlace.coordinates}
-            </span>
+            <span className="album-eyebrow text-[var(--color-ink-muted)]">''</span>
           </div>
           <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
             {currentPlace.note}
@@ -211,13 +202,12 @@ export function TavolaIVVenezia(): JSX.Element {
         {/* Ruled folio header */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_IV.navLabel}</span>
-          <span className="album-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_IV.navLabel}</span>
         </header>
 
         {/* Editorial Title + Split Waterline Horizon */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-5 lg:col-span-4">
-            <p className="album-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
+            <p className="album-eyebrow text-[var(--color-ink-muted)]">Veneza, final da viagem</p>
             <h2
               id="tavola-iv-heading"
               className="font-brush text-[clamp(2.25rem,4.5vw,3.9rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"

@@ -13,10 +13,10 @@ describe('CreationOfAdamInterlude', () => {
 
     const aside = container.querySelector('#creazione');
     expect(aside).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /LA CREAZIONE DI ADAMO/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /A Criação de Adão/i })).toBeInTheDocument();
 
-    const leftHand = screen.getByRole('img', { name: /Mão estendida à esquerda/i });
-    const rightHand = screen.getByRole('img', { name: /Mão estendida à direita/i });
+    const leftHand = screen.getByRole('img', { name: /Mão de Adão/i });
+    const rightHand = screen.getByRole('img', { name: /Mão de Deus/i });
     expect(leftHand).toHaveAttribute('src', CHAPTER_IMAGES.adamLeft.src);
     expect(rightHand).toHaveAttribute('src', CHAPTER_IMAGES.adamRight.src);
 
@@ -32,9 +32,7 @@ describe('CreationOfAdamInterlude', () => {
 
     expect(trigger).toHaveAttribute('aria-pressed', 'true');
     expect(stage).toHaveAttribute('data-sparked', 'true');
-    expect(screen.getByRole('note')).toHaveTextContent(
-      /O vazio entre os dois dedos é a própria arquitetura da cena/i,
-    );
+    expect(screen.getByRole('note')).toHaveTextContent(/Deus dá a vida a Adão/i);
 
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-pressed', 'false');

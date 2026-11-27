@@ -283,11 +283,11 @@ describe('App integration', () => {
     ]);
 
     for (const label of [
-      'II. Fontana di Trevi',
-      'III. Trastevere',
+      'Fonte de Trevi',
+      'Trastevere',
       'Aproximar as mãos',
-      'III. Ponte di Rialto',
-      'IV. Calli & Canais',
+      'Ponte di Rialto',
+      'Calli e canais',
       'Sim!!!',
     ]) {
       fireEvent.click(screen.getByRole('button', { name: label }));
@@ -553,7 +553,7 @@ describe('App integration', () => {
   it('has no chic codex vocabulary in text or aria-labels', async () => {
     await renderReadyApp();
     const CHIC_RE =
-      /prancha|codex|códice|tavola\s+[ivx]+\b|viaggio approvato|comanda della famiglia/i;
+      /prancha|codex|códice|postal\s+[ivx]+|°\s*\d|\b[ivx]+\.\s|cartografia|estudos visuais|tavola|capella|cappella|creazione|percursos|desenho do álbum|coordenadas/i;
     expect(document.body.textContent ?? '').not.toMatch(CHIC_RE);
     for (const el of document.querySelectorAll('[aria-label]')) {
       expect(el.getAttribute('aria-label') ?? '').not.toMatch(CHIC_RE);

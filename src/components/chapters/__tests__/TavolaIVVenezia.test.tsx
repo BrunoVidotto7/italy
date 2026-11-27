@@ -18,12 +18,7 @@ describe('TavolaIVVenezia', () => {
     expect(screen.getByRole('heading', { name: VENEZIA.title })).toBeInTheDocument();
     expect(screen.getByTestId('gondola')).toBeInTheDocument();
 
-    const places = [
-      /I\. San Marco/i,
-      /II\. Mosaicos de Ouro/i,
-      /III\. Ponte di Rialto/i,
-      /IV\. Calli & Canais/i,
-    ];
+    const places = ['San Marco', 'Mosaicos de ouro', 'Ponte di Rialto', 'Calli e canais'];
     for (const label of places) {
       const btn = screen.getByRole('button', { name: label });
       fireEvent.click(btn);

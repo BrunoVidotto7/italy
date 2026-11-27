@@ -37,12 +37,12 @@ describe('Tavola II (Roma)', () => {
     render(<TavolaIIRoma />);
 
     for (const label of [
-      /I\. Panteão/i,
-      /II\. Fontana di Trevi/i,
-      /III\. Trastevere/i,
-      /IV\. Santa Maria Maggiore/i,
-      /V\. São João de Latrão/i,
-      /VI\. Santa Maria in Trastevere/i,
+      'Panteão',
+      'Fonte de Trevi',
+      'Trastevere',
+      'Santa Maria Maggiore',
+      'São João de Latrão',
+      'Santa Maria in Trastevere',
     ]) {
       const btn = screen.getByRole('button', { name: label });
       fireEvent.click(btn);
@@ -61,7 +61,7 @@ describe('Tavola II (Roma)', () => {
   it('shows a wish in the live region under reduced motion when the coin is tossed', () => {
     stubReducedMotion(true);
     render(<TavolaIIRoma />);
-    fireEvent.click(screen.getByRole('button', { name: /II\. Fontana di Trevi/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fonte de Trevi' }));
     fireEvent.click(screen.getByRole('button', { name: 'Jogar a moedinha' }));
     const live = screen.getByText(/Desejo:/);
     expect(TREVI_WISHES.some((w) => live.textContent?.includes(w))).toBe(true);
@@ -70,7 +70,7 @@ describe('Tavola II (Roma)', () => {
   it('disables the coin button while an animation is in flight', () => {
     stubReducedMotion(false);
     render(<TavolaIIRoma />);
-    fireEvent.click(screen.getByRole('button', { name: /II\. Fontana di Trevi/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fonte de Trevi' }));
     const btn = screen.getByRole('button', { name: 'Jogar a moedinha' });
     fireEvent.click(btn);
     fireEvent.click(btn);

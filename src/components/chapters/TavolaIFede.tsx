@@ -56,7 +56,7 @@ export function TavolaIFede({ revealed, onStartReading }: TavolaIFedeProps): JSX
               size="lg"
               tilt={2}
               caption="Praça São Pedro"
-              detail="primeira parada da família"
+              detail="a família toda junta"
               dropGroup="fede-hero"
             />
             <StickyNote tilt={-3}>Não tenham medo! — São João Paulo II</StickyNote>

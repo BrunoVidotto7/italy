@@ -18,7 +18,6 @@ interface RomaGalleryPlace {
   readonly captionDetail: string;
   readonly image: ResponsiveImage;
   readonly imageAlt: string;
-  readonly coordinates: string;
   readonly note: string;
 }
 
@@ -27,65 +26,59 @@ const CHAPTER_II = CHAPTERS[1];
 const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
   {
     id: 'pantheon',
-    buttonLabel: 'I. Panteão',
-    captionTitle: 'Postal II.B · Panteão',
-    captionDetail: 'Rotunda & Óculo Zenital',
+    buttonLabel: 'Panteão',
+    captionTitle: 'Panteão',
+    captionDetail: 'O Panteão',
     image: CHAPTER_IMAGES.romaPantheon,
     imageAlt:
       'Interior do Panteão em Roma com cúpula em caixotões e feixe de luz entrando pelo óculo zenital',
-    coordinates: '41°53′55″N · 12°28′36″E',
     note: 'Panteão: uma esfera perfeita de 43,3 metros escondida dentro de uma igreja. Criança grande e criança pequena fazem a mesma pergunta: e quando chove, entra água pelo buraco no teto? Entra — e escorre pelo piso.',
   },
   {
     id: 'trevi',
-    buttonLabel: 'II. Fontana di Trevi',
-    captionTitle: 'Postal II.C · Fontana di Trevi',
-    captionDetail: 'Travertino Barroco & Água',
+    buttonLabel: 'Fonte de Trevi',
+    captionTitle: 'Fonte de Trevi',
+    captionDetail: 'a fonte da moedinha',
     image: CHAPTER_IMAGES.romaTrevi,
     imageAlt:
       'Fontana di Trevi em Roma ao amanhecer com água turquesa jorrando sobre o travertino barroco esculpido',
-    coordinates: '41°54′03″N · 12°29′00″E',
     note: 'Fontana di Trevi: o aqueduto Aqua Virgo ainda alimenta a água que cai sobre o travertino — e a tradição manda jogar uma moeda para garantir a volta. A família já treinou o arremesso.',
   },
   {
     id: 'trastevere',
-    buttonLabel: 'III. Trastevere',
-    captionTitle: 'Postal II.D · Trastevere',
-    captionDetail: 'Sampietrini & Luz Ocre',
+    buttonLabel: 'Trastevere',
+    captionTitle: 'Trastevere',
+    captionDetail: 'os becos mais bonitos de Roma',
     image: CHAPTER_IMAGES.romaTrastevere,
     imageAlt:
       'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
-    coordinates: '41°53′21″N · 12°28′15″E',
     note: 'Trastevere: do outro lado do Tibre, o bairro das ruelas ocre, da hera nos muros e dos cafés lentos — onde a família vai querer morar por uma tarde.',
   },
   {
     id: 'maggiore',
-    buttonLabel: 'IV. Santa Maria Maggiore',
-    captionTitle: 'Postal II.E · Santa Maria Maggiore',
+    buttonLabel: 'Santa Maria Maggiore',
+    captionTitle: 'Santa Maria Maggiore',
     captionDetail: 'Mosaicos Dourados',
     image: CHAPTER_IMAGES.romaMaggiore,
     imageAlt: 'Fachada e campanário da Basílica de Santa Maria Maggiore em Roma ao entardecer',
-    coordinates: '41°53′51″N · 12°29′55″E',
     note: 'Santa Maria Maggiore: uma das quatro basílicas maiores, com mosaicos dourados do século V brilhando sobre o altar. Dizem que a planta da igreja foi traçada sobre neve caída em pleno verão romano.',
   },
   {
     id: 'laterano',
-    buttonLabel: 'V. São João de Latrão',
-    captionTitle: 'Postal II.F · São João de Latrão',
+    buttonLabel: 'São João de Latrão',
+    captionTitle: 'São João de Latrão',
     captionDetail: 'A Mãe das Igrejas',
     image: CHAPTER_IMAGES.romaLaterano,
     imageAlt: 'Fachada branca da Basílica de São João de Latrão com estátuas no topo',
-    coordinates: '41°53′10″N · 12°30′20″E',
     note: 'São João de Latrão: é a catedral de Roma — mais antiga que São Pedro e oficialmente a "mãe de todas as igrejas". As estátuas gigantes no telhado parecem acenar para quem chega.',
   },
   {
     id: 'santaMariaTrastevere',
-    buttonLabel: 'VI. Santa Maria in Trastevere',
-    captionTitle: 'Postal II.G · Sta. Maria in Trastevere',
+    buttonLabel: 'Santa Maria in Trastevere',
+    captionTitle: 'Sta. Maria in Trastevere',
     captionDetail: 'Mosaico da Fachada',
     image: CHAPTER_IMAGES.romaSantaMariaTrastevere,
     imageAlt: 'Fachada da igreja de Santa Maria in Trastevere com mosaicos dourados ao entardecer',
-    coordinates: '41°53′22″N · 12°28′13″E',
     note: 'Santa Maria in Trastevere: a igreja do bairro, com mosaicos dourados na fachada que acendem no fim da tarde — o ponto de encontro perfeito antes do jantar na praça.',
   },
 ];
@@ -173,10 +166,10 @@ function RomaLandmarksGallery(): JSX.Element {
     <div className="flex flex-col gap-6 border-t border-[var(--color-rule)] pt-10">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="album-eyebrow text-[var(--color-sienna)]">
-          Álbum de Roma · Igrejas, Fontes e Becos
+          O que a família vai ver em Roma
         </span>
         <span className="album-eyebrow text-[var(--color-ink-muted)]">
-          6 Postais para o Álbum da Família
+          seis lugares pra ver juntos
         </span>
       </div>
 
@@ -184,9 +177,7 @@ function RomaLandmarksGallery(): JSX.Element {
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <span className="album-eyebrow text-[var(--color-ink-muted)]">
-            Percursos de Roma · Pedra, Água e Escala Humana
-          </span>
+          <span className="album-eyebrow text-[var(--color-ink-muted)]">Lugares de Roma</span>
           <div
             role="group"
             aria-label="Lugares e arquitetura de Roma"
@@ -215,9 +206,7 @@ function RomaLandmarksGallery(): JSX.Element {
             <h3 className="font-hand text-xl text-[var(--color-sienna)]">
               {currentPlace.captionTitle}
             </h3>
-            <span className="album-eyebrow text-[var(--color-ink-muted)]">
-              {currentPlace.coordinates}
-            </span>
+            <span className="album-eyebrow text-[var(--color-ink-muted)]">'</span>
           </div>
           <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
             {currentPlace.note}
@@ -257,13 +246,13 @@ export function TavolaIIRoma(): JSX.Element {
               size="lg"
               tilt={-1.5}
               caption="O Coliseu"
-              detail="a arena dos gladiadores — parada nº 1 da família"
+              detail="a arena dos gladiadores"
               dropGroup="roma-hero"
             />
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <p className="album-eyebrow text-[var(--color-ink-muted)]">Desenho do álbum</p>
+            <p className="album-eyebrow text-[var(--color-ink-muted)]">Nossa parada em Roma</p>
             <h2
               id="tavola-ii-heading"
               className="font-brush text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"

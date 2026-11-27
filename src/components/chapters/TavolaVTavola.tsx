@@ -82,14 +82,11 @@ export function TavolaVTavola(): JSX.Element {
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-          <span className="album-eyebrow text-[var(--color-tomato)]">
-            {CHAPTER_V.navLabel} TAVOLA
-          </span>
-          <span className="album-eyebrow text-[var(--color-ink-muted)]">{CHAPTER_V.navLabel}</span>
+          <span className="album-eyebrow text-[var(--color-sienna)]">{CHAPTER_V.navLabel}</span>
         </header>
 
         <div className="flex max-w-3xl flex-col gap-5">
-          <span className="sticker sticker--tomato self-start">A melhor tavola do álbum</span>
+          <span className="sticker sticker--tomato self-start">a melhor hora do dia</span>
           <h2
             id="tavola-v-heading"
             className="font-brush text-[clamp(2.25rem,5vw,4.25rem)] leading-[1] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"

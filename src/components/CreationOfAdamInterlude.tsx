@@ -31,7 +31,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
             A PORTA DO VATICANO · MICHELANGELO
           </span>
           <span className="album-eyebrow text-[var(--color-ink-muted)]">
-            CAPPELLA SISTINA · CIDADE DO VATICANO
+            capela sistina · vaticano
           </span>
         </header>
 
@@ -40,7 +40,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
             id="creazione-heading"
             className="font-brush text-[clamp(1.75rem,3.6vw,2.85rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
           >
-            LA CREAZIONE DI ADAMO
+            A Criação de Adão
           </h2>
           <p className="font-hand text-[clamp(1.1rem,1.9vw,1.4rem)] leading-[1.35] text-[var(--color-ink)]/90">
             quase se tocando: de Roma para dentro do menor país do mundo
@@ -74,7 +74,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
                     src={CHAPTER_IMAGES.adamLeft.src}
                     srcSet={CHAPTER_IMAGES.adamLeft.srcSet}
                     sizes={CHAPTER_IMAGES.adamLeft.sizes}
-                    alt="Mão estendida à esquerda inspirada em A Criação de Adão"
+                    alt="Mão de Adão"
                     style={LEFT_HAND_MASK}
                     className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
                     loading="lazy"
@@ -92,7 +92,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
                     src={CHAPTER_IMAGES.adamRight.src}
                     srcSet={CHAPTER_IMAGES.adamRight.srcSet}
                     sizes={CHAPTER_IMAGES.adamRight.sizes}
-                    alt="Mão estendida à direita inspirada em A Criação de Adão"
+                    alt="Mão de Deus — Michelangelo, Capela Sistina"
                     style={RIGHT_HAND_MASK}
                     className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
                     loading="lazy"
@@ -150,8 +150,8 @@ export function CreationOfAdamInterlude(): JSX.Element {
                   data-testid="creazione-note"
                   className="font-hand text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
                 >
-                  O vazio entre os dois dedos é a própria arquitetura da cena — o instante suspenso
-                  antes de uma ideia ganhar vida.
+                  Deus dá a vida a Adão naquele centímetro vazio — o quase-toque mais famoso do
+                  mundo.
                 </p>
               </aside>
             )}
