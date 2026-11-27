@@ -15,7 +15,6 @@ function stubReducedMotion(reduced: boolean) {
   );
 }
 
-
 describe('Tavola II (Roma)', () => {
   afterEach(() => {
     cleanup();
@@ -77,5 +76,4 @@ describe('Tavola II (Roma)', () => {
     fireEvent.click(btn);
     expect(btn).toBeDisabled();
   });
-
 });

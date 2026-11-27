@@ -48,83 +48,86 @@ export function CreationOfAdamInterlude(): JSX.Element {
         </div>
 
         {/* Seamless artwork stage framed like a big polaroid */}
-        <figure className="polaroid mx-auto w-full max-w-5xl" style={{ '--tilt': '0.8deg' } as React.CSSProperties}>
-        <div
-          data-testid="creazione-stage"
-          data-sparked={String(sparked)}
-          className="relative mx-auto w-full overflow-hidden py-4 sm:py-8"
+        <figure
+          className="polaroid mx-auto w-full max-w-5xl"
+          style={{ '--tilt': '0.8deg' } as React.CSSProperties}
         >
-          {/* Drafting datum axis */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 top-1/2 -translate-y-1/2 border-t border-dashed border-[var(--color-rule)]"
-          />
-
-          <div className="relative grid grid-cols-2 items-center gap-3 sm:gap-8">
-            <div data-testid="adam-hand-left" className="js-adam-hand-left flex justify-end">
-              <div
-                className={`transition-transform duration-700 ease-out ${
-                  sparked ? 'translate-x-2 sm:translate-x-6' : ''
-                }`}
-              >
-                <img
-                  src={CHAPTER_IMAGES.adamLeft.src}
-                  srcSet={CHAPTER_IMAGES.adamLeft.srcSet}
-                  sizes={CHAPTER_IMAGES.adamLeft.sizes}
-                  alt="Mão estendida à esquerda inspirada em A Criação de Adão"
-                  style={LEFT_HAND_MASK}
-                  className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div data-testid="adam-hand-right" className="js-adam-hand-right flex justify-start">
-              <div
-                className={`transition-transform duration-700 ease-out ${
-                  sparked ? '-translate-x-2 sm:-translate-x-6' : ''
-                }`}
-              >
-                <img
-                  src={CHAPTER_IMAGES.adamRight.src}
-                  srcSet={CHAPTER_IMAGES.adamRight.srcSet}
-                  sizes={CHAPTER_IMAGES.adamRight.sizes}
-                  alt="Mão estendida à direita inspirada em A Criação de Adão"
-                  style={RIGHT_HAND_MASK}
-                  className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Geometric spark marker between fingertips */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 64 64"
-            className={`pointer-events-none absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 transition-all duration-500 sm:h-14 sm:w-14 ${
-              sparked ? 'scale-110 opacity-100' : 'scale-75 opacity-40'
-            }`}
-            fill="none"
+            data-testid="creazione-stage"
+            data-sparked={String(sparked)}
+            className="relative mx-auto w-full overflow-hidden py-4 sm:py-8"
           >
-            <circle
-              cx={32}
-              cy={32}
-              r={sparked ? 18 : 11}
-              stroke="#d49653"
-              strokeWidth={0.9}
-              strokeDasharray="2 3"
+            {/* Drafting datum axis */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-4 top-1/2 -translate-y-1/2 border-t border-dashed border-[var(--color-rule)]"
             />
-            <path
-              d="M32 16 L35 29 L48 32 L35 35 L32 48 L29 35 L16 32 L29 29 Z"
-              fill={sparked ? '#d49653' : 'none'}
-              fillOpacity={sparked ? 0.3 : 0}
-              stroke="#9a5b1f"
-              strokeWidth={1.1}
-            />
-            <circle cx={32} cy={32} r={2.2} fill="#9a5b1f" />
-          </svg>
-        </div>
+
+            <div className="relative grid grid-cols-2 items-center gap-3 sm:gap-8">
+              <div data-testid="adam-hand-left" className="js-adam-hand-left flex justify-end">
+                <div
+                  className={`transition-transform duration-700 ease-out ${
+                    sparked ? 'translate-x-2 sm:translate-x-6' : ''
+                  }`}
+                >
+                  <img
+                    src={CHAPTER_IMAGES.adamLeft.src}
+                    srcSet={CHAPTER_IMAGES.adamLeft.srcSet}
+                    sizes={CHAPTER_IMAGES.adamLeft.sizes}
+                    alt="Mão estendida à esquerda inspirada em A Criação de Adão"
+                    style={LEFT_HAND_MASK}
+                    className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <div data-testid="adam-hand-right" className="js-adam-hand-right flex justify-start">
+                <div
+                  className={`transition-transform duration-700 ease-out ${
+                    sparked ? '-translate-x-2 sm:-translate-x-6' : ''
+                  }`}
+                >
+                  <img
+                    src={CHAPTER_IMAGES.adamRight.src}
+                    srcSet={CHAPTER_IMAGES.adamRight.srcSet}
+                    sizes={CHAPTER_IMAGES.adamRight.sizes}
+                    alt="Mão estendida à direita inspirada em A Criação de Adão"
+                    style={RIGHT_HAND_MASK}
+                    className="pointer-events-none max-h-44 w-auto select-none object-contain opacity-90 mix-blend-multiply sm:max-h-64"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Geometric spark marker between fingertips */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 64 64"
+              className={`pointer-events-none absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 transition-all duration-500 sm:h-14 sm:w-14 ${
+                sparked ? 'scale-110 opacity-100' : 'scale-75 opacity-40'
+              }`}
+              fill="none"
+            >
+              <circle
+                cx={32}
+                cy={32}
+                r={sparked ? 18 : 11}
+                stroke="#d49653"
+                strokeWidth={0.9}
+                strokeDasharray="2 3"
+              />
+              <path
+                d="M32 16 L35 29 L48 32 L35 35 L32 48 L29 35 L16 32 L29 29 Z"
+                fill={sparked ? '#d49653' : 'none'}
+                fillOpacity={sparked ? 0.3 : 0}
+                stroke="#9a5b1f"
+                strokeWidth={1.1}
+              />
+              <circle cx={32} cy={32} r={2.2} fill="#9a5b1f" />
+            </svg>
+          </div>
           <figcaption className="px-2 pb-1 text-center font-hand text-lg text-[var(--color-ink-muted)]">
             o quase-toque mais famoso do mundo — logo ali no Vaticano
           </figcaption>
@@ -143,13 +146,13 @@ export function CreationOfAdamInterlude(): JSX.Element {
           <div aria-live="polite" className="min-h-[3rem]">
             {sparked && (
               <aside role="note" className="sticky-note">
-              <p
-                data-testid="creazione-note"
-                className="font-serif-italic text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
-              >
-                O vazio entre os dois dedos é a própria arquitetura da cena — o instante suspenso
-                antes de uma ideia ganhar vida.
-              </p>
+                <p
+                  data-testid="creazione-note"
+                  className="font-serif-italic text-base leading-[1.5] text-[var(--color-sienna)] sm:text-lg"
+                >
+                  O vazio entre os dois dedos é a própria arquitetura da cena — o instante suspenso
+                  antes de uma ideia ganhar vida.
+                </p>
               </aside>
             )}
           </div>

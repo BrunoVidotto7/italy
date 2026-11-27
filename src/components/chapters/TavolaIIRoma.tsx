@@ -8,7 +8,6 @@ import { PRAYERS } from '../../content/prayers';
 import { prefersReducedMotion } from '../../lib/reducedMotion';
 import { pickWishIndex, TREVI_WISHES } from '../../lib/treviWishes';
 
-
 type RomaPlaceId =
   'pantheon' | 'trevi' | 'trastevere' | 'maggiore' | 'laterano' | 'santaMariaTrastevere';
 
@@ -236,7 +235,6 @@ function RomaLandmarksGallery(): JSX.Element {
  * landmark, and inscribed-sphere SVG studies.
  */
 export function TavolaIIRoma(): JSX.Element {
-
   return (
     <section
       id={CHAPTER_II.slug}
@@ -286,7 +284,8 @@ export function TavolaIIRoma(): JSX.Element {
                 {PRAYERS[1].text} — {PRAYERS[1].source}
               </StickyNote>
               <StickyNote tilt={2}>
-                O Panteão esconde uma esfera inteira lá dentro — e o buraco no teto deixa a luz (e a chuva!) entrar.
+                O Panteão esconde uma esfera inteira lá dentro — e o buraco no teto deixa a luz (e a
+                chuva!) entrar.
               </StickyNote>
             </div>
           </div>
