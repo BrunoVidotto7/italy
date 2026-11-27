@@ -114,7 +114,7 @@ describe('content configuration and local image manifest', () => {
     expect(photo('x', PHOTO_SIZES.card)).toEqual({
       src: '/images/x-1080.webp',
       srcSet: '/images/x-640.webp 640w, /images/x-1080.webp 1080w, /images/x-1600.webp 1600w',
-      sizes: '(max-width: 640px) 46vw, 320px',
+      sizes: '(max-width: 640px) 46vw, 440px',
     });
     expect(photo('y', PHOTO_SIZES.wide, [640, 900])).toEqual({
       src: '/images/y-900.webp',

@@ -7,7 +7,8 @@ export interface ResponsiveImage {
 }
 
 export const PHOTO_SIZES = {
-  card: '(max-width: 640px) 46vw, 320px',
+  card: '(max-width: 640px) 46vw, 440px',
+  dish: '(max-width: 640px) 80vw, 400px',
   wide: '(max-width: 640px) 92vw, 640px',
   hero: '(max-width: 640px) 100vw, 1000px',
 } as const;
@@ -81,7 +82,7 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage> = {
   romaSantaMariaTrastevere: photo('roma-santa-maria-trastevere', card),
   adamLeft: photo('adam-left', wide, [640, 1080]),
   adamRight: photo('adam-right', wide, [640, 1080]),
-  vaticanoFachada: photo('vaticano-fachada', wide),
+  vaticanoFachada: photo('vaticano-fachada', card),
   vaticanoNave: photo('vaticano-nave', card),
   vaticanoBaldacchino: photo('vaticano-baldacchino', card),
   vaticanoCupolaDentro: photo('vaticano-cupola-dentro', card),
@@ -99,19 +100,19 @@ export const CHAPTER_IMAGES: Record<ChapterImageKey, ResponsiveImage> = {
   veneziaRialto: photo('venezia-rialto', card),
   veneziaCalli: photo('venezia-calli', card),
   veneziaMosaici: photo('venezia-mosaici', card),
-  tavolaCarbonara: photo('tavola-carbonara', card),
-  tavolaCacioPepe: photo('tavola-cacio-pepe', card),
-  tavolaAmatriciana: photo('tavola-amatriciana', card),
-  tavolaLasagna: photo('tavola-lasagna', card),
-  tavolaRagu: photo('tavola-ragu', card),
-  tavolaPizza: photo('tavola-pizza', card),
-  tavolaSuppli: photo('tavola-suppli', card),
-  tavolaCicchetti: photo('tavola-cicchetti', card),
-  tavolaTiramisu: photo('tavola-tiramisu', card),
-  tavolaGelato: photo('tavola-gelato', card),
-  tavolaCannoli: photo('tavola-cannoli', card),
-  tavolaPannaCotta: photo('tavola-panna-cotta', card),
-  tavolaEspresso: photo('tavola-espresso', card),
+  tavolaCarbonara: photo('tavola-carbonara', PHOTO_SIZES.dish),
+  tavolaCacioPepe: photo('tavola-cacio-pepe', PHOTO_SIZES.dish),
+  tavolaAmatriciana: photo('tavola-amatriciana', PHOTO_SIZES.dish),
+  tavolaLasagna: photo('tavola-lasagna', PHOTO_SIZES.dish),
+  tavolaRagu: photo('tavola-ragu', PHOTO_SIZES.dish),
+  tavolaPizza: photo('tavola-pizza', PHOTO_SIZES.dish),
+  tavolaSuppli: photo('tavola-suppli', PHOTO_SIZES.dish),
+  tavolaCicchetti: photo('tavola-cicchetti', PHOTO_SIZES.dish),
+  tavolaTiramisu: photo('tavola-tiramisu', PHOTO_SIZES.dish),
+  tavolaGelato: photo('tavola-gelato', PHOTO_SIZES.dish),
+  tavolaCannoli: photo('tavola-cannoli', PHOTO_SIZES.dish),
+  tavolaPannaCotta: photo('tavola-panna-cotta', PHOTO_SIZES.dish),
+  tavolaEspresso: photo('tavola-espresso', PHOTO_SIZES.dish),
 };
 
 export const ALL_PRELOAD_IMAGES: readonly ResponsiveImage[] = Object.values(CHAPTER_IMAGES);
