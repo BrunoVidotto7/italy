@@ -28,10 +28,10 @@ export function CreationOfAdamInterlude(): JSX.Element {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-sienna)]">
-            INTERLÚDIO · MICHELANGELO BUONARROTI
+            A PORTA DO VATICANO · MICHELANGELO
           </span>
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-            CAPPELLA SISTINA · ROMA, 1512
+            CAPELLA SISTINA · CIDADE DO VATICANO
           </span>
         </header>
 
@@ -43,7 +43,7 @@ export function CreationOfAdamInterlude(): JSX.Element {
             LA CREAZIONE DI ADAMO
           </h2>
           <p className="font-serif-italic text-[clamp(1.1rem,1.9vw,1.4rem)] leading-[1.35] text-[var(--color-ink)]/90">
-            o intervalo milimétrico entre a intenção e a forma
+            quase a tocar: de Roma para dentro do menor país do mundo
           </p>
         </div>
 

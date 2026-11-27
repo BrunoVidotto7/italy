@@ -231,7 +231,14 @@ describe('App integration', () => {
     const captureChapterIds = () =>
       [...container.querySelectorAll('main > section, main > aside')].map((section) => section.id);
 
-    expect(captureChapterIds()).toEqual(['fede', 'roma', 'creazione', 'venezia', 'epilogo']);
+    expect(captureChapterIds()).toEqual([
+      'fede',
+      'roma',
+      'creazione',
+      'vaticano',
+      'venezia',
+      'epilogo',
+    ]);
 
     for (const label of [
       'Acender a cúpula',
@@ -250,7 +257,14 @@ describe('App integration', () => {
       fireEvent.click(screen.getByRole('button', { name: label }));
     }
 
-    expect(captureChapterIds()).toEqual(['fede', 'roma', 'creazione', 'venezia', 'epilogo']);
+    expect(captureChapterIds()).toEqual([
+      'fede',
+      'roma',
+      'creazione',
+      'vaticano',
+      'venezia',
+      'epilogo',
+    ]);
   });
 
   it('does not redraw static chapter trees for reading-progress updates', async () => {
@@ -339,7 +353,13 @@ describe('App integration', () => {
 
     const main = screen.getByRole('main');
     const sections = Array.from(main.querySelectorAll(':scope > section'));
-    expect(sections.map((section) => section.id)).toEqual(['fede', 'roma', 'venezia', 'epilogo']);
+    expect(sections.map((section) => section.id)).toEqual([
+      'fede',
+      'roma',
+      'vaticano',
+      'venezia',
+      'epilogo',
+    ]);
     expect(container.querySelector('#firenze')).not.toBeInTheDocument();
 
     const creazioneEl = container.querySelector('#creazione');
