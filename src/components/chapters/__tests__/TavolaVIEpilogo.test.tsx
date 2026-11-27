@@ -86,9 +86,10 @@ describe('TavolaVIEpilogo', () => {
     const schematic = screen.getByTestId('itinerary-schematic-svg');
     expect(schematic).toBeInTheDocument();
     expect(schematic).toHaveTextContent(/Roma & Vaticano/i);
-    expect(schematic).toHaveTextContent(/8 dias/i);
+    expect(schematic).toHaveTextContent(/7 dias/i);
     expect(schematic).toHaveTextContent(/Veneza/i);
-    expect(schematic).toHaveTextContent(/12 DIAS|12 dias/i);
+    expect(schematic).toHaveTextContent(/10 DIAS|10 dias/i);
+    expect(schematic).not.toHaveTextContent(/12 dias|8 dias|4 dias/i);
 
     expect(screen.getByText(PERSONAL_CONFIG.inviteQuestion)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sim' })).toBeInTheDocument();

@@ -192,9 +192,9 @@ O epílogo é **liberado ao chegar em La Tavola (V)**, no lugar de Palermo
 - O itinerário continua com **duas fases fixas**: I · Roma + Vaticano e
   II · Veneza (mantém o tipo atual de `ItineraryPhase`).
 - **Dados da viagem (Bruno):** viajantes **Regina, Carmen, Brenda e Mario**;
-  datas **18 de fevereiro a 1º de março de 2027** (12 dias). Remetente: Bruno.
-- *Minha proposta:* 8 dias em Roma + Vaticano (18–25 fev) e 4 dias em Veneza
-  (26 fev–1º mar). A divisão fica em `personal.ts` e é fácil de trocar.
+  **10 dias na Itália, de 19 a 28 de fevereiro de 2027** (sai de São Paulo em 18/02, chega lá em 19/02; sai da Itália em 28/02, chega em São Paulo em 01/03). Remetente: Bruno.
+- *Minha proposta:* 7 dias em Roma + Vaticano (19–25 fev) e 3 dias em Veneza
+  (26–28 fev). A divisão fica em `personal.ts` e é fácil de trocar.
 
 ## 6. Visual: de minimalista para divertido
 
@@ -251,7 +251,7 @@ Direção (decisão do builder dentro destes limites):
 - Interações: moeda na Trevi, subir a cúpula, gôndola, "monte o seu jantar".
 - Lista de pratos acima.
 - Paleta e estilo cartão-postal/polaroid.
-- Divisão dos 12 dias: 8 em Roma + Vaticano, 4 em Veneza.
+- Divisão dos 10 dias: 7 em Roma + Vaticano, 3 em Veneza.
 - "Subir a cúpula" por toque; comanda única da família; itinerário com duas fases.
 - Todo o texto de Roma e Veneza (inclusive dentro das interações) reescrito no
   tom novo.

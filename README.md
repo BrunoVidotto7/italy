@@ -1,7 +1,7 @@
 # Itália em Família
 
 An interactive travel album for a family trip through Italy — Roma, Vaticano and
-Veneza, 12 days from 18 de fevereiro to 1º de março de 2027. Built with React,
+Veneza, 10 days in Italy from 19 to 28 de fevereiro de 2027 (flights leave São Paulo on 18/02 and land back on 01/03). Built with React,
 TypeScript, GSAP, Lenis, hand-drawn SVG and Canvas studies, and credited
 photography from Pexels, Flickr (CC) and Wikimedia Commons (see
 `public/images/CREDITS.md`). The editorial interface is in Brazilian Portuguese,

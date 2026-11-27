@@ -15,7 +15,7 @@ const ITINERARY_NODES: readonly ItineraryNode[] = [
     x: 134,
     coordinates: '41°54′N · 12°27′E',
     title: 'I. ROMA & VATICANO',
-    detail: '(8 DIAS · 18–25 FEV)',
+    detail: '(7 DIAS · 19–25 FEV)',
     isEndpoint: false,
   },
   {
@@ -23,7 +23,7 @@ const ITINERARY_NODES: readonly ItineraryNode[] = [
     x: 368,
     coordinates: '45°26′N · 12°20′E',
     title: 'II. VENEZA',
-    detail: '(4 DIAS · 26 FEV–1º MAR)',
+    detail: '(3 DIAS · 26–28 FEV)',
     isEndpoint: false,
   },
   {
@@ -31,7 +31,7 @@ const ITINERARY_NODES: readonly ItineraryNode[] = [
     x: 572,
     coordinates: 'ESCALA 1:1',
     title: 'FEVEREIRO 2027',
-    detail: '· 12 DIAS NA ITÁLIA',
+    detail: '· 10 DIAS NA ITÁLIA',
     isEndpoint: true,
   },
 ];
@@ -48,7 +48,7 @@ export function ItinerarySchematic(): JSX.Element {
       data-testid="itinerary-schematic-svg"
       viewBox="0 0 680 184"
       role="img"
-      aria-label="Itinerário: I. Roma e Vaticano por 8 dias, II. Veneza por 4 dias, de 18 de fevereiro a 1º de março de 2027"
+      aria-label="Itinerário: I. Roma e Vaticano por 7 dias, II. Veneza por 3 dias, de 19 a 28 de fevereiro de 2027"
       className="h-auto w-full select-none"
     >
       {/* Subtle architectural drafting horizon */}

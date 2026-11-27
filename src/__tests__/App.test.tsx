@@ -489,7 +489,7 @@ describe('App integration', () => {
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#epilogo');
   });
 
-  it('handles runaway Não dodges and reveals VIAGGIO APPROVATO with Bruno and 18 de fevereiro a 1º de março de 2027 on Sim', async () => {
+  it('handles runaway Não dodges and reveals VIAGGIO APPROVATO with Bruno, the Italy dates and the São Paulo flights on Sim', async () => {
     await renderReadyApp();
 
     const naoButton = screen.getByRole('button', { name: 'Não' });
@@ -506,7 +506,11 @@ describe('App integration', () => {
     expect(screen.getByText('VIAGGIO APPROVATO')).toBeInTheDocument();
     expect(screen.getByText('Bruno')).toBeInTheDocument();
     expect(screen.getByText('— Bruno')).toBeInTheDocument();
-    expect(screen.getByText('18 de fevereiro a 1º de março de 2027')).toBeInTheDocument();
+    expect(screen.getByText('19 a 28 de fevereiro de 2027')).toBeInTheDocument();
+    expect(screen.getByText('10 dias')).toBeInTheDocument();
+    expect(
+      screen.getByText('Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março'),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Rever o Caderno/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);

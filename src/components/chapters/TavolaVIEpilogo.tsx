@@ -358,6 +358,7 @@ function buildApprovalFields(): readonly PlateField[] {
   return [
     { label: 'Datas', value: PERSONAL_CONFIG.dateRange },
     { label: 'Duração', value: `${PERSONAL_CONFIG.totalDays} dias` },
+    { label: 'Voos', value: PERSONAL_CONFIG.flights },
     {
       label: 'Viajantes',
       value: `${PERSONAL_CONFIG.travellers.slice(0, -1).join(', ')} e ${PERSONAL_CONFIG.travellers[PERSONAL_CONFIG.travellers.length - 1]}`,
