@@ -11,14 +11,14 @@ export const PRAYERS: readonly Prayer[] = [
     id: 'pater',
     original: 'Pater noster, qui es in caelis',
     language: 'la',
-    pt: 'Pai-Nosso, que estás nos céus',
+    pt: 'Pai nosso, que estais nos céus',
     source: 'Oração do Senhor',
   },
   {
     id: 'ave',
     original: 'Ave Maria, gratia plena',
     language: 'la',
-    pt: 'Ave-Maria, cheia de graça',
+    pt: 'Ave Maria, cheia de graça',
     source: 'Saudação angélica',
   },
   {

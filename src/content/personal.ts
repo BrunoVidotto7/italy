@@ -52,8 +52,8 @@ export const PERSONAL_CONFIG: PersonalConfig = {
   ],
   revealEyebrow: 'NOTA DE FAMÍLIA · FEVEREIRO 2027',
   revealParagraphs: [
-    'Durante seis tavole, fingimos que este álbum era só um caderno bonito sobre igrejas, praças e massas.',
-    'Mas todo álbum existe para ser vivido: em fevereiro de 2027 a família embarca junta para a primeira vez na Europa — a fé de Roma e do Vaticano, os canais de Veneza e uma mesa farta no fim de cada dia.',
+    'Durante cinco tavole, fingimos que este álbum era só um caderno bonito sobre igrejas, praças e massas.',
+    'Mas todo álbum existe para ser vivido: em fevereiro de 2027 a família embarca junta na primeira viagem à Europa — a fé de Roma e do Vaticano, os canais de Veneza e uma mesa farta no fim de cada dia.',
     'Doze dias para guardar na memória o que nenhuma foto alcança: vocês quatro lá, com a gente.',
   ],
   inviteQuestion: 'Vocês topam conhecer a Itália com a gente?',
@@ -67,7 +67,7 @@ export const PERSONAL_CONFIG: PersonalConfig = {
     'Opção bloqueada pela comissão de viagem da família.',
   ],
   closingQuote:
-    'A primeira vez na Europa só acontece uma vez — e a gente quer que seja com vocês, de Roma a Veneza, da missa ao gelato.',
+    'A primeira vez na Europa só acontece uma vez — e a gente quer que seja com vocês, de Roma a Veneza, da Praça São Pedro ao gelato.',
   approvalStampLabel: 'VIAGGIO APPROVATO',
   projectTitle: 'ITALIA IN FAMIGLIA · 12 GIORNI',
   approvalStatus: 'Aprovado por unanimidade familiar',

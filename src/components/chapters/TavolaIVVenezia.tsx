@@ -27,7 +27,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
   {
     id: 'san-marco',
     buttonLabel: 'I. San Marco',
-    captionTitle: 'Prancha IV.B · San Marco & Palazzo Ducale',
+    captionTitle: 'Postal IV.A · San Marco & Palazzo Ducale',
     captionDetail: 'Gótico Veneziano · Mármore & Ístria',
     imageSrc: CHAPTER_IMAGES.veneziaSanMarco,
     imageAlt:
@@ -38,7 +38,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
   {
     id: 'mosaici',
     buttonLabel: 'II. Mosaicos de Ouro',
-    captionTitle: 'Postal IV.C · Mosaicos de San Marco',
+    captionTitle: 'Postal IV.B · Mosaicos de San Marco',
     captionDetail: '8.000 m² de Ouro',
     imageSrc: CHAPTER_IMAGES.veneziaMosaici,
     imageAlt: 'Interior dourado da Basílica de San Marco coberto de mosaicos bizantinos',
@@ -48,7 +48,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
   {
     id: 'rialto',
     buttonLabel: 'III. Ponte di Rialto',
-    captionTitle: 'Prancha IV.C · Ponte di Rialto',
+    captionTitle: 'Postal IV.C · Ponte di Rialto',
     captionDetail: 'Arco Único · 28,8 m',
     imageSrc: CHAPTER_IMAGES.veneziaRialto,
     imageAlt:
@@ -59,7 +59,7 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
   {
     id: 'calli',
     buttonLabel: 'IV. Calli & Canais',
-    captionTitle: 'Prancha IV.D · Calli & Canais',
+    captionTitle: 'Postal IV.D · Calli & Canais',
     captionDetail: 'Dorsoduro · Reflexos Calmos',
     imageSrc: CHAPTER_IMAGES.veneziaCalli,
     imageAlt:
@@ -72,9 +72,9 @@ const VENEZIA_GALLERY_PLACES: readonly VeneziaGalleryPlace[] = [
 const TILTS = ['-1.8deg', '1.3deg', '-1.1deg', '2deg'] as const;
 
 const RIALTO_LEDGER: readonly StudyLedgerRow[] = [
-  { label: 'Vão do Arco Único', value: '28,8 m de vão livre · 7,5 m de flecha sobre a água' },
-  { label: 'Fundações de Margem', value: '12.000 estacas inclinadas de olmo (6.000 por margem)' },
-  { label: 'Obra & Projeto', value: 'Antonio da Ponte · 1588–1591 em pedra da Ístria' },
+  { label: 'Um arco só', value: 'Quase 29 metros cruzando o canal sem apoio no meio' },
+  { label: 'Segura por', value: '12.000 estacas fincadas na lama — está firme desde 1591' },
+  { label: 'Recorde', value: 'A ponte mais velha — e mais fotografada — do Grande Canal' },
 ];
 
 function findVeneziaPlace(activePlaceId: VeneziaPlaceId): VeneziaGalleryPlace {
@@ -239,16 +239,17 @@ function GondolaDrift(): JSX.Element {
       gsap.registerPlugin(ScrollTrigger);
       gsap.fromTo(
         boatRef.current,
-        { xPercent: -10 },
+        { x: 0 },
         {
-          xPercent: 10,
+          x: () => (rootRef.current?.clientWidth ?? 0) - (boatRef.current?.clientWidth ?? 0),
           ease: 'none',
-          scrollTrigger: ScrollTrigger.create({
+          scrollTrigger: {
             trigger: rootRef.current,
             start: 'top bottom',
             end: 'bottom top',
             scrub: true,
-          }),
+            invalidateOnRefresh: true,
+          },
         },
       );
     }, rootRef);
@@ -256,7 +257,7 @@ function GondolaDrift(): JSX.Element {
   }, []);
 
   return (
-    <div ref={rootRef} aria-hidden="true" className="flex justify-center">
+    <div ref={rootRef} aria-hidden="true" className="w-full">
       <svg
         ref={boatRef}
         data-testid="gondola"

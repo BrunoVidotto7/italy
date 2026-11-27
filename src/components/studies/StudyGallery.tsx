@@ -16,7 +16,9 @@ interface StudyGalleryProps {
 
 export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps): JSX.Element {
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <div
+      className={`grid grid-cols-1 gap-6 ${places.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}
+    >
       {places.map((place, index) => {
         const isSelected = place.id === activePlaceId;
         return (
@@ -24,7 +26,7 @@ export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps
             key={place.id}
             data-selected={String(isSelected)}
             style={tilts ? ({ '--tilt': tilts[index % tilts.length] } as CSSProperties) : undefined}
-            className={`postcard border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
+            className={`postcard p-2.5 transition-colors duration-300 ${
               isSelected
                 ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
                 : 'border-[var(--color-rule)]'

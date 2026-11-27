@@ -28,7 +28,7 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
     imageSrc: CHAPTER_IMAGES.vaticanoPiazza,
     imageAlt: 'Colunata de Bernini abraçando a Praça São Pedro ao entardecer',
     coordinates: '41°54′08″N · 12°27′26″E',
-    note: 'Praça São Pedro: as colunas de Bernini abrem os braços para receber peregrinos do mundo inteiro — daqui a família entra junta, pela menor porta do menor país do mundo.',
+    note: 'Praça São Pedro: as colunas de Bernini abrem os braços para receber peregrinos do mundo inteiro — daqui a família entra junta no menor país do mundo.',
   },
   {
     id: 'basilica',
@@ -62,13 +62,13 @@ const VATICANO_PLACES: readonly VaticanoPlace[] = [
   },
   {
     id: 'scala',
-    buttonLabel: 'V. Escada de Bramante',
-    captionTitle: 'Postal III.E · Escada de Bramante',
+    buttonLabel: 'V. Escada de Momo',
+    captionTitle: 'Postal III.E · Escada de Momo',
     captionDetail: 'O Caracol dos Museus',
     imageSrc: CHAPTER_IMAGES.vaticanoScala,
-    imageAlt: 'Escada em espiral de Bramante nos Museus Vaticanos vista de cima',
+    imageAlt: 'Escada em espiral de Momo na saída dos Museus Vaticanos vista de cima',
     coordinates: '41°54′24″N · 12°27′14″E',
-    note: 'Escada de Bramante: a saída dos Museus desce em caracol — ótima para a foto da família olhando para baixo, tonta e feliz.',
+    note: 'Escada de Momo: a saída dos Museus desce em caracol (1932) — ótima para a foto da família olhando para baixo, tonta e feliz.',
   },
   {
     id: 'guardia',
@@ -115,6 +115,7 @@ function DomeClimb(): JSX.Element {
 
         <div
           role="progressbar"
+          aria-label="Degraus subidos"
           aria-valuenow={stage.steps}
           aria-valuemin={0}
           aria-valuemax={DOME_TOTAL_STEPS}
@@ -136,11 +137,7 @@ function DomeClimb(): JSX.Element {
         </div>
 
         <div>
-          {atTop ? (
-            <button type="button" onClick={() => setStageIndex(0)} className="btn-chip">
-              Descer e subir de novo
-            </button>
-          ) : (
+          {!atTop && (
             <button
               type="button"
               onClick={() => setStageIndex(nextStageIndex)}
@@ -154,17 +151,27 @@ function DomeClimb(): JSX.Element {
 
       <div className="lg:col-span-6">
         {atTop ? (
-          <figure className="postcard" style={{ '--tilt': '1.4deg' } as CSSProperties}>
-            <img
-              src={CHAPTER_IMAGES.vaticanoCupolaVista}
-              alt="Vista de Roma e da Praça São Pedro do topo da cúpula"
-              className="codex-photo aspect-[3/2] w-full object-cover"
-              loading="lazy"
-            />
-            <figcaption className="mt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-              A recompensa dos {DOME_TOTAL_STEPS} degraus
-            </figcaption>
-          </figure>
+          <div className="flex flex-col gap-3">
+            <figure className="postcard" style={{ '--tilt': '1.4deg' } as CSSProperties}>
+              <img
+                src={CHAPTER_IMAGES.vaticanoCupolaVista}
+                alt="Vista de Roma e da Praça São Pedro do topo da cúpula"
+                className="codex-photo aspect-[3/2] w-full object-cover"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+                A recompensa dos {DOME_TOTAL_STEPS} degraus
+              </figcaption>
+            </figure>
+            <button
+              key="dome-reset"
+              type="button"
+              onClick={() => setStageIndex(0)}
+              className="btn-chip self-start"
+            >
+              Descer e subir de novo
+            </button>
+          </div>
         ) : (
           <div className="flex aspect-[3/2] items-center justify-center border border-dashed border-[var(--color-rule)] bg-[var(--color-travertine)]/20 p-6 text-center">
             <p className="font-serif-italic text-sm text-[var(--color-ink-muted)]">

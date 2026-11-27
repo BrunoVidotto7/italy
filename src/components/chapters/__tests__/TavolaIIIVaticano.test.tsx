@@ -19,7 +19,7 @@ describe('Tavola III (Vaticano)', () => {
       /II\. Basílica São Pedro/i,
       /III\. Pietà/i,
       /IV\. Capela Sistina/i,
-      /V\. Escada de Bramante/i,
+      /V\. Escada de Momo/i,
       /VI\. Guarda Suíça/i,
     ];
     for (const label of labels) {
@@ -46,5 +46,16 @@ describe('Tavola III (Vaticano)', () => {
     const reset = screen.getByRole('button', { name: 'Descer e subir de novo' });
     fireEvent.click(reset);
     expect(screen.getByText(/0 \/ 551/)).toBeInTheDocument();
+  });
+
+  it('six rapid climb clicks land at 551 without resetting', () => {
+    render(<TavolaIIIVaticano />);
+    const climb = () => screen.queryByRole('button', { name: 'Subir mais um lance' });
+    for (let i = 0; i < 6; i += 1) {
+      const btn = climb();
+      if (!btn) break;
+      fireEvent.click(btn);
+    }
+    expect(screen.getByText(/551 \/ 551/)).toBeInTheDocument();
   });
 });

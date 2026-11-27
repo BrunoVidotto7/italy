@@ -6,7 +6,7 @@ import { TavolaIFede } from '../TavolaIFede';
 function renderHero(onStartReading = vi.fn()) {
   return {
     onStartReading,
-    ...render(<TavolaIFede scrollProgress={0} onStartReading={onStartReading} />),
+    ...render(<TavolaIFede revealed={true} scrollProgress={0} onStartReading={onStartReading} />),
   };
 }
 

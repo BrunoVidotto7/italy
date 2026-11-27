@@ -57,19 +57,20 @@ function DishCard({
         <h3 className="font-display text-lg text-[var(--color-ink-display)]">{dish.italianName}</h3>
         <span className="stamp">{dish.origin}</span>
       </div>
-      <figcaption className="font-sans text-sm leading-[1.5] text-[var(--color-ink-muted)]">
-        {dish.fact}
-      </figcaption>
       {selectable && (
         <button
           type="button"
           aria-pressed={selected}
+          aria-label={`Quero ${dish.italianName}`}
           onClick={onToggle}
-          className="btn-chip mt-1 self-start"
+          className="btn-chip mt-1 min-h-[44px] self-start"
         >
           Quero este
         </button>
       )}
+      <figcaption className="font-sans text-sm leading-[1.5] text-[var(--color-ink-muted)]">
+        {dish.fact}
+      </figcaption>
     </figure>
   );
 }

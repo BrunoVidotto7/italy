@@ -1,9 +1,10 @@
 import { type JSX, useState } from 'react';
 import { CHAPTERS } from '../../content/chapters';
 import { SanPietroCanvas } from '../SanPietroCanvas';
-import { PrayerMargins } from '../fede/PrayerMargins';
+import { PrayerMargins, PrayerMarginsMobile } from '../fede/PrayerMargins';
 
 export interface TavolaIFedeProps {
+  revealed: boolean;
   scrollProgress: number;
   onStartReading: () => void;
 }
@@ -14,7 +15,11 @@ const CHAPTER_I = CHAPTERS[0];
  * Opening hero (Tavola I): a hand-inked St Peter's study in warm sepia,
  * prayer annotations in the margins and a dome the family can light.
  */
-export function TavolaIFede({ scrollProgress, onStartReading }: TavolaIFedeProps): JSX.Element {
+export function TavolaIFede({
+  revealed,
+  scrollProgress,
+  onStartReading,
+}: TavolaIFedeProps): JSX.Element {
   const [lit, setLit] = useState(false);
 
   return (
@@ -26,12 +31,12 @@ export function TavolaIFede({ scrollProgress, onStartReading }: TavolaIFedeProps
       <div aria-hidden="true" className="paper-grain absolute inset-0 z-0" />
 
       <div className="pointer-events-none absolute inset-0 z-0">
-        <SanPietroCanvas lit={lit} scrollProgress={scrollProgress} />
+        <SanPietroCanvas lit={lit} scrollProgress={scrollProgress} revealed={revealed} />
       </div>
 
       <PrayerMargins />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-8">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
           <span className="codex-eyebrow text-[var(--color-ink-muted)]">
             TAVOLA {CHAPTER_I.roman} · FEDE
@@ -73,6 +78,7 @@ export function TavolaIFede({ scrollProgress, onStartReading }: TavolaIFedeProps
         </div>
 
         <footer className="flex flex-col gap-3 border-t border-[var(--color-rule)] pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <PrayerMarginsMobile />
           <p className="max-w-lg font-sans text-sm leading-[1.55] text-[var(--color-ink-muted)]">
             {CHAPTER_I.prose[0]}
           </p>

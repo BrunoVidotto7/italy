@@ -112,7 +112,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     subtitle: 'do arco flaviano ao óculo do Panteão, das fontes barrocas às ruelas de Trastevere',
     coordinates: '41°53′25″N · 12°29′32″E — ROMA',
     prose: [
-      'Roma é a cidade onde cada esquina tem duas mil anos de história e uma fonte para jogar moeda. O Coliseu impressiona pelo tamanho; o Panteão, pelo buraco mágico no teto.',
+      'Roma é a cidade onde cada esquina tem dois mil anos de história e uma fonte para jogar moeda. O Coliseu impressiona pelo tamanho; o Panteão, pelo buraco mágico no teto.',
       'Entre uma praça e outra, a família descobre que a melhor parte de Roma caminha devagar: ruelas ocre de Trastevere, mosaicos dourados nas basílicas e gelato em cada parada.',
     ],
   },
@@ -136,14 +136,14 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     slug: 'venezia',
     navLabel: 'IV · Venezia',
     italianTitle: 'VENEZIA · LA LAGUNA',
-    portugueseTitle: 'Geometria Suspensa sobre a Água',
+    portugueseTitle: 'A Cidade sobre a Água',
     subtitle:
       'fundações submersas, o rendilhado de San Marco, o arco de Rialto e o silêncio das calli',
     coordinates: '45°26′15″N · 12°20′09″E — VENEZIA',
     prose: [
-      'Tudo o que parece leveza na superfície do Grande Canal repousa sobre milhões de estacas de lariço e amieiro cravadas na lama da laguna, petrificadas pela ausência de oxigênio sob uma base contínua de pedra da Ístria.',
-      'Em San Marco, o Palazzo Ducale inverte a lógica clássica ao apoiar um volume rosado de mármore de Verona sobre duas galerias rendilhadas de arcos ogivais, enquanto a Ponte di Rialto vence o canal em um único arco abatido ancorado sobre doze mil estacas de olmo.',
-      'Bastam dois desvios fora do fluxo principal para a cidade revelar sua intimidade: pequenas pontes de pedra clara sobre rios imóveis, fachadas de tijolo gasto e reflexos dourados nas calli silenciosas de Dorsoduro.',
+      'Veneza não tem carro, não tem rua direita e não tem pressa — só pontes, canais e a melhor foto de família em cada curva.',
+      'A cidade inteira flutua sobre milhões de estacas fincadas na lama da laguna. Em San Marco, o ouro dos mosaicos acende quando a luz entra.',
+      'O programa oficial da família: se perder de propósito nas calli, parar para cicchetti e voltar pra casa contando gôndolas.',
     ],
   },
   {
@@ -153,7 +153,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     navLabel: 'V · La Tavola',
     italianTitle: 'LA TAVOLA',
     portugueseTitle: 'A Mesa Italiana',
-    subtitle: 'carbonara, lasanha, pizza, gelato e a regra do cappuccino',
+    subtitle: 'gôndolas, ouro de San Marco e o labirinto das calli',
     coordinates: '41°54′N · 12°29′E — LA TAVOLA',
     prose: [
       'Na Itália, a mesa é o monumento que se renova três vezes ao dia. Cada cidade defende seu prato com o orgulho de quem defende uma catedral.',

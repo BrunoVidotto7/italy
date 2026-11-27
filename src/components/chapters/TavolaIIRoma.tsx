@@ -84,6 +84,17 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     note: 'Fontana di Trevi: o aqueduto Aqua Virgo ainda alimenta a água que cai sobre o travertino — e a tradição manda jogar uma moeda para garantir a volta. A família já treinou o arremesso.',
   },
   {
+    id: 'trastevere',
+    buttonLabel: 'III. Trastevere',
+    captionTitle: 'Prancha II.D · Trastevere',
+    captionDetail: 'Sampietrini & Luz Ocre',
+    imageSrc: CHAPTER_IMAGES.romaTrastevere,
+    imageAlt:
+      'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
+    coordinates: '41°53′21″N · 12°28′15″E',
+    note: 'Trastevere: do outro lado do Tibre, o bairro das ruelas ocre, da hera nos muros e dos cafés lentos — onde a família vai querer morar por uma tarde.',
+  },
+  {
     id: 'maggiore',
     buttonLabel: 'IV. Santa Maria Maggiore',
     captionTitle: 'Prancha II.E · Santa Maria Maggiore',
@@ -113,17 +124,6 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     coordinates: '41°53′22″N · 12°28′13″E',
     note: 'Santa Maria in Trastevere: a igreja do bairro, com mosaicos dourados na fachada que acendem no fim da tarde — o ponto de encontro perfeito antes do jantar na praça.',
   },
-  {
-    id: 'trastevere',
-    buttonLabel: 'III. Trastevere',
-    captionTitle: 'Prancha II.D · Trastevere',
-    captionDetail: 'Sampietrini & Luz Ocre',
-    imageSrc: CHAPTER_IMAGES.romaTrastevere,
-    imageAlt:
-      'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
-    coordinates: '41°53′21″N · 12°28′15″E',
-    note: 'Trastevere: do outro lado do Tibre, o bairro das ruelas ocre, da hera nos muros e dos cafés lentos — onde a família vai querer morar por uma tarde.',
-  },
 ];
 
 const PANTHEON_LEDGER: readonly StudyLedgerRow[] = [
@@ -146,10 +146,11 @@ function TreviWish(): JSX.Element {
   const [wishIndex, setWishIndex] = useState<number | null>(null);
   const [tossing, setTossing] = useState(false);
   const coinRef = useRef<HTMLSpanElement>(null);
+  const tweenRef = useRef<ReturnType<typeof gsap.to> | null>(null);
 
   useEffect(
     () => () => {
-      gsap.killTweensOf?.(coinRef.current);
+      tweenRef.current?.kill();
     },
     [],
   );
@@ -167,10 +168,10 @@ function TreviWish(): JSX.Element {
     const coin = coinRef.current;
     if (coin) {
       gsap.set(coin, { x: 0, y: 0, opacity: 1, rotation: 0 });
-      gsap.to(coin, {
+      tweenRef.current = gsap.to(coin, {
         keyframes: [
-          { x: 90, y: -70, rotation: 240, duration: 0.45, ease: 'power1.out' },
-          { x: 170, y: 10, rotation: 540, opacity: 0, duration: 0.45, ease: 'power1.in' },
+          { x: -60, y: -120, rotation: 240, duration: 0.45, ease: 'power1.out' },
+          { x: -140, y: -30, rotation: 540, opacity: 0, duration: 0.45, ease: 'power1.in' },
         ],
         onComplete: () => {
           reveal();
@@ -192,11 +193,14 @@ function TreviWish(): JSX.Element {
         <button type="button" onClick={toss} disabled={tossing} className="btn-chip">
           Jogue a moeda
         </button>
-        <span ref={coinRef} aria-hidden="true" className="inline-block text-lg opacity-0">
-          🪙
+        <span ref={coinRef} aria-hidden="true" className="inline-flex opacity-0">
+          <svg width="18" height="18" viewBox="0 0 18 18" role="presentation">
+            <circle cx="9" cy="9" r="8" fill="#d8a23f" stroke="#8a6420" strokeWidth="1.5" />
+            <circle cx="9" cy="9" r="4.5" fill="none" stroke="#8a6420" strokeWidth="1" />
+          </svg>
         </span>
       </div>
-      <p aria-live="polite" className="font-sans text-sm text-[var(--color-sienna)]">
+      <p className="font-sans text-sm text-[var(--color-sienna)]">
         {wishIndex !== null ? `Desejo: ${TREVI_WISHES[wishIndex]}` : ''}
       </p>
     </div>

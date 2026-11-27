@@ -5,15 +5,21 @@ import { buildSanPietroSegments, visibleSegmentCount } from '../lib/sanPietroGeo
 const DRAW_MS = 2500;
 
 export interface SanPietroCanvasProps {
+  revealed?: boolean;
   lit: boolean;
   scrollProgress: number;
 }
 
 /** Hand-inked St Peter's study: dome, façade, colonnade arms and obelisk drawn progressively. */
-export function SanPietroCanvas({ lit, scrollProgress }: SanPietroCanvasProps): JSX.Element {
+export function SanPietroCanvas({
+  lit,
+  scrollProgress,
+  revealed = true,
+}: SanPietroCanvasProps): JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const litRef = useRef(lit);
   const scrollRef = useRef(scrollProgress);
+  const revealedRef = useRef(revealed);
   const progressRef = useRef(0);
   const drawRef = useRef<() => void>(() => {});
 
@@ -44,6 +50,8 @@ export function SanPietroCanvas({ lit, scrollProgress }: SanPietroCanvasProps): 
       ctx.scale?.(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
+      ctx.translate(0, scrollRef.current * height * 0.08);
+
       const cx = width / 2;
       const cy = 0.4 * height;
       if (litRef.current) {
@@ -59,7 +67,6 @@ export function SanPietroCanvas({ lit, scrollProgress }: SanPietroCanvasProps): 
         }
       }
 
-      ctx.translate(0, scrollRef.current * height * 0.08);
       const segments = buildSanPietroSegments(width, height);
       const count = visibleSegmentCount(segments.length, progressRef.current);
       ctx.strokeStyle = 'rgba(58,50,38,0.82)';
@@ -79,7 +86,7 @@ export function SanPietroCanvas({ lit, scrollProgress }: SanPietroCanvasProps): 
     const stopObserving = observeCanvasResize(canvas, draw);
 
     let raf = 0;
-    if (!reduced) {
+    if (!reduced && revealedRef.current) {
       const start = performance.now();
       const tick = (t: number) => {
         progressRef.current = Math.min(1, (t - start) / DRAW_MS);
@@ -95,7 +102,7 @@ export function SanPietroCanvas({ lit, scrollProgress }: SanPietroCanvasProps): 
       cancelAnimationFrame(raf);
       stopObserving();
     };
-  }, []);
+  }, [revealed]);
 
   useEffect(() => {
     drawRef.current();

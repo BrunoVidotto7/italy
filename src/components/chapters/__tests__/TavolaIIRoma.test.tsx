@@ -21,6 +21,7 @@ const ROMA = CHAPTERS[1];
 describe('Tavola II (Roma)', () => {
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
   });
 
   it('renders TAVOLA II, Colosseum photograph, elevation SVG with drawable paths, and 3 order buttons', () => {
@@ -112,6 +113,8 @@ describe('Tavola II (Roma)', () => {
     ).toBeGreaterThanOrEqual(6);
     const { container } = render(<TavolaIIRoma />);
     expect(container.querySelectorAll('.postcard').length).toBe(6);
+    const selected = container.querySelectorAll(".postcard[data-selected='true']");
+    expect(selected.length).toBe(1);
   });
 
   it('shows a wish in the live region under reduced motion when the coin is tossed', () => {

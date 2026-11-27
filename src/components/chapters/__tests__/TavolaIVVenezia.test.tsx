@@ -2,7 +2,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TavolaIVVenezia } from '../TavolaIVVenezia';
 
 function stubReducedMotion(reduced: boolean) {
@@ -22,6 +21,7 @@ const VENEZIA = CHAPTERS[3];
 describe('TavolaIVVenezia', () => {
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
   });
 
   it('renders TAVOLA IV with Grand Canal, 3 landmark plates, foundation & Rialto SVGs, and spoiler-free copy', () => {
@@ -123,18 +123,28 @@ describe('TavolaIVVenezia', () => {
     expect(screen.getByTestId('gondola')).toBeInTheDocument();
   });
 
-  it('creates no ScrollTrigger under reduced motion and reverts context on unmount', () => {
+  it('creates a scrubbed ScrollTrigger across the full track when motion is allowed', () => {
+    stubReducedMotion(false);
+    const fromToSpy = vi.spyOn(gsap, 'fromTo').mockReturnValue({} as never);
+    render(<TavolaIVVenezia />);
+    const call = fromToSpy.mock.calls[0];
+    const vars = call?.[2] as { scrollTrigger?: { scrub?: boolean; trigger?: unknown } };
+    expect(vars.scrollTrigger?.scrub).toBe(true);
+    expect(vars.scrollTrigger?.trigger).toBeTruthy();
+    expect(
+      (vars as { scrollTrigger?: { invalidateOnRefresh?: boolean } }).scrollTrigger
+        ?.invalidateOnRefresh,
+    ).toBe(true);
+    fromToSpy.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
+  it('creates no ScrollTrigger under reduced motion', () => {
     stubReducedMotion(true);
-    const createSpy = vi.spyOn(ScrollTrigger, 'create');
-    const revertSpy = vi.fn();
-    const contextSpy = vi.spyOn(gsap, 'context').mockReturnValue({
-      revert: revertSpy,
-    } as unknown as gsap.Context);
-    const { unmount } = render(<TavolaIVVenezia />);
-    expect(createSpy).not.toHaveBeenCalled();
-    unmount();
-    expect(revertSpy).toHaveBeenCalled();
-    contextSpy.mockRestore();
+    const fromToSpy = vi.spyOn(gsap, 'fromTo');
+    render(<TavolaIVVenezia />);
+    expect(fromToSpy).not.toHaveBeenCalled();
+    fromToSpy.mockRestore();
     vi.unstubAllGlobals();
   });
 });

@@ -28,7 +28,7 @@ const STUDY_PLATES = (
 
 /**
  * Root Codex Italiae application orchestrating the codex preloader curtain,
- * Lenis smooth scrolling, persistent editorial chrome, all seven architectural plates
+ * Lenis smooth scrolling, persistent editorial chrome, the six family tavole
  * plus the epilogue invite, and GSAP ScrollTrigger choreography.
  */
 export function App(): JSX.Element {
@@ -106,6 +106,7 @@ export function App(): JSX.Element {
 
         <main ref={mainRef}>
           <TavolaIFede
+            revealed={isReady}
             scrollProgress={heroProgress}
             onStartReading={() => scrollToSection('roma')}
           />

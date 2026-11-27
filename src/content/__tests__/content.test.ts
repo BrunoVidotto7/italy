@@ -38,6 +38,31 @@ describe('content configuration and local image manifest', () => {
       expect(size).toBeLessThan(400_000);
       expect(credits, `no credit for ${url}`).toContain(url.replace('/images/', ''));
     }
+    const totalBytes = ALL_PRELOAD_IMAGES.reduce(
+      (sum, url) => sum + statSync(resolve(process.cwd(), 'public', url.slice(1))).size,
+      0,
+    );
+    expect(totalBytes).toBeLessThan(6_000_000);
+  });
+
+  it('each CREDITS row has a non-empty author, an https URL and an allowed licence', () => {
+    const credits = readFileSync(resolve(process.cwd(), 'public/images/CREDITS.md'), 'utf8');
+    const allowed =
+      /^(CC0 1\.0|CC BY \d\.\d|CC BY-SA \d\.\d|Pexels License|Unsplash License|Public Domain)$/;
+    const rows = credits
+      .split('\n')
+      .filter((l) => l.startsWith('| ') && !l.includes('---') && !l.includes('| File'));
+    expect(rows.length).toBe(34);
+    for (const row of rows) {
+      const cells = row
+        .split('|')
+        .map((c) => c.trim())
+        .filter(Boolean);
+      expect(cells.length).toBe(4);
+      expect(cells[1].length).toBeGreaterThan(0);
+      expect(cells[2]).toMatch(/^https:\/\//);
+      expect(cells[3]).toMatch(allowed);
+    }
   });
 });
 

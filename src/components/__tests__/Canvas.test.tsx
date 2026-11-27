@@ -69,7 +69,7 @@ describe('canvas rendering contracts', () => {
     expect(strokes).toBeGreaterThan(40);
     expect(frames.size).toBeLessThanOrEqual(1);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"e7ce40e99619acfc10e1ee893c09a07e9f705f69cf616c22921f0b34e6b83dd7"`,
+      `"62cc8fad8c8c15f039c48a13be8f5bdb7c4b7e6f5451fcf26a611bc41549c9db"`,
     );
   });
 
