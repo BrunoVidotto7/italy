@@ -1,9 +1,12 @@
-import { type JSX, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
 import { type ClassicalOrder, ColosseumElevation } from '../svg/ColosseumElevation';
 import { PantheonSection } from '../svg/PantheonSection';
+import { prefersReducedMotion } from '../../lib/reducedMotion';
+import { pickWishIndex, TREVI_WISHES } from '../../lib/treviWishes';
 
 interface OrderMeta {
   readonly id: ClassicalOrder;
@@ -14,7 +17,8 @@ interface OrderMeta {
   readonly note: string;
 }
 
-type RomaPlaceId = 'pantheon' | 'trevi' | 'trastevere';
+type RomaPlaceId =
+  'pantheon' | 'trevi' | 'trastevere' | 'maggiore' | 'laterano' | 'santaMariaTrastevere';
 
 interface RomaGalleryPlace {
   readonly id: RomaPlaceId;
@@ -36,7 +40,7 @@ const CLASSICAL_ORDERS: readonly OrderMeta[] = [
     heading: 'Ordem Dórica — Primeiro Pavimento',
     height: '10,50 m',
     proportion: 'Razão 1 : 8',
-    note: 'Ordem Dórica: primeiro pavimento de sustentação em travertino maciço, com meias-colunas toscanas austeras que conduzem o empuxo dos oitenta arcos térreos diretamente às fundações.',
+    note: 'O térreo que segura tudo: oitenta arcos de travertino onde a família inteira cabe na foto — e ainda sobra arco.',
   },
   {
     id: 'jonico',
@@ -44,7 +48,7 @@ const CLASSICAL_ORDERS: readonly OrderMeta[] = [
     heading: 'Ordem Jônica — Segundo Pavimento',
     height: '11,85 m',
     proportion: 'Razão 1 : 9',
-    note: 'Ordem Jônica: segundo pavimento de ritmo intermediário, marcado pelas volutas espiraladas dos capitéis jônicos que emolduravam estátuas clássicas em cada vão arqueado.',
+    note: 'O andar das volutas enroladas: cada vão arqueado já guardou uma estátua — hoje guarda turistas apontando para cima.',
   },
   {
     id: 'corintio',
@@ -52,7 +56,7 @@ const CLASSICAL_ORDERS: readonly OrderMeta[] = [
     heading: 'Ordem Coríntia — Terceiro Pavimento',
     height: '11,55 m',
     proportion: 'Razão 1 : 10',
-    note: 'Ordem Coríntia: terceiro pavimento de máxima esbeltez clássica, com capitéis foliáceos e pilastras superiores que aliviam o peso visual da fachada antes do coroamento em ático.',
+    note: 'O andar mais elegante, de capitéis com folhas esculpidas — o andar de cima que emoldura as fotos de família.',
   },
 ];
 
@@ -66,7 +70,7 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     imageAlt:
       'Interior do Panteão em Roma com cúpula em caixotões e feixe de luz entrando pelo óculo zenital',
     coordinates: '41°53′55″N · 12°28′36″E',
-    note: 'Panteão: erguido sob Adriano em 125 d.C., sua rotunda inscreve uma esfera perfeita de 43,3 metros de diâmetro. O óculo aberto ao céu transforma o próprio movimento do sol em relógio arquitetônico sobre os mármores polidos.',
+    note: 'Panteão: uma esfera perfeita de 43,3 metros escondida dentro de uma igreja. Criança grande e criança pequena fazem a mesma pergunta: e quando chove, entra água pelo buraco no teto? Entra — e escorre pelo piso.',
   },
   {
     id: 'trevi',
@@ -77,7 +81,37 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     imageAlt:
       'Fontana di Trevi em Roma ao amanhecer com água turquesa jorrando sobre o travertino barroco esculpido',
     coordinates: '41°54′03″N · 12°29′00″E',
-    note: 'Fontana di Trevi: desenhada por Nicola Salvi como um teatro hidráulico encostado ao Palazzo Poli, onde o antigo aqueduto romano Aqua Virgo encontra o travertino em movimento perpétuo sob a luz silenciosa da manhã.',
+    note: 'Fontana di Trevi: o aqueduto Aqua Virgo ainda alimenta a água que cai sobre o travertino — e a tradição manda jogar uma moeda para garantir a volta. A família já treinou o arremesso.',
+  },
+  {
+    id: 'maggiore',
+    buttonLabel: 'IV. Santa Maria Maggiore',
+    captionTitle: 'Prancha II.E · Santa Maria Maggiore',
+    captionDetail: 'Mosaicos Dourados',
+    imageSrc: CHAPTER_IMAGES.romaMaggiore,
+    imageAlt: 'Fachada e campanário da Basílica de Santa Maria Maggiore em Roma ao entardecer',
+    coordinates: '41°53′51″N · 12°29′55″E',
+    note: 'Santa Maria Maggiore: uma das quatro basílicas maiores, com mosaicos dourados do século V brilhando sobre o altar. Dizem que a planta da igreja foi traçada sobre neve caída em pleno verão romano.',
+  },
+  {
+    id: 'laterano',
+    buttonLabel: 'V. São João de Latrão',
+    captionTitle: 'Prancha II.F · São João de Latrão',
+    captionDetail: 'A Mãe das Igrejas',
+    imageSrc: CHAPTER_IMAGES.romaLaterano,
+    imageAlt: 'Fachada branca da Basílica de São João de Latrão com estátuas no topo',
+    coordinates: '41°53′10″N · 12°30′20″E',
+    note: 'São João de Latrão: é a catedral de Roma — mais antiga que São Pedro e oficialmente a "mãe de todas as igrejas". As estátuas gigantes no telhado parecem acenar para quem chega.',
+  },
+  {
+    id: 'santaMariaTrastevere',
+    buttonLabel: 'VI. Santa Maria in Trastevere',
+    captionTitle: 'Prancha II.G · Sta. Maria in Trastevere',
+    captionDetail: 'Mosaico da Fachada',
+    imageSrc: CHAPTER_IMAGES.romaSantaMariaTrastevere,
+    imageAlt: 'Fachada da igreja de Santa Maria in Trastevere com mosaicos dourados ao entardecer',
+    coordinates: '41°53′22″N · 12°28′13″E',
+    note: 'Santa Maria in Trastevere: a igreja do bairro, com mosaicos dourados na fachada que acendem no fim da tarde — o ponto de encontro perfeito antes do jantar na praça.',
   },
   {
     id: 'trastevere',
@@ -88,18 +122,17 @@ const ROMA_GALLERY_PLACES: readonly RomaGalleryPlace[] = [
     imageAlt:
       'Ruela silenciosa em Trastevere em Roma com fachadas ocre, venezianas escuras e pavimentação em pedra',
     coordinates: '41°53′21″N · 12°28′15″E',
-    note: 'Trastevere: além do Tibre, a escala monumental cede lugar a vielas estreitas de sampietrini, hera subindo por muros de cal ocre, venezianas de madeira e cafés onde a tarde romana esfria devagar.',
+    note: 'Trastevere: do outro lado do Tibre, o bairro das ruelas ocre, da hera nos muros e dos cafés lentos — onde a família vai querer morar por uma tarde.',
   },
 ];
 
 const PANTHEON_LEDGER: readonly StudyLedgerRow[] = [
-  { label: 'Diâmetro & Altura', value: '43,3 m · Esfera perfeita inscrita (1 : 1)' },
-  { label: 'Óculo Zenital', value: '8,7 m de abertura direta ao céu e à luz solar' },
-  {
-    label: 'Concreto Graduado',
-    value: 'Do travertino pesado na base à pedra-pomes leve na coroa',
-  },
+  { label: 'Diâmetro & Altura', value: '43,3 m — a esfera escondida dentro da igreja' },
+  { label: 'Óculo', value: 'O único "buraco no teto" que os romanos adoram' },
+  { label: 'Curiosidade', value: 'Chove dentro? Entra — e escorre pelo piso inclinado' },
 ];
+
+const TILTS = ['-2deg', '1.4deg', '-1deg', '2deg', '-1.6deg', '1.1deg'] as const;
 
 function findOrderMeta(activeOrder: ClassicalOrder): OrderMeta {
   return CLASSICAL_ORDERS.find((order) => order.id === activeOrder) ?? CLASSICAL_ORDERS[0];
@@ -107,6 +140,67 @@ function findOrderMeta(activeOrder: ClassicalOrder): OrderMeta {
 
 function findRomaPlace(activePlaceId: RomaPlaceId): RomaGalleryPlace {
   return ROMA_GALLERY_PLACES.find((place) => place.id === activePlaceId) ?? ROMA_GALLERY_PLACES[0];
+}
+
+function TreviWish(): JSX.Element {
+  const [wishIndex, setWishIndex] = useState<number | null>(null);
+  const [tossing, setTossing] = useState(false);
+  const coinRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(
+    () => () => {
+      gsap.killTweensOf?.(coinRef.current);
+    },
+    [],
+  );
+
+  const toss = () => {
+    if (tossing) {
+      return;
+    }
+    const reveal = () => setWishIndex((prev) => pickWishIndex(prev, Math.random));
+    if (prefersReducedMotion()) {
+      reveal();
+      return;
+    }
+    setTossing(true);
+    const coin = coinRef.current;
+    if (coin) {
+      gsap.set(coin, { x: 0, y: 0, opacity: 1, rotation: 0 });
+      gsap.to(coin, {
+        keyframes: [
+          { x: 90, y: -70, rotation: 240, duration: 0.45, ease: 'power1.out' },
+          { x: 170, y: 10, rotation: 540, opacity: 0, duration: 0.45, ease: 'power1.in' },
+        ],
+        onComplete: () => {
+          reveal();
+          setTossing(false);
+        },
+      });
+    } else {
+      reveal();
+      setTossing(false);
+    }
+  };
+
+  return (
+    <div className="mt-4 flex flex-col gap-3 border-t border-[var(--color-rule-soft)] pt-3">
+      <p className="font-serif-italic text-sm text-[var(--color-ink-muted)]">
+        Moeda com a mão direita, por cima do ombro esquerdo.
+      </p>
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={toss} disabled={tossing} className="btn-chip">
+          Jogue a moeda
+        </button>
+        <span ref={coinRef} aria-hidden="true" className="inline-block text-lg opacity-0">
+          🪙
+        </span>
+      </div>
+      <p aria-live="polite" className="font-sans text-sm text-[var(--color-sienna)]">
+        {wishIndex !== null ? `Desejo: ${TREVI_WISHES[wishIndex]}` : ''}
+      </p>
+    </div>
+  );
 }
 
 function RomaLandmarksGallery(): JSX.Element {
@@ -117,14 +211,14 @@ function RomaLandmarksGallery(): JSX.Element {
     <div className="flex flex-col gap-6 border-t border-[var(--color-rule)] pt-10">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="codex-eyebrow text-[var(--color-sienna)]">
-          Caderno de Roma · Do Panteão às Ruelas de Trastevere
+          Álbum de Roma · Igrejas, Fontes e Becos
         </span>
         <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-          4 Estudos Visuais da Cidade
+          6 Postais para o Álbum da Família
         </span>
       </div>
 
-      <StudyGallery places={ROMA_GALLERY_PLACES} activePlaceId={activePlaceId} />
+      <StudyGallery places={ROMA_GALLERY_PLACES} activePlaceId={activePlaceId} tilts={TILTS} />
 
       <div className="grid grid-cols-1 gap-6 pt-2 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-5">
@@ -166,6 +260,7 @@ function RomaLandmarksGallery(): JSX.Element {
           <p className="mt-3 font-sans text-sm leading-[1.65] text-[var(--color-ink)]">
             {currentPlace.note}
           </p>
+          {currentPlace.id === 'trevi' && <TreviWish />}
         </article>
       </div>
     </div>
@@ -179,17 +274,16 @@ function RomaPantheonStudy(): JSX.Element {
     <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-rule)] pt-10 lg:grid-cols-12 lg:items-center">
       <div className="flex flex-col gap-5 lg:col-span-5">
         <span className="codex-eyebrow text-[var(--color-sienna)]">
-          ESTUDO GEOMÉTRICO · ROTUNDA DO PANTEÃO
+          O PANTEÃO · A ESFERA ESCONDIDA
         </span>
 
         <h3 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.06] font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
-          A Esfera Perfeita sob o Óculo Aberto
+          A esfera perfeita sob o buraco no teto
         </h3>
 
         <p className="font-sans text-sm leading-[1.68] text-[var(--color-ink-muted)]">
-          Ainda hoje a maior cúpula de concreto não armado do mundo, o Panteão equilibra o peso
-          lateral graduando seus agregados de baixo para cima e substituindo a chave da abóbada por
-          um anel luminoso aberto diretamente para o céu de Roma.
+          A igreja mais antiga que ainda deixa todo mundo de queixo caído: a cúpula esconde uma
+          esfera inteira lá dentro, e o buraco no topo deixa o sol desenhar as horas no mármore.
         </p>
 
         <StudyLedger
@@ -205,7 +299,7 @@ function RomaPantheonStudy(): JSX.Element {
             onClick={() => setShowSphere((current) => !current)}
             className="btn-chip"
           >
-            Traçar Esfera Inscrita
+            Revelar a esfera escondida
           </button>
         </div>
 
@@ -215,12 +309,10 @@ function RomaPantheonStudy(): JSX.Element {
               data-testid="pantheon-sphere-note"
               className="border border-[var(--color-sienna)]/40 bg-[var(--color-travertine)]/25 p-4"
             >
-              <p className="codex-eyebrow text-[var(--color-sienna)]">
-                Proporção 1:1 · Luz Solar Zenital
-              </p>
+              <p className="codex-eyebrow text-[var(--color-sienna)]">A esfera de 43,3 metros</p>
               <p className="mt-2 font-sans text-sm leading-[1.6] text-[var(--color-ink)]">
-                O círculo inscrito toca o pavimento de mármore e a borda interna do óculo sem
-                sobras: altura total e diâmetro coincidem exatamente em 43,3 metros.
+                A esfera inscrita toca o chão e a borda do óculo ao mesmo tempo — altura e diâmetro
+                são os mesmos 43,3 metros. Roma resolveu isso há quase dois mil anos.
               </p>
             </aside>
           )}
@@ -231,10 +323,10 @@ function RomaPantheonStudy(): JSX.Element {
         <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-soft)] pb-2">
             <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-              Corte da Rotunda · Caixotões &amp; Óculo
+              O corte da cúpula, para ver por dentro
             </span>
             <span className="codex-eyebrow text-[var(--color-sienna)]">
-              {showSphere ? 'ESFERA 1:1 ATIVA' : 'CORTE ESTRUTURAL'}
+              {showSphere ? 'ESFERA REVELADA' : 'CORTE DA CÚPULA'}
             </span>
           </div>
 
@@ -284,8 +376,8 @@ export function TavolaIIRoma(): JSX.Element {
                 />
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-                <span>Prancha II.A · Anfiteatro Flaviano · 72–80 d.C.</span>
-                <span>Travertino · Tufo · Concreto Romano</span>
+                <span>Postal II.A · O Coliseu · 72–80 d.C.</span>
+                <span>A arena dos gladiadores — parada nº 1 da família</span>
               </figcaption>
             </figure>
           </div>
@@ -317,20 +409,20 @@ export function TavolaIIRoma(): JSX.Element {
           <div className="border border-[var(--color-rule)] bg-[var(--color-travertine)]/25 p-4 sm:p-6 lg:col-span-7">
             <div className="mb-3 flex items-center justify-between border-b border-[var(--color-rule-soft)] pb-2">
               <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                Estudo de Elevação · Três Ordens
+                Os Três Andares do Coliseu
               </span>
-              <span className="codex-eyebrow text-[var(--color-sienna)]">Escala Gráfica 1:200</span>
+              <span className="codex-eyebrow text-[var(--color-sienna)]">
+                Subir até o terceiro andar, se as pernas deixarem
+              </span>
             </div>
             <ColosseumElevation activeOrder={activeOrder} />
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5">
             <div>
-              <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                Gramática Estrutural
-              </span>
+              <span className="codex-eyebrow text-[var(--color-ink-muted)]">Escolha um Andar</span>
               <h3 className="font-display mt-2 text-2xl font-semibold tracking-[-0.005em] text-[var(--color-ink-display)]">
-                Selecione uma Ordem Clássica
+                Três andares, três estilos de coluna
               </h3>
             </div>
 

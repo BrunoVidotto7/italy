@@ -112,9 +112,8 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     subtitle: 'do arco flaviano ao óculo do Panteão, das fontes barrocas às ruelas de Trastevere',
     coordinates: '41°53′25″N · 12°29′32″E — ROMA',
     prose: [
-      'Em Roma, a arquitetura não disfarça o peso do mundo; ela o transforma em ritmo. No Anfiteatro Flaviano, oitenta arcos repetidos por pavimento conduzem a carga da pedra em cadência rigorosa — da solidez dórica à esbeltez coríntia.',
-      'Sob a abóbada do Panteão, uma esfera perfeita de 43,3 metros em concreto aligeirado abre um óculo zenital de quase nove metros para o céu, fazendo a luz do sol desenhar as horas diretamente sobre o mármore antigo.',
-      'Fora dos eixos monumentais, Roma respira na escala do passo lento: água cristalina jorrando sobre o travertino barroco na Fontana di Trevi ao amanhecer e paredes ocre aquecidas pelo fim de tarde nos becos de paralelepípedo de Trastevere.',
+      'Roma é a cidade onde cada esquina tem duas mil anos de história e uma fonte para jogar moeda. O Coliseu impressiona pelo tamanho; o Panteão, pelo buraco mágico no teto.',
+      'Entre uma praça e outra, a família descobre que a melhor parte de Roma caminha devagar: ruelas ocre de Trastevere, mosaicos dourados nas basílicas e gelato em cada parada.',
     ],
   },
   {

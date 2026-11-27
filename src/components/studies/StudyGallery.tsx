@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import type { CSSProperties, JSX } from 'react';
 
 export interface StudyPlace {
   readonly id: string;
@@ -11,18 +11,20 @@ export interface StudyPlace {
 interface StudyGalleryProps {
   places: readonly StudyPlace[];
   activePlaceId: string;
+  tilts?: readonly string[];
 }
 
-export function StudyGallery({ places, activePlaceId }: StudyGalleryProps): JSX.Element {
+export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps): JSX.Element {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-      {places.map((place) => {
+      {places.map((place, index) => {
         const isSelected = place.id === activePlaceId;
         return (
           <figure
             key={place.id}
             data-selected={String(isSelected)}
-            className={`border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
+            style={tilts ? ({ '--tilt': tilts[index % tilts.length] } as CSSProperties) : undefined}
+            className={`postcard border bg-[var(--color-travertine)]/35 p-2.5 transition-colors duration-300 ${
               isSelected
                 ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
                 : 'border-[var(--color-rule)]'

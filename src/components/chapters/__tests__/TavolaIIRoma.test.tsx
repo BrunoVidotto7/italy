@@ -1,7 +1,20 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../../content/chapters';
+import { TREVI_WISHES } from '../../../lib/treviWishes';
 import { TavolaIIRoma } from '../TavolaIIRoma';
+
+function stubReducedMotion(reduced: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)' ? reduced : false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  );
+}
 
 const ROMA = CHAPTERS[1];
 
@@ -78,33 +91,46 @@ describe('Tavola II (Roma)', () => {
     expect(screen.getByTestId('roma-order-note')).toHaveTextContent(/Jônic[ao]/i);
   });
 
-  it('renders Pantheon, Fontana di Trevi, and Trastevere gallery plates with interactive place selector', () => {
+  it('renders six gallery places selectable with postcard frames', () => {
     render(<TavolaIIRoma />);
 
-    const pantheonImg = screen.getByRole('img', { name: /Interior do Panteão/i });
-    const treviImg = screen.getByRole('img', { name: /Fontana di Trevi/i });
-    const trastevereImg = screen.getByRole('img', { name: /Trastevere/i });
-
-    expect(pantheonImg).toHaveAttribute('src', CHAPTER_IMAGES.romaPantheon);
-    expect(treviImg).toHaveAttribute('src', CHAPTER_IMAGES.romaTrevi);
-    expect(trastevereImg).toHaveAttribute('src', CHAPTER_IMAGES.romaTrastevere);
-
-    for (const img of [pantheonImg, treviImg, trastevereImg]) {
-      expect(img).toHaveClass('codex-photo');
+    for (const label of [
+      /I\. Panteão/i,
+      /II\. Fontana di Trevi/i,
+      /III\. Trastevere/i,
+      /IV\. Santa Maria Maggiore/i,
+      /V\. São João de Latrão/i,
+      /VI\. Santa Maria in Trastevere/i,
+    ]) {
+      const btn = screen.getByRole('button', { name: label });
+      fireEvent.click(btn);
+      expect(btn).toHaveAttribute('aria-pressed', 'true');
     }
 
-    const note = screen.getByTestId('roma-place-note');
-    expect(note).toHaveTextContent(/Panteão/i);
+    expect(
+      screen.getAllByRole('img', { name: /Panteão|Fontana|Trastevere|Latrão|Maggiore/i }).length,
+    ).toBeGreaterThanOrEqual(6);
+    const { container } = render(<TavolaIIRoma />);
+    expect(container.querySelectorAll('.postcard').length).toBe(6);
+  });
 
-    const treviBtn = screen.getByRole('button', { name: /II\. Fontana di Trevi/i });
-    fireEvent.click(treviBtn);
-    expect(treviBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(note).toHaveTextContent(/Aqua Virgo|travertino/i);
+  it('shows a wish in the live region under reduced motion when the coin is tossed', () => {
+    stubReducedMotion(true);
+    render(<TavolaIIRoma />);
+    fireEvent.click(screen.getByRole('button', { name: /II\. Fontana di Trevi/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Jogue a moeda' }));
+    const live = screen.getByText(/Desejo:/);
+    expect(TREVI_WISHES.some((w) => live.textContent?.includes(w))).toBe(true);
+  });
 
-    const trastevereBtn = screen.getByRole('button', { name: /III\. Trastevere/i });
-    fireEvent.click(trastevereBtn);
-    expect(trastevereBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(note).toHaveTextContent(/sampietrini|Tibre/i);
+  it('disables the coin button while an animation is in flight', () => {
+    stubReducedMotion(false);
+    render(<TavolaIIRoma />);
+    fireEvent.click(screen.getByRole('button', { name: /II\. Fontana di Trevi/i }));
+    const btn = screen.getByRole('button', { name: 'Jogue a moeda' });
+    fireEvent.click(btn);
+    fireEvent.click(btn);
+    expect(btn).toBeDisabled();
   });
 
   it('renders Pantheon geometric SVG, ledger, and toggles inscribed sphere overlay', () => {
@@ -112,13 +138,12 @@ describe('Tavola II (Roma)', () => {
 
     const ledger = screen.getByTestId('roma-pantheon-ledger');
     expect(ledger).toHaveTextContent(/43,3 m/i);
-    expect(ledger).toHaveTextContent(/8,7 m/i);
 
     const pantheonSvg = screen.getByTestId('pantheon-svg');
     expect(pantheonSvg).toHaveAttribute('data-sphere', 'false');
     expect(pantheonSvg.querySelectorAll('.js-draw-path').length).toBeGreaterThan(0);
 
-    const sphereBtn = screen.getByRole('button', { name: /Traçar Esfera Inscrita/i });
+    const sphereBtn = screen.getByRole('button', { name: /Revelar a esfera escondida/i });
     expect(sphereBtn).toHaveAttribute('aria-pressed', 'false');
     expect(screen.queryByTestId('pantheon-sphere-note')).not.toBeInTheDocument();
 

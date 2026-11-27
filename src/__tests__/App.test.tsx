@@ -239,7 +239,7 @@ describe('App integration', () => {
       'III. Coríntio',
       'II. Fontana di Trevi',
       'III. Trastevere',
-      'Traçar Esfera Inscrita',
+      'Revelar a esfera escondida',
       'Aproximar o Instante',
       "Ver Abaixo da Linha d'Água",
       'II. Ponte di Rialto',
