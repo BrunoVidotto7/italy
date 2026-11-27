@@ -3,6 +3,7 @@ import {
   type JSX,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
+  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -201,6 +202,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
   const [naoPos, setNaoPos] = useState<Point | null>(null);
 
   const arenaRef = useRef<HTMLDivElement | null>(null);
+  const ticketRef = useRef<HTMLDivElement | null>(null);
   const simButtonRef = useRef<HTMLButtonElement | null>(null);
   const naoButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -226,6 +228,12 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
     setNaoPos(nextPos);
     setDodgeCount((count) => count + 1);
   };
+
+  useEffect(() => {
+    if (accepted) {
+      ticketRef.current?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+    }
+  }, [accepted]);
 
   const footnote = getDodgeFootnote(dodgeCount);
   const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion(), dodgeCount);
@@ -423,7 +431,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
         </svg>
 
         {accepted && (
-          <div className="epilogo-ticket z-10 mt-6 w-full">
+          <div ref={ticketRef} className="epilogo-ticket z-10 mt-6 w-full">
             <BoardingPass pass={PERSONAL_CONFIG.boardingPass} />
             <button type="button" onClick={onReplay} className="btn-sketch mx-auto mt-4 block">
               {PERSONAL_CONFIG.replayLabel}
