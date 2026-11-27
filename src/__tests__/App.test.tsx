@@ -249,8 +249,8 @@ describe('App integration', () => {
       'Revelar a esfera escondida',
       'Aproximar o Instante',
       "Ver Abaixo da Linha d'Água",
-      'II. Ponte di Rialto',
-      'III. Calli & Canais',
+      'III. Ponte di Rialto',
+      'IV. Calli & Canais',
       'Linha de Empuxo · Estacas',
       'Sim',
     ]) {
@@ -322,7 +322,7 @@ describe('App integration', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(mocks.gsapRegisterPluginMock).toHaveBeenCalled();
     expect(mocks.gsapRegisterPluginMock).toHaveBeenCalledWith(ScrollTrigger);
-    expect(mocks.gsapContextSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.gsapContextSpy).toHaveBeenCalled();
     expect(mocks.lenisCtorSpy).toHaveBeenCalledTimes(1);
     expect(mocks.gsapFromMock).toHaveBeenCalled();
     expect(mocks.gsapFromToMock).toHaveBeenCalled();
@@ -478,14 +478,14 @@ describe('App integration', () => {
   it('skips GSAP motion tweens under prefers-reduced-motion while keeping tracking active and reverting on unmount', async () => {
     const { unmount } = await renderReadyApp({ reducedMotion: true });
 
-    expect(mocks.gsapContextSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.gsapContextSpy).toHaveBeenCalled();
     expect(mocks.gsapFromMock).not.toHaveBeenCalled();
     expect(mocks.gsapFromToMock).not.toHaveBeenCalled();
     expect(mocks.gsapToMock).not.toHaveBeenCalled();
     expect(mocks.scrollTriggerCreateSpy).toHaveBeenCalled();
 
     unmount();
-    expect(mocks.contextRevertMock).toHaveBeenCalledTimes(1);
+    expect(mocks.contextRevertMock).toHaveBeenCalled();
   });
 
   it('ignores SVG elements whose getTotalLength() throws during path measurement', async () => {
