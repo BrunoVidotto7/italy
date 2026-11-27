@@ -112,8 +112,8 @@ describe('Tavola II (Roma)', () => {
       screen.getAllByRole('img', { name: /Panteão|Fontana|Trastevere|Latrão|Maggiore/i }).length,
     ).toBeGreaterThanOrEqual(6);
     const { container } = render(<TavolaIIRoma />);
-    expect(container.querySelectorAll('.postcard').length).toBe(6);
-    const selected = container.querySelectorAll(".postcard[data-selected='true']");
+    expect(container.querySelectorAll('figure.polaroid').length).toBe(6);
+    const selected = container.querySelectorAll("figure.polaroid[data-selected='true']");
     expect(selected.length).toBe(1);
   });
 

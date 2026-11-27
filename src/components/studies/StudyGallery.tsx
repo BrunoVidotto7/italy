@@ -1,5 +1,6 @@
-import type { CSSProperties, JSX } from 'react';
+import type { JSX } from 'react';
 import type { ResponsiveImage } from '../../content/chapters';
+import { Polaroid } from '../album/Polaroid';
 
 export interface StudyPlace {
   readonly id: string;
@@ -22,34 +23,19 @@ export function StudyGallery({ places, activePlaceId, tilts }: StudyGalleryProps
     >
       {places.map((place, index) => {
         const isSelected = place.id === activePlaceId;
+        const tilt = tilts ? parseFloat(tilts[index % tilts.length]) : index % 2 === 0 ? -2 : 2.5;
         return (
-          <figure
+          <Polaroid
             key={place.id}
-            data-selected={String(isSelected)}
-            style={tilts ? ({ '--tilt': tilts[index % tilts.length] } as CSSProperties) : undefined}
-            className={`postcard p-2.5 transition-colors duration-300 ${
-              isSelected
-                ? 'border-[var(--color-sienna)] bg-[var(--color-travertine)]/55'
-                : 'border-[var(--color-rule)]'
-            }`}
-          >
-            <div className="overflow-hidden">
-              <img
-                src={place.image.src}
-                srcSet={place.image.srcSet}
-                sizes={place.image.sizes}
-                alt={place.imageAlt}
-                className="codex-photo aspect-[3/4] w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule-soft)] pt-2 font-sans text-[11px] tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
-              <span className={isSelected ? 'text-[var(--color-sienna)]' : undefined}>
-                {place.captionTitle}
-              </span>
-              <span>{place.captionDetail}</span>
-            </figcaption>
-          </figure>
+            image={place.image}
+            alt={place.imageAlt}
+            caption={place.captionTitle}
+            detail={place.captionDetail}
+            tilt={tilt}
+            tape={index % 3 === 0 ? 'green' : index % 3 === 1 ? 'yellow' : 'pink'}
+            selected={isSelected}
+            dropGroup={places[0]?.id}
+          />
         );
       })}
     </div>

@@ -37,7 +37,7 @@ describe('TavolaIVVenezia', () => {
 
     const photo = screen.getByRole('img', { name: /Grande Canal em Veneza/i });
     expect(photo).toHaveAttribute('src', CHAPTER_IMAGES.veneziaCanal.src);
-    expect(photo).toHaveClass('codex-photo');
+    expect(photo).toHaveAttribute('srcset');
 
     const sanMarcoImg = screen.getByRole('img', { name: /Palazzo Ducale/i });
     const rialtoImg = screen.getByRole('img', { name: /Ponte di Rialto/i });
