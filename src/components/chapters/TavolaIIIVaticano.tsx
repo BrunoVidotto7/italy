@@ -1,4 +1,4 @@
-import { type JSX, useState } from 'react';
+import { type CSSProperties, type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
 import { StudyGallery } from '../studies/StudyGallery';
 import { StudyLedger, type StudyLedgerRow } from '../studies/StudyLedger';
@@ -154,7 +154,7 @@ function DomeClimb(): JSX.Element {
 
       <div className="lg:col-span-6">
         {atTop ? (
-          <figure className="postcard" style={{ '--tilt': '1.4deg' } as JSX.CSSProperties}>
+          <figure className="postcard" style={{ '--tilt': '1.4deg' } as CSSProperties}>
             <img
               src={CHAPTER_IMAGES.vaticanoCupolaVista}
               alt="Vista de Roma e da Praça São Pedro do topo da cúpula"

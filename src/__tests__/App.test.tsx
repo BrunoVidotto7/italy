@@ -365,7 +365,7 @@ describe('App integration', () => {
     const creazioneEl = container.querySelector('#creazione');
     expect(creazioneEl).toBeInTheDocument();
     expect(creazioneEl?.previousElementSibling?.id).toBe('roma');
-    expect(creazioneEl?.nextElementSibling?.id).toBe('venezia');
+    expect(creazioneEl?.nextElementSibling?.id).toBe('vaticano');
 
     const header = container.querySelector('header[data-theme]') as HTMLElement;
     expect(header).toBeInTheDocument();
