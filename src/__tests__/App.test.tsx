@@ -411,10 +411,6 @@ describe('App integration', () => {
     const epilogueDot = screen.getByRole('button', { name: 'A surpresa' });
     expect(epilogueDot).toBeDisabled();
 
-    // SVG architectural paths are prepared and animated when getTotalLength is supported
-    expect(mocks.gsapSetMock).toHaveBeenCalled();
-    expect(mocks.gsapToMock).toHaveBeenCalled();
-
     // Smooth scroll controls wire CTA and unlocked chapter dots
     fireEvent.click(screen.getByRole('button', { name: /Começar o passeio/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#roma');
@@ -479,7 +475,7 @@ describe('App integration', () => {
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith('#epilogo');
   });
 
-  it('handles runaway Não dodges and reveals VIAGGIO APPROVATO with Bruno, the Italy dates and the São Paulo flights on Sim', async () => {
+  it('handles runaway não… dodges and reveals APROVADO! with the family boarding pass on Sim!!!', async () => {
     await renderReadyApp();
 
     const naoButton = screen.getByRole('button', { name: 'não…' });
@@ -487,20 +483,17 @@ describe('App integration', () => {
 
     const footnote = screen.getByTestId('dodge-footnote');
     expect(footnote).toHaveTextContent(PERSONAL_CONFIG.dodgeQuips[0]);
-    expect(screen.queryByTestId('projeto-aprovado-plate')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('boarding-pass')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sim!!!' }));
 
-    const plate = screen.getByTestId('projeto-aprovado-plate');
-    expect(plate).toBeInTheDocument();
+    const pass = screen.getByTestId('boarding-pass');
+    expect(pass).toBeInTheDocument();
     expect(screen.getByText('APROVADO!')).toBeInTheDocument();
-    expect(screen.getByText('Bruno')).toBeInTheDocument();
-    expect(screen.getByText('— Bruno')).toBeInTheDocument();
-    expect(screen.getByText('18 de fevereiro')).toBeInTheDocument();
-    expect(screen.getByText('10 dias')).toBeInTheDocument();
-    expect(
-      screen.getByText('Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março'),
-    ).toBeInTheDocument();
+    expect(pass).toHaveTextContent('Regina, Carmen, Brenda e Mario');
+    expect(pass).toHaveTextContent('18 de fevereiro');
+    expect(pass).toHaveTextContent('1º de março, em casa');
+    expect(pass).toHaveTextContent('GRU → FCO');
 
     fireEvent.click(screen.getByRole('button', { name: /Ver o álbum de novo/i }));
     expect(mocks.lenisScrollToMock).toHaveBeenCalledWith(0);

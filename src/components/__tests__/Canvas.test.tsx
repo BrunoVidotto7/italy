@@ -65,7 +65,7 @@ describe('canvas rendering contracts', () => {
   it('preserves the deterministic static celebration', () => {
     render(<CelebrationCanvas />);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"1b24d65106e83fe5c204c1b41d59fd1670958d7d12940a83dc7b9b2640674825"`,
+      `"030d249a24bd17235833cd7f0ed5881aed546dd42eb33622b954140d8895d779"`,
     );
     expect(frames.size).toBe(0);
   });
@@ -86,7 +86,7 @@ describe('canvas rendering contracts', () => {
     flushFrame(1000);
     flushFrame(1016);
     expect(drawingDigest()).toMatchInlineSnapshot(
-      `"05fbc165b2d6cdb3363bd2f64bc77baac42c8800515b5361eae890d58ef6b540"`,
+      `"48dd81dfcdab2fb852c10cb5fa023dd9bc37c25a122c74dae5df44cb16e165d1"`,
     );
 
     unmount();

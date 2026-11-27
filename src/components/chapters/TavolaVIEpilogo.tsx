@@ -10,8 +10,12 @@ import { CHAPTERS } from '../../content/chapters';
 import { PERSONAL_CONFIG } from '../../content/personal';
 import { prefersReducedMotion } from '../../lib/reducedMotion';
 import { type Rect, computeRunawayPosition } from '../../lib/runawayPosition';
+import { CHAPTER_IMAGES } from '../../content/chapters';
 import { CelebrationCanvas } from '../CelebrationCanvas';
-import { ItinerarySchematic } from '../svg/ItinerarySchematic';
+import { BoardingPass } from '../epilogo/BoardingPass';
+import { HandwrittenReveal } from '../album/HandwrittenReveal';
+import { Polaroid } from '../album/Polaroid';
+import { StickyNote } from '../album/StickyNote';
 
 export interface TavolaVIEpilogoProps {
   onReplay: () => void;
@@ -31,11 +35,6 @@ interface ArenaGeometry {
   currentPos: Point;
 }
 
-const PASS_ROWS = PERSONAL_CONFIG.boardingPass.rows;
-const PASS_FLIGHTS = 'Sai de São Paulo em 18 de fevereiro · volta a São Paulo em 1º de março';
-const PASS_STATUS = 'VIAGEM CONFIRMADA';
-const PASS_QUOTE = 'Da Praça São Pedro ao gelato, o melhor da viagem é ir junto.';
-const PASS_EYEBROW = 'A parte que não cabe no álbum';
 const PASS_PARAGRAPHS = ['A gente guardou uma surpresa pra vocês no fim do álbum.'];
 const CHAPTER_VI = CHAPTERS[5];
 const DEFAULT_ARENA_WIDTH = 360;
@@ -162,31 +161,6 @@ function getDodgeFootnote(dodgeCount: number): string | null {
   return PERSONAL_CONFIG.dodgeQuips[index];
 }
 
-function ActRevealIntro(): JSX.Element {
-  return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-      <p className="codex-eyebrow text-[var(--color-ochre)]">{PASS_EYEBROW}</p>
-
-      <h2
-        id="tavola-viii-heading"
-        className="font-display text-[clamp(3rem,8vw,5.75rem)] leading-[0.98] tracking-[-0.01em] text-[var(--color-ceremony-text)]"
-      >
-        {PERSONAL_CONFIG.namesLine}
-      </h2>
-
-      <div className="flex max-w-2xl flex-col gap-5 font-serif-italic text-[clamp(1.25rem,2.15vw,1.6rem)] leading-[1.58] text-[var(--color-ceremony-text)]">
-        {PASS_PARAGRAPHS.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-
-      <div className="w-full max-w-3xl border border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)]/65 px-4 py-6 sm:px-8">
-        <ItinerarySchematic />
-      </div>
-    </div>
-  );
-}
-
 interface ActInviteArenaProps {
   dodgeCount: number;
   naoPos: Point | null;
@@ -197,20 +171,21 @@ interface ActInviteArenaProps {
   naoButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-function buildNaoButtonStyle(naoPos: Point | null, reducedMotion: boolean): CSSProperties {
+function buildNaoButtonStyle(
+  naoPos: Point | null,
+  reducedMotion: boolean,
+  dodgeCount: number,
+): CSSProperties {
   const transitionDuration = reducedMotion ? '0ms' : '260ms';
-  if (naoPos) {
-    return {
-      left: `${naoPos.x}px`,
-      top: `${naoPos.y}px`,
-      transitionDuration,
-    };
-  }
-  return {
-    left: 'calc(50% + 14px)',
-    top: 'calc(50% - 23px)',
+  const scale = Math.max(0.6, 1 - 0.07 * dodgeCount);
+  const base = {
+    transform: `scale(${scale})`,
     transitionDuration,
-  };
+  } as CSSProperties;
+  if (naoPos) {
+    return { ...base, left: `${naoPos.x}px`, top: `${naoPos.y}px` };
+  }
+  return { ...base, left: 'calc(50% + 14px)', top: 'calc(50% - 23px)' };
 }
 
 function isDuplicateTouchStart(lastTouchTs: number, timeStamp: number): boolean {
@@ -268,7 +243,7 @@ function ActInviteArena({
 }: ActInviteArenaProps): JSX.Element {
   const pressHandlers = useNaoPressHandlers(onDodge);
   const simScale = Math.min(1.24, 1 + dodgeCount * 0.04);
-  const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion());
+  const naoStyle = buildNaoButtonStyle(naoPos, prefersReducedMotion(), dodgeCount);
   const footnote = getDodgeFootnote(dodgeCount);
 
   const handleArenaMouseMove = (event: ReactMouseEvent<HTMLDivElement>): void => {
@@ -291,11 +266,11 @@ function ActInviteArena({
 
       <div
         ref={arenaRef}
-        data-testid="invite-arena"
+        data-testid="epilogo-arena"
         role="group"
         aria-label="Resposta ao convite para a Itália"
         onMouseMove={handleArenaMouseMove}
-        className="relative h-[240px] w-full max-w-[640px] overflow-hidden border border-[var(--color-rule-reverse)] bg-[var(--color-ceremony)]/70"
+        className="relative h-[190px] w-full overflow-hidden"
       >
         {/* Subtle drafting corner ticks */}
         <span
@@ -317,20 +292,22 @@ function ActInviteArena({
 
         <button
           ref={simButtonRef}
+          data-testid="sim-blob"
           type="button"
           onClick={onAccept}
           style={{
-            left: 'calc(50% - 66px)',
+            left: 'calc(50% - 80px)',
             top: '50%',
             transform: `translate(-50%, -50%) scale(${simScale})`,
           }}
-          className="btn-framed-ochre absolute z-10 min-w-[106px]"
+          className="btn-blob absolute z-10 min-w-[140px] animate-bob"
         >
           {PERSONAL_CONFIG.simLabel}
         </button>
 
         <button
           ref={naoButtonRef}
+          data-testid="nao-button"
           type="button"
           onMouseEnter={onDodge}
           onPointerDown={pressHandlers.onPointerDown}
@@ -338,7 +315,7 @@ function ActInviteArena({
           onTouchStart={(event) => pressHandlers.onTouchStart(event.timeStamp)}
           onClick={pressHandlers.onClick}
           style={naoStyle}
-          className="absolute z-10 inline-flex min-w-[106px] touch-none items-center justify-center rounded-[2px] border border-[var(--color-parchment)]/80 bg-transparent px-7 py-3.5 font-sans text-[0.8125rem] leading-none font-medium tracking-[0.08em] uppercase text-[var(--color-ceremony-text)] transition-[left,top,border-color,color] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--color-ochre)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ochre)] cursor-pointer"
+          className="absolute z-10 inline-flex min-w-[90px] touch-none items-center justify-center rounded-lg border-2 border-dashed border-[var(--color-ink-muted)] bg-transparent px-5 py-2.5 font-hand text-base text-[var(--color-ink-muted)] transition-[left,top,transform] ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
         >
           {PERSONAL_CONFIG.naoLabel}
         </button>
@@ -347,7 +324,7 @@ function ActInviteArena({
       <p
         data-testid="dodge-footnote"
         aria-live="polite"
-        className="min-h-[1.5rem] font-serif-italic text-base text-[var(--color-ochre)]"
+        className="min-h-[1.5rem] font-serif-italic text-base text-[var(--color-sienna)]"
       >
         {footnote ?? 'Escolha com o coração.'}
       </p>
@@ -355,106 +332,38 @@ function ActInviteArena({
   );
 }
 
-interface PlateField {
-  readonly label: string;
-  readonly value: string;
-}
-
-function buildApprovalFields(): readonly PlateField[] {
-  return [
-    { label: 'Datas', value: PASS_ROWS[1].value },
-    { label: 'Duração', value: `${PERSONAL_CONFIG.totalDays} dias` },
-    { label: 'Voos', value: PASS_FLIGHTS },
-    {
-      label: 'Viajantes',
-      value: `${PERSONAL_CONFIG.travellers.slice(0, -1).join(', ')} e ${PERSONAL_CONFIG.travellers[PERSONAL_CONFIG.travellers.length - 1]}`,
-    },
-    { label: 'Assinatura', value: PERSONAL_CONFIG.senderName },
-    { label: 'Fase I', value: PASS_ROWS[2].label + ' · ' + PASS_ROWS[2].value },
-    { label: 'Fase II', value: PASS_ROWS[3].label + ' · ' + PASS_ROWS[3].value },
-  ];
-}
-
 function ActApprovedPlate({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
-  const fields = buildApprovalFields();
-
+  const reduced = prefersReducedMotion();
   return (
-    <div className="relative flex w-full items-center justify-center py-4 sm:py-8">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <CelebrationCanvas />
-      </div>
-
-      <article
-        data-testid="projeto-aprovado-plate"
-        aria-label="Postal final Projeto Aprovado"
-        className="relative z-10 w-full max-w-3xl border border-[var(--color-ink)] bg-[var(--color-parchment)] p-2.5 text-[var(--color-ink)] sm:p-3.5"
-      >
-        <div className="flex flex-col gap-7 border border-[var(--color-ink)]/75 px-5 py-8 sm:px-10 sm:py-11">
-          {/* Top stamp & title block header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
-            <div className="flex flex-col gap-1.5">
-              <span className="codex-eyebrow text-[var(--color-ink-muted)]">
-                POSTAL FINAL · QUADRO TÉCNICO
-              </span>
-              <h2
-                id="tavola-viii-heading"
-                className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.02] tracking-[-0.01em] uppercase text-[var(--color-ink-display)]"
-              >
-                {PERSONAL_CONFIG.boardingPass.title}
-              </h2>
-            </div>
-
-            <div className="inline-flex items-center border-2 border-[var(--color-sienna)] px-3.5 py-2 font-sans text-xs font-medium tracking-[0.14em] uppercase text-[var(--color-sienna)]">
-              {PERSONAL_CONFIG.stampLabel}
-            </div>
-          </div>
-
-          {/* Formal architectural specification grid */}
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-b border-[var(--color-rule)] pb-6 sm:grid-cols-2">
-            {fields.map((field) => (
-              <div
-                key={field.label}
-                className="flex flex-col gap-1 border-b border-[var(--color-rule-soft)] pb-2.5"
-              >
-                <dt className="codex-eyebrow text-[var(--color-ink-muted)]">{field.label}</dt>
-                <dd className="font-sans text-sm font-medium text-[var(--color-ink)]">
-                  {field.value}
-                </dd>
-              </div>
-            ))}
-            <div className="flex flex-col gap-1 border-b border-[var(--color-rule-soft)] pb-2.5 sm:col-span-2">
-              <dt className="codex-eyebrow text-[var(--color-ink-muted)]">Status</dt>
-              <dd className="font-sans text-sm font-medium text-[var(--color-sienna)]">
-                {PASS_STATUS}
-              </dd>
-            </div>
-          </dl>
-
-          {/* Personal handwritten closing note & signature */}
-          <blockquote className="flex flex-col gap-3 text-center sm:px-4">
-            <p className="font-signature text-[clamp(1.15rem,2.1vw,1.45rem)] leading-[1.6] text-[var(--color-ink)]">
-              {PASS_QUOTE}
-            </p>
-            <footer className="font-signature text-lg text-[var(--color-sienna)]">
-              — {PERSONAL_CONFIG.senderName}
-            </footer>
-          </blockquote>
-
-          <div className="flex justify-center pt-2">
-            <button type="button" onClick={onReplay} className="btn-framed">
-              {PERSONAL_CONFIG.replayLabel}
-            </button>
-          </div>
+    <div className="relative flex w-full flex-col items-center gap-8 py-6">
+      {!reduced && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <CelebrationCanvas />
         </div>
-      </article>
+      )}
+      <span className="stamp stamp--approved relative z-10 -rotate-6 border-4 border-[var(--color-basil)] px-6 py-3 font-brush text-4xl text-[var(--color-basil)]">
+        {PERSONAL_CONFIG.stampLabel}
+      </span>
+      <svg aria-hidden="true" viewBox="0 0 110 60" className="plane-fly relative z-10 h-10 w-20">
+        <path
+          d="M5 30 L100 22 L105 30 L100 38Z M45 28 L70 2 L80 2 L65 28Z M45 32 L70 58 L80 58 L65 32Z M10 30 L4 14 L14 14 L24 28Z"
+          fill="#fff"
+          stroke="#3b2f22"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <BoardingPass pass={PERSONAL_CONFIG.boardingPass} />
+      <button type="button" onClick={onReplay} className="btn-sketch relative z-10">
+        {PERSONAL_CONFIG.replayLabel}
+      </button>
     </div>
   );
 }
 
 /**
- * Tavola VI (Epílogo): ceremonial charcoal surprise reveal for the family, bounded
- * runaway "Não" arena safe across desktop & mobile touch, and formal parchment
- * "Projeto Aprovado" architectural title block on acceptance.
+ * Tavola VI (Epílogo): the album's surprise ending — the runaway "não…" arena,
+ * the Sim!!! acceptance with confetti, and the family boarding pass.
  */
 export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element {
   const [accepted, setAccepted] = useState(false);
@@ -497,7 +406,7 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-14">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-reverse)] pb-4">
-          <span className="codex-eyebrow text-[var(--color-ochre)]">{CHAPTER_VI.navLabel}</span>
+          <span className="codex-eyebrow text-[var(--color-sienna)]">{CHAPTER_VI.navLabel}</span>
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/70">
             {CHAPTER_VI.navLabel}
           </span>
@@ -507,7 +416,52 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
           <ActApprovedPlate onReplay={onReplay} />
         ) : (
           <div className="my-auto flex flex-col gap-12">
-            <ActRevealIntro />
+            <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
+              <div className="flex flex-wrap items-end justify-center gap-3 sm:gap-5">
+                <Polaroid
+                  image={CHAPTER_IMAGES.romaTrevi}
+                  alt="Fontana di Trevi"
+                  size="sm"
+                  tilt={-5}
+                  caption="Trevi"
+                  dropGroup="epilogo"
+                />
+                <Polaroid
+                  image={CHAPTER_IMAGES.tavolaGelato}
+                  alt="Gelato"
+                  size="sm"
+                  tilt={4}
+                  caption="Gelato!"
+                  dropGroup="epilogo"
+                />
+                <Polaroid
+                  image={CHAPTER_IMAGES.tavolaCarbonara}
+                  alt="Carbonara"
+                  size="sm"
+                  tilt={-3}
+                  caption="Carbonara"
+                  dropGroup="epilogo"
+                />
+                <Polaroid
+                  image={CHAPTER_IMAGES.veneziaCanal}
+                  alt="Veneza"
+                  size="sm"
+                  tilt={5}
+                  caption="Veneza"
+                  dropGroup="epilogo"
+                />
+              </div>
+              <StickyNote tilt={-1} className="max-w-md">
+                <span className="font-hand">{PASS_PARAGRAPHS[0]}</span>
+              </StickyNote>
+              <HandwrittenReveal
+                as="h2"
+                id="epilogo-heading"
+                text={PERSONAL_CONFIG.namesLine}
+                play={true}
+                className="font-brush text-[clamp(2.4rem,7vw,4.5rem)] leading-[1] text-[var(--color-ink)]"
+              />
+            </div>
             <ActInviteArena
               dodgeCount={dodgeCount}
               naoPos={naoPos}
@@ -524,8 +478,8 @@ export function TavolaVIEpilogo({ onReplay }: TavolaVIEpilogoProps): JSX.Element
           <span className="codex-eyebrow text-[var(--color-ceremony-text)]/60">
             Nossa viagem pra Itália
           </span>
-          <span className="codex-eyebrow text-[var(--color-ochre)]">
-            {PASS_ROWS[1].value} · {PERSONAL_CONFIG.totalDays} DIAS
+          <span className="codex-eyebrow text-[var(--color-sienna)]">
+            {PERSONAL_CONFIG.boardingPass.rows[4].value} · 10 dias
           </span>
         </footer>
       </div>

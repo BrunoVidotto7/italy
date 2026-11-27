@@ -23,7 +23,7 @@ interface SparkParticle {
 
 const PARTICLE_COUNT = 32;
 const MAX_DT_SECONDS = 0.05;
-const SPARK_COLORS = ['#d49653', '#d8cbb8', '#ffedd7', '#9a5b1f'] as const;
+const SPARK_COLORS = ['#1f8a4c', '#ffffff', '#d93a2b', '#f2c94c'] as const;
 
 function seededUnit(seed: number): number {
   const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
