@@ -107,6 +107,19 @@ describe('canvas rendering contracts', () => {
     expect(removeListener).not.toHaveBeenCalledWith('pointermove', expect.any(Function));
   });
 
+  it('waits for the preloader reveal before starting the San Pietro draw loop', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: false })),
+    );
+    const { rerender } = render(
+      <SanPietroCanvas revealed={false} lit={false} scrollProgress={0} />,
+    );
+    expect(frames.size).toBe(0);
+    rerender(<SanPietroCanvas revealed lit={false} scrollProgress={0} />);
+    expect(frames.size).toBe(1);
+  });
+
   it('cancels the pending animation frame on unmount', () => {
     vi.stubGlobal(
       'matchMedia',

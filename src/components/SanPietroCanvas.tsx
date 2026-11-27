@@ -19,7 +19,6 @@ export function SanPietroCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const litRef = useRef(lit);
   const scrollRef = useRef(scrollProgress);
-  const revealedRef = useRef(revealed);
   const progressRef = useRef(0);
   const drawRef = useRef<() => void>(() => {});
 
@@ -86,7 +85,7 @@ export function SanPietroCanvas({
     const stopObserving = observeCanvasResize(canvas, draw);
 
     let raf = 0;
-    if (!reduced && revealedRef.current) {
+    if (!reduced && revealed) {
       const start = performance.now();
       const tick = (t: number) => {
         progressRef.current = Math.min(1, (t - start) / DRAW_MS);
