@@ -23,7 +23,7 @@ export interface PersonalConfig {
 export const PERSONAL_CONFIG: PersonalConfig = {
   travellers: ['Regina', 'Carmen', 'Brenda', 'Mario'],
   namesLine: 'Regina, Carmen, Brenda e Mario…',
-  question: 'vocês topam conhecer a Itália com a gente?',
+  question: 'bora pra Itália?',
   questionHighlight: 'Itália',
   simLabel: 'Sim!!!',
   naoLabel: 'não…',

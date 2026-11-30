@@ -188,11 +188,11 @@ function useNaoPressHandlers(onDodge: () => void) {
  */
 const QUESTION_PARTS = (
   <>
-    vocês topam conhecer a{' '}
+    bora pra{' '}
     <u className="text-[var(--color-green-album)] no-underline">
       {PERSONAL_CONFIG.questionHighlight}
-    </u>{' '}
-    com a gente?
+    </u>
+    ?
   </>
 );
 

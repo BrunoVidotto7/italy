@@ -132,7 +132,7 @@ describe('personal reveal config (family edition)', () => {
     const { PERSONAL_CONFIG } = await import('../personal');
     expect(PERSONAL_CONFIG.travellers).toEqual(['Regina', 'Carmen', 'Brenda', 'Mario']);
     expect(PERSONAL_CONFIG.namesLine).toBe('Regina, Carmen, Brenda e Mario…');
-    expect(PERSONAL_CONFIG.question).toBe('vocês topam conhecer a Itália com a gente?');
+    expect(PERSONAL_CONFIG.question).toBe('bora pra Itália?');
     expect(PERSONAL_CONFIG.questionHighlight).toBe('Itália');
     expect(PERSONAL_CONFIG.simLabel).toBe('Sim!!!');
     expect(PERSONAL_CONFIG.naoLabel).toBe('não…');

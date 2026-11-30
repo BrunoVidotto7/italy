@@ -74,7 +74,7 @@ describe('Tavola VI (Epílogo)', () => {
       screen.getByRole('heading', { name: 'Regina, Carmen, Brenda e Mario…', level: 2 }),
     ).toBeInTheDocument();
     expect(document.getElementById('epilogo')).toHaveTextContent(
-      'vocês topam conhecer a Itália com a gente?',
+      'bora pra Itália?',
     );
     expect(screen.getByRole('button', { name: 'Sim!!!' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'não…' })).toBeInTheDocument();
