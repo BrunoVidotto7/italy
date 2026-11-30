@@ -21,10 +21,23 @@ describe('Tavola V (La Tavola)', () => {
     }
   });
 
+  it('tapping a dish photo opens the viewer without selecting the dish', () => {
+    render(<TavolaVTavola />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver foto maior: Carbonara' }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Carbonara');
+    expect(dialog).toHaveTextContent(/não leva creme/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const comanda = screen.getByTestId('comanda');
+    expect(comanda).not.toHaveTextContent(/1 prato|1 dish|× 1/);
+    fireEvent.click(screen.getByRole('button', { name: 'Quero Carbonara' }));
+    expect(screen.getByTestId('comanda')).toHaveTextContent(/Carbonara/);
+  });
+
   it('completes the family order and shows the nonna verdict', () => {
     render(<TavolaVTavola />);
-    const pick = (name: string) =>
-      screen.getByText(name).closest('figure')!.querySelector('button')!;
+    const pick = (name: string) => screen.getByRole('button', { name: `Quero ${name}` });
     fireEvent.click(pick('Carbonara'));
     fireEvent.click(pick('Pizza Margherita'));
     fireEvent.click(pick('Tiramisù'));

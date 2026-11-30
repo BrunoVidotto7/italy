@@ -32,27 +32,27 @@ describe('Tavola III (Vaticano)', () => {
     }
   });
 
-  it('renders group titles and 12 polaroid buttons; tapping toggles one sticky note', () => {
+  it('renders group titles and 12 polaroid buttons; tapping opens the big photo viewer', () => {
     render(<TavolaIIIVaticano />);
     expect(screen.getByRole('heading', { name: CHAPTERS[2].title })).toBeInTheDocument();
     for (const title of ['A Basílica', 'Os Museus', 'E ainda']) {
       expect(screen.getByText(title)).toBeInTheDocument();
     }
     for (const place of VATICANO_PLACES) {
-      expect(screen.getByRole('button', { name: place.name })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: `Ver foto maior: ${place.name}` }),
+      ).toBeInTheDocument();
     }
 
-    const pieta = screen.getByRole('button', { name: 'A Pietà' });
-    fireEvent.click(pieta);
-    expect(pieta).toHaveAttribute('aria-pressed', 'true');
-    const note = screen.getByTestId('vaticano-place-note');
-    expect(note).toHaveTextContent(/24 anos/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver foto maior: A Pietà' }));
+    const pietaDialog = screen.getByRole('dialog');
+    expect(pietaDialog).toHaveTextContent('A Pietà');
+    expect(pietaDialog).toHaveTextContent(/24 anos/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Galeria dos Mapas' }));
-    expect(screen.getAllByTestId('vaticano-place-note')).toHaveLength(1);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Galeria dos Mapas' }));
-    expect(screen.queryByTestId('vaticano-place-note')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver foto maior: Galeria dos Mapas' }));
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
 
     expect(screen.queryByTestId('vaticano-ledger')).not.toBeInTheDocument();
     expect(

@@ -1,8 +1,7 @@
-import { type JSX, useEffect, useRef, useState } from 'react';
+import { type JSX, useState } from 'react';
 import { CHAPTERS, CHAPTER_IMAGES } from '../../content/chapters';
 import { Polaroid } from '../album/Polaroid';
 import { StickyNote } from '../album/StickyNote';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PRAYERS } from '../../content/prayers';
 import { VATICANO_GROUPS, VATICANO_PLACES } from '../../content/vaticano';
 import { DOME_STAGES, DOME_TOTAL_STEPS, nextStageIndex } from '../../lib/domeClimb';
@@ -107,14 +106,6 @@ function DomeClimb(): JSX.Element {
 const TILTS = [-1.5, 1.2, -2, 1.6, -1, 2] as const;
 
 export function TavolaIIIVaticano(): JSX.Element {
-  const [openPlaceId, setOpenPlaceId] = useState<string | null>(null);
-  const openPlace = VATICANO_PLACES.find((p) => p.id === openPlaceId);
-  const noteRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    ScrollTrigger.refresh();
-    noteRef.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [openPlaceId]);
-
   return (
     <section
       id={CHAPTER_III.slug}
@@ -158,38 +149,17 @@ export function TavolaIIIVaticano(): JSX.Element {
             <h3 className="font-brush text-3xl text-[var(--color-sienna)]">{group.title}</h3>
             <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
               {VATICANO_PLACES.filter((place) => place.group === group.id).map((place, i) => (
-                <button
+                <Polaroid
                   key={place.id}
-                  type="button"
-                  aria-pressed={openPlaceId === place.id}
-                  aria-label={place.name}
-                  onClick={() => setOpenPlaceId((cur) => (cur === place.id ? null : place.id))}
-                  className="cursor-pointer text-left"
-                >
-                  <Polaroid
-                    image={place.image}
-                    alt={place.alt}
-                    caption={place.name}
-                    tilt={TILTS[i % TILTS.length]}
-                    dropGroup={`vaticano-${group.id}`}
-                    selected={openPlaceId === place.id}
-                    as="div"
-                  />
-                </button>
+                  image={place.image}
+                  alt={place.alt}
+                  caption={place.name}
+                  tilt={TILTS[i % TILTS.length]}
+                  dropGroup={`vaticano-${group.id}`}
+                  viewerNote={place.fact}
+                />
               ))}
             </div>
-            {openPlace?.group === group.id && (
-              <div ref={noteRef} aria-live="polite" className="contents">
-                <StickyNote
-                  data-testid="vaticano-place-note"
-                  tilt={-1}
-                  className="max-w-lg self-start"
-                >
-                  <strong className="font-body font-bold">{openPlace.name}</strong>
-                  <span className="block font-body text-base leading-[1.5]">{openPlace.fact}</span>
-                </StickyNote>
-              </div>
-            )}
           </div>
         ))}
 

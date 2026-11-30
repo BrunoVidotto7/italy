@@ -50,6 +50,7 @@ function DishCard({
       tilt={Number(tilt.replace('deg', ''))}
       selected={selected}
       dropGroup={`tavola-${dish.course}`}
+      viewerNote={dish.fact}
       className="flex flex-col"
     >
       <span className="sticker sticker--tomato absolute -top-3 -right-3 rotate-6 font-body text-[15px] font-semibold leading-tight whitespace-nowrap">

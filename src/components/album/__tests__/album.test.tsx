@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { photo, PHOTO_SIZES } from '../../../content/chapters';
 import { Polaroid } from '../Polaroid';
@@ -93,5 +93,37 @@ describe('HandwrittenReveal', () => {
     render(<HandwrittenReveal as="p" text="Oi" play />);
     expect(screen.getByText('Oi')).toHaveAttribute('data-playing', 'done');
     vi.unstubAllGlobals();
+  });
+});
+
+describe('Polaroid photo viewer', () => {
+  it('opens a big-photo dialog and closes it with Fechar', () => {
+    const { container } = render(
+      <Polaroid image={testImage} alt="Fontana di Trevi" caption="a moedinha" detail="Roma" />,
+    );
+    fireEvent.click(within(container).getByRole('button', { name: 'Ver foto maior: a moedinha' }));
+    const dialog = within(container).getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    const img = within(dialog).getByRole('img', { name: 'Fontana di Trevi' });
+    expect(img).toHaveAttribute('sizes', '100vw');
+    expect(dialog).toHaveTextContent('a moedinha');
+    expect(dialog).toHaveTextContent('Roma');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Fechar' }));
+    expect(within(container).queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('shows the viewerNote and closes on cancel and backdrop tap', () => {
+    const { container } = render(
+      <Polaroid image={testImage} alt="x" caption="c" viewerNote="fact here" />,
+    );
+    fireEvent.click(within(container).getByRole('button', { name: 'Ver foto maior: c' }));
+    const dialog = within(container).getByRole('dialog');
+    expect(dialog).toHaveTextContent('fact here');
+    fireEvent(dialog, new Event('cancel'));
+    expect(within(container).queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(within(container).getByRole('button', { name: 'Ver foto maior: c' }));
+    const again = within(container).getByRole('dialog');
+    fireEvent.click(again);
+    expect(within(container).queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

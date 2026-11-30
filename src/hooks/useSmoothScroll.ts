@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { prefersReducedMotion } from '../lib/reducedMotion';
 
+export const activeLenis: { current: Lenis | null } = { current: null };
+
 export interface SmoothScrollControls {
   scrollToSection: (slug: string) => void;
   scrollToTop: () => void;
@@ -33,6 +35,7 @@ export function useSmoothScroll(enabled: boolean): SmoothScrollControls {
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    activeLenis.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -48,6 +51,7 @@ export function useSmoothScroll(enabled: boolean): SmoothScrollControls {
       lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
+      activeLenis.current = null;
     };
   }, [enabled]);
 
